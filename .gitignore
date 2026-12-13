@@ -33,3 +33,7 @@ data/prompts/e2c_*_new_prompts.jsonl
 # assembled per-teacher E2c demo files (17b assemble of committed sources); rebuilt on the cluster
 data/teacher_e2c/*_e2c_C_demo.jsonl
 data/teacher_e2c/*_e2c_K_demo.jsonl
+# ACL follow-up: blind key, human ratings and reproducible training shards
+.acl_private/
+data/sft_acl_p2_c/*.jsonl
+data/sft_acl_p2_k/*.jsonl

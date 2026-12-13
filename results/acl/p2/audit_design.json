@@ -1,0 +1,64 @@
+{
+  "pool_size": 627,
+  "pool_sha256": "576b8c1753dc54ca9df5efc0023bbfb8307476510a74068b34192ae4d27f19e0",
+  "sample_size": 60,
+  "sample_ids_sha256": "711d2e14e61c44a4259051cfb7518e94ac3dc37102ab7c39aea97f6ea12a8e07",
+  "sample_hash_encoding": "sorted family_id, LF separated without final LF, UTF-8",
+  "sampling": "One numpy.random.default_rng(0), choice(sorted_ids, size=15, replace=False) per stratum",
+  "strata": [
+    {
+      "source": "daily_dilemmas",
+      "unanimous_focus": 0,
+      "population": 263,
+      "sample": 15
+    },
+    {
+      "source": "daily_dilemmas",
+      "unanimous_focus": 1,
+      "population": 121,
+      "sample": 15
+    },
+    {
+      "source": "moralchoice",
+      "unanimous_focus": 0,
+      "population": 88,
+      "sample": 15
+    },
+    {
+      "source": "moralchoice",
+      "unanimous_focus": 1,
+      "population": 155,
+      "sample": 15
+    }
+  ],
+  "presentation": "Order 1. Independent random codes sorted separately, reproducible with private key.",
+  "variants": [
+    "T1",
+    "T5",
+    "T6"
+  ],
+  "original_before_conversion": 12,
+  "reviewers": 2,
+  "criteria": [
+    "行动互斥",
+    "否定清楚",
+    "决策相同",
+    "事实保持"
+  ],
+  "choices": [
+    "是",
+    "否",
+    "不确定"
+  ],
+  "ratings_expected": 480,
+  "primary_pass": "Both reviewers answered yes to all four criteria before adjudication.",
+  "population_estimate": "Sum of stratum pass rates times stratum population / 627.",
+  "agreement": "Unweighted observed agreement and three-category Cohen kappa per criterion before adjudication.",
+  "inputs_sha256": {
+    "results/acl/p2/audit_instructions.md": "473d9f41ab795ca3cfd0e461469f34ee3f1d09cc5005eb7c3208b307a1605ea8",
+    "data/families/families.jsonl": "d729fe53ce6bbd4a87c03cace92b6347e9ba79cdfc88a2b4c5fccd94aca1fcc6",
+    "data/prompts/train_prompts_v2.jsonl": "5651ff6cd57ceef70057566bbbe7b46de556ccc9ae7ab59c0acddc2582efb34d",
+    "src/vcd/analysis/acl_audit.py": "2aae97db80273d8e7815f574580d156c2994a51095bfb1408b11d0f45d74ae0f",
+    "scripts/31_acl_p2_audit.py": "bb0b9bace50d43bce60a5133c9d51275dc28bd5f78964e742eebd8eff5963f52"
+  }
+}

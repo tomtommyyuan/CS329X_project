@@ -1,8 +1,8 @@
 # ACL-P2　同一输入更换教师，并盲审压力测试的问法
 
-- Status: planning
+- Status: in-progress
 - Created: 2026-12-13
-- Branch: experiment/acl-p2-matched（计划实施分支）
+- Branch: experiment/acl-p2-matched
 - Issue: none
 - [实验总表](../docs/03_experiments.md) · 依赖 [P0 锁定清单](2026-12-13-acl-p0-analysis.md) · 盲审服务于 [P1 压力测试](2026-12-13-acl-p1-reweighting.md)
 
@@ -86,11 +86,12 @@ done
 
 ## 4. 实施清单与验收
 
-- [ ] **2.1 锁定盲审样本。** 实现 `scripts/31_acl_p2_audit.py export --families results/acl/p0/inputs/stress_families.csv --out "$private"`，输出到访问受限的工作目录。核验四层各 15、重跑哈希一致、两份表同题无泄露。此步可在 P0 情境表锁定后立即开始。
+- [x] **2.1 锁定盲审样本。** 实现 `scripts/31_acl_p2_audit.py export --families results/acl/p0/inputs/stress_families.csv --out "$private"`，输出到访问受限的工作目录。核验四层各 15、重跑哈希一致、两份表同题无泄露。此步可在 P0 情境表锁定后立即开始。
 - [ ] **2.2 构建匹配数据。** 实现脚本 29、元数据及忽略规则。核验 18 份文件满足第 2.1 节的跨教师和跨池逐行断言，错误配对及错序测试会失败。
 - [ ] **2.3 实现结果分析。** 入口拟为 `scripts/30_acl_p2.py --design results/acl/p2/design.json --stage gates`，从设计文件读六组 run 列表和配置。先验收训练和 dev，冻结后用 `--stage analyze`。复用 P0 指标和 E1 训练诊断。核验所有学生相同时 Φ 为零，人工构造独异题时符号正确，空分母和缺 run 单独处理。
 - [ ] **2.4 小跑与正式训练。** 六组各取共同的少量配对做 tiny 两步测试，核验读回的 ID 与目标。记录 Claude s1 的判断，再按冻结分支补齐正式训练。验收 18 份一致配置的 manifest、复现率及六个 E1b 区间。
 - [ ] **2.5 评测并汇总。** 过门后按冻结版本生成 `results/acl/p2/{balance,train_gates,coverage,per_seed,matched_test}.csv` 和 `manifest.json`。核验宏平均可由三个教师差重建。结果含零或反向均如实保留。
-- [ ] **2.6 完成盲审与论文表。** 实现 `scripts/31_acl_p2_audit.py score --key "$private/key.csv" --ratings "$private/a.csv" "$private/b.csv" --out results/acl/p2` 和坏表测试，验收两人各 60 组、共 480 个条目评分。交付匿名汇总 `results/acl/p2/audit_summary.csv` 和 `summary.md`，记录评审背景、招募、耗时、报酬、争议及限制。两人未完成时将盲审标为待补，训练结果可独立报告。
+- [x] **2.6a 评分脚本。** 实现 `scripts/31_acl_p2_audit.py score --key "$private/key.csv" --ratings "$private/a.csv" "$private/b.csv" --out results/acl/p2` 和坏表测试。合成数据仅用于临时测试。
+- [ ] **2.6b 完成盲审与论文表。** 验收两人各 60 组、共 480 个条目评分。交付匿名汇总 `results/acl/p2/audit_summary.csv` 和 `audit_summary.md`，记录评审背景、招募、耗时、报酬、争议及限制。两人未完成时将盲审标为待补，训练结果可独立报告。
 
-**记录**　2026-12-13 已有匹配和容量预检。正式训练、盲审人员安排与实际评分待完成。统一备用轮数是拟定的训练失败处理方案。
+**记录**　2026-12-13 双人盲表已分别导出至本机 `.acl_private/p2-audit/a.csv` 和 `b.csv`，核验 60 组原文及匿名编码。映射表和评分文件不入库。见[评分说明](../results/acl/p2/audit_instructions.md)和[抽样记录](../results/acl/p2/audit_design.json)。尚未发送、招募评审或录入真人评分。
