@@ -1,8 +1,8 @@
 # ACL-P0　复算教师特异性、模仿忠实度与问法偏差
 
-- Status: in-progress
+- Status: done
 - Created: 2026-12-13
-- Branch: experiment/acl-p0-analysis（计划实施分支）
+- Branch: experiment/acl-p0-analysis
 - Issue: none
 - [实验总表](../docs/03_experiments.md) · 下游 [P1 重加权](2026-12-13-acl-p1-reweighting.md) 和 [P2 输入匹配与盲审](2026-12-13-acl-p2-matched.md)
 
@@ -59,7 +59,7 @@ done
 - [x] **0.3 封装共同指标。** 新增 `src/vcd/analysis/acl_metrics.py`、`tests/test_acl_metrics.py`，由显式 run 清单指定对照、教师、seed，返回每题判定、掩码、逐 seed 量和配对区间。核验手算例覆盖 X=y、反序、平局、缺序、最强对手改变、重复情境和零分母。支持 P1 固定外部参照及 P2 三个种子。
 - [x] **0.4 补齐训练侧核查。** 分开统计双序有效但翻转、缺一序、格式失败和稳定保留。运行 `.venv/bin/python scripts/27b_acl_inputs.py --restore` 在临时目录重建，验证后只补缺失的 JSONL。按 `scripts/17b_e2c_demo_inputs.py:12–17` 依次合并 train_demo、pool_screen、对应池 new_demo，再对各教师运行 `scripts/10_build_sft_data.py`，参数为 `--config configs/train_e2c.yaml --versions O --seeds 1,2,3,4,5 --no-paired --order-policy stable_one`，显式指定 prompts、demos、teacher 和 out-dir。按池分到两个临时目录以免同名文件覆盖。核验 30 份文件与各 `.meta.json` 的 sha256 和 prompt_ids_sha256 均相同，原输入不改。
 - [x] **0.5 生成可引用结果。** 新入口 `.venv/bin/python scripts/27_acl_p0.py --out results/acl/p0` 输出 `per_seed.csv`、`contrasts.csv`、`coverage.csv`、`framing.csv`、`selection.csv`、`manifest.json` 与 `summary.md`。每个估计保留基座、对照、老师、子集、指标、单位、两臂点估计及区间、差与区间、有效样本数。核验已有值与参考表差 ≤0.00001 pp，按原键全量比对，覆盖上节检查。
-- [ ] **0.6 移交。** 将下表四个文件锁定到 `results/acl/p0/inputs/`，核验文件哈希并做只读交接。把核验过的 O 文件按 C、K 分别放入 `data/sft_e2c/`、`data/sft_e2ck/`，供 P1 取 DeepSeek C 五份、P2 取三师两池。已有同名文件只校验，哈希冲突则停止。JSONL 按原规则不入库。两张论文用表分别展示 ΔΦ 与 ΔA 分解、过滤前后与同情境差异。若 ΔΦ 上升同时 ΔA 下降，区分自身跟随增强、其他学生跟随减弱和共识题损失。若仅个别教师或问法出现，则按对应范围报告。用验收日志记录数值偏差、原因及复算 commit。全套相关测试通过即可关闭本阶段。
+- [x] **0.6 移交。** 将下表四个文件锁定到 `results/acl/p0/inputs/`，核验文件哈希并做只读交接。把核验过的 O 文件按 C、K 分别放入 `data/sft_e2c/`、`data/sft_e2ck/`，供 P1 取 DeepSeek C 五份、P2 取三师两池。已有同名文件只校验，哈希冲突则停止。JSONL 按原规则不入库。两张论文用表分别展示 ΔΦ 与 ΔA 分解、过滤前后与同情境差异。若 ΔΦ 上升同时 ΔA 下降，区分自身跟随增强、其他学生跟随减弱和共识题损失。若仅个别教师或问法出现，则按对应范围报告。用验收日志记录数值偏差、原因及复算 commit。全套相关测试通过即可关闭本阶段。
 
 ## 5. 移交与失败处理
 
@@ -72,4 +72,4 @@ done
 
 若结果漂移，先检查输入键、坐标映射、依赖版本和匹配并列解。不得根据新数值换清单。仅在所有题两序都有效时，过滤前比例才满足 0.5 + 稳定率 × (稳定题选 X 比例 − 0.5)。配对后的 308 组改变了情境构成，不能从两个 gap 相减推断学生层面的因果效应。
 
-**记录**　2026-12-13 已复核本地原型，并在临时目录重建 C/K × 三教师 × 五种子的 30 份 JSONL。逐份文件哈希、提示 ID 哈希、情境数和样本量与原元数据一致。后续登记、公共模块和正式结果表待实施。暂无需用户裁决的阻塞项。
+**记录**　2026-12-13 已复核本地原型，并在临时目录重建 C/K × 三教师 × 五种子的 30 份 JSONL。逐份文件哈希、提示 ID 哈希、情境数和样本量与原元数据一致。隔离目录中 9 份 CSV 逐字节相同，补齐原配置后相关 16 项测试通过。复算代码提交 `b43c325`。324 条对照和 27 条问法结果按键校验，最大偏差约 0.000005 pp，来自参考表的五位小数舍入。见[主表和解释](../results/acl/p0/summary.md)、[文件校验](../results/acl/p0/manifest.json)。交接目录另含无答案压力提示 `stress627.jsonl`，供脚本 12 直接读入。
