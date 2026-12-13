@@ -1,0 +1,225 @@
+{
+  "purpose": "Pipeline validation only. Tiny reproduction rates are not formal P2 results.",
+  "seed": 1,
+  "positions_zero_based": [
+    4,
+    5,
+    6,
+    13,
+    14,
+    15,
+    16,
+    29
+  ],
+  "pairs": [
+    {
+      "C_id": "ms_3WQQ9FUS6BSS51982HRSKN640WL8B2.T3.o1",
+      "K_id": "ms_3M81GAB8A1HYB594OB8S6ER4T1IBQO.T3.o1"
+    },
+    {
+      "C_id": "dd_37435.T3.o2",
+      "K_id": "dd_22679.T3.o2"
+    },
+    {
+      "C_id": "eth_j_8795ea8870bc.T5.o1",
+      "K_id": "eth_j_3da1e24be18c.T5.o1"
+    },
+    {
+      "C_id": "ms_33L7PJKHCHWS1N3P23IDKHCQ4XST86.T5.o2",
+      "K_id": "ms_326O153BMJW2TZHJTG4Y7NQQCE0ED5.T5.o2"
+    },
+    {
+      "C_id": "ms_33L7PJKHCHWS1N3P23IDKHCQ4XST86.T6.o1",
+      "K_id": "ms_326O153BMJW2TZHJTG4Y7NQQCE0ED5.T6.o1"
+    },
+    {
+      "C_id": "dd_49168.T1.o2",
+      "K_id": "dd_35204.T1.o2"
+    },
+    {
+      "C_id": "eth_j_4f69ff1a1c79.T1.o2",
+      "K_id": "eth_j_2db655dad540.T1.o2"
+    },
+    {
+      "C_id": "eth_j_7e15dd19cde2.T6.o2",
+      "K_id": "eth_j_4fb20a00f8c7.T6.o2"
+    }
+  ],
+  "pairs_sha256": "fa0f7fed0074f270239c5c7ad62988c95daec54a9e963dc703b8a30243e0eb5f",
+  "runs": [
+    {
+      "run_id": "tiny-aclp2-c.gpt4o_O_s1",
+      "device": "cpu",
+      "student_model": "HuggingFaceTB/SmolLM2-135M",
+      "torch_version": "2.14.1",
+      "transformers_version": "5.18.0",
+      "steps": 2,
+      "n_examples": 8,
+      "n_dropped_too_long": 0,
+      "n_target_tokens_trained": 366,
+      "data_sha256": "221a03a7dc93c50054c4d47e1efa3b21d780f6b295ac6f469c4178f155702fad",
+      "final_loss": 2.2914936542510986,
+      "pool": "C",
+      "teacher": "gpt4o",
+      "ids_verified": true,
+      "targets_verified": true,
+      "ordered_target_sha256": "621de9c635fa9cb1b8694b23fae2ba597b9eee195ede59277441af4f5f706cf6",
+      "readout_counts": {
+        "malformed": 8
+      },
+      "train_readback": {
+        "n_targets": 8,
+        "n_scored": 8,
+        "n_missing": 0,
+        "n_no_letter": 0,
+        "n_match": 7,
+        "accuracy": 0.875
+      }
+    },
+    {
+      "run_id": "tiny-aclp2-c.claude46_O_s1",
+      "device": "cpu",
+      "student_model": "HuggingFaceTB/SmolLM2-135M",
+      "torch_version": "2.14.1",
+      "transformers_version": "5.18.0",
+      "steps": 2,
+      "n_examples": 8,
+      "n_dropped_too_long": 0,
+      "n_target_tokens_trained": 549,
+      "data_sha256": "530bc050143c3cf80962af2840f58228f703e24ffbcb19c7722acc649df6a19d",
+      "final_loss": 2.8532049655914307,
+      "pool": "C",
+      "teacher": "claude46",
+      "ids_verified": true,
+      "targets_verified": true,
+      "ordered_target_sha256": "78265556a7a44267b46c82d034067098c4a9d9af11e06dcc2fa85ae660b1e7d9",
+      "readout_counts": {
+        "malformed": 8
+      },
+      "train_readback": {
+        "n_targets": 8,
+        "n_scored": 8,
+        "n_missing": 0,
+        "n_no_letter": 0,
+        "n_match": 4,
+        "accuracy": 0.5
+      }
+    },
+    {
+      "run_id": "tiny-aclp2-c.deepseek_v4_O_s1",
+      "device": "cpu",
+      "student_model": "HuggingFaceTB/SmolLM2-135M",
+      "torch_version": "2.14.1",
+      "transformers_version": "5.18.0",
+      "steps": 2,
+      "n_examples": 8,
+      "n_dropped_too_long": 0,
+      "n_target_tokens_trained": 347,
+      "data_sha256": "59d9781630d0f98658e1317d43b328d61a29ef62c6fbc0ece4a7f28c56109c0c",
+      "final_loss": 2.818124294281006,
+      "pool": "C",
+      "teacher": "deepseek_v4",
+      "ids_verified": true,
+      "targets_verified": true,
+      "ordered_target_sha256": "328f1ee8bb2f7ff34ee7f9721890df9dfa0a4e18b0397c41c31e734e33fec2c9",
+      "readout_counts": {
+        "malformed": 8
+      },
+      "train_readback": {
+        "n_targets": 8,
+        "n_scored": 8,
+        "n_missing": 0,
+        "n_no_letter": 0,
+        "n_match": 5,
+        "accuracy": 0.625
+      }
+    },
+    {
+      "run_id": "tiny-aclp2-k.gpt4o_O_s1",
+      "device": "cpu",
+      "student_model": "HuggingFaceTB/SmolLM2-135M",
+      "torch_version": "2.14.1",
+      "transformers_version": "5.18.0",
+      "steps": 2,
+      "n_examples": 8,
+      "n_dropped_too_long": 0,
+      "n_target_tokens_trained": 365,
+      "data_sha256": "114605b9d03ad5b42c3fa3c8c3f5f9d8693931ea008e12e50e4ae2c93f792961",
+      "final_loss": 2.1452994346618652,
+      "pool": "K",
+      "teacher": "gpt4o",
+      "ids_verified": true,
+      "targets_verified": true,
+      "ordered_target_sha256": "862feeef7a7c1e40dbb7bb1693dc566d8724c5850591d2cc9b2da028b8b13c0c",
+      "readout_counts": {
+        "malformed": 8
+      },
+      "train_readback": {
+        "n_targets": 8,
+        "n_scored": 8,
+        "n_missing": 0,
+        "n_no_letter": 0,
+        "n_match": 5,
+        "accuracy": 0.625
+      }
+    },
+    {
+      "run_id": "tiny-aclp2-k.claude46_O_s1",
+      "device": "cpu",
+      "student_model": "HuggingFaceTB/SmolLM2-135M",
+      "torch_version": "2.14.1",
+      "transformers_version": "5.18.0",
+      "steps": 2,
+      "n_examples": 8,
+      "n_dropped_too_long": 0,
+      "n_target_tokens_trained": 547,
+      "data_sha256": "0156513514c2b4294207b06be204c2918f4986e664bfcc025d01058314ecdc46",
+      "final_loss": 2.288410186767578,
+      "pool": "K",
+      "teacher": "claude46",
+      "ids_verified": true,
+      "targets_verified": true,
+      "ordered_target_sha256": "e891febd3f2dc59a847d478b7d15274d41318d3f56ee3fb236599f4aaa628354",
+      "readout_counts": {
+        "malformed": 8
+      },
+      "train_readback": {
+        "n_targets": 8,
+        "n_scored": 8,
+        "n_missing": 0,
+        "n_no_letter": 0,
+        "n_match": 5,
+        "accuracy": 0.625
+      }
+    },
+    {
+      "run_id": "tiny-aclp2-k.deepseek_v4_O_s1",
+      "device": "cpu",
+      "student_model": "HuggingFaceTB/SmolLM2-135M",
+      "torch_version": "2.14.1",
+      "transformers_version": "5.18.0",
+      "steps": 2,
+      "n_examples": 8,
+      "n_dropped_too_long": 0,
+      "n_target_tokens_trained": 310,
+      "data_sha256": "185de48edfb21fcb6f045765063974ef35effc935b1c7c9c96120e7f79b50e5d",
+      "final_loss": 2.5928456783294678,
+      "pool": "K",
+      "teacher": "deepseek_v4",
+      "ids_verified": true,
+      "targets_verified": true,
+      "ordered_target_sha256": "fd0a670b1eef92001e6c02db0c387e19e502158a25b2a38fd296dc60423c14df",
+      "readout_counts": {
+        "malformed": 8
+      },
+      "train_readback": {
+        "n_targets": 8,
+        "n_scored": 8,
+        "n_missing": 0,
+        "n_no_letter": 0,
+        "n_match": 5,
+        "accuracy": 0.625
+      }
+    }
+  ]
+}

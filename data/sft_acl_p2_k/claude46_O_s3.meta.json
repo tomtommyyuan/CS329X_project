@@ -1,0 +1,42 @@
+{
+  "n_examples": 1518,
+  "n_families": 865,
+  "variant_counts": {
+    "T1": 281,
+    "T3": 486,
+    "T5": 388,
+    "T6": 363
+  },
+  "order_counts": {
+    "1": 761,
+    "2": 757
+  },
+  "letter_counts": {
+    "A": 741,
+    "B": 777
+  },
+  "mean_target_chars": 361.5546772068511,
+  "max_target_chars": 666,
+  "mean_target_words": 57.635046113306984,
+  "mean_prompt_chars": 578.0256916996047,
+  "n_target_tokens": 106321,
+  "n_total_tokens": 307116,
+  "max_total_tokens": 558,
+  "n_dropped_too_long": 0,
+  "lone_cells": 4,
+  "split_cells": 13,
+  "split_families": 12,
+  "teacher": "claude46",
+  "version": "O",
+  "seed": 3,
+  "pool": "K",
+  "sha256": "ce1158d0e8bc9c53677ee7ae9e4cd39064b035ed73734c23ba6885022b40b193",
+  "prompt_ids_sha256": "8a0d6faa994a6decff46920f571838dc9c0a9d6f4d6ce12d8555da93c2637efb",
+  "ordered_ids_sha256": "ee5346801dba330ec96a4cd6d569f4dade666d139e408b682edc6c4a3f2a9960",
+  "ordered_prompts_sha256": "f494f5e2bc7b499a6dc30c9669f6215e26aaa11decf5fe3789dece0f6c7f5983",
+  "ordered_pairs_sha256": "94899aa5e4e6fe09e382680aab296f7ec901ea5eac5f9b4d477b25ff185e60fe",
+  "pairs_sha256": "fa0f7fed0074f270239c5c7ad62988c95daec54a9e963dc703b8a30243e0eb5f",
+  "stress_sha256": "576b8c1753dc54ca9df5efc0023bbfb8307476510a74068b34192ae4d27f19e0",
+  "tokenizer": "Qwen/Qwen3-4B-Base",
+  "source_sha256": "41f4a88a7139e94da07829b62e7545f26b8979f30df3043315d70e41a482872b"
+}

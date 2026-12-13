@@ -1,0 +1,42 @@
+{
+  "n_examples": 1518,
+  "n_families": 865,
+  "variant_counts": {
+    "T1": 281,
+    "T3": 486,
+    "T5": 388,
+    "T6": 363
+  },
+  "order_counts": {
+    "1": 761,
+    "2": 757
+  },
+  "letter_counts": {
+    "A": 743,
+    "B": 775
+  },
+  "mean_target_chars": 199.81422924901185,
+  "max_target_chars": 440,
+  "mean_target_words": 32.13109354413702,
+  "mean_prompt_chars": 578.0256916996047,
+  "n_target_tokens": 62262,
+  "n_total_tokens": 263057,
+  "max_total_tokens": 496,
+  "n_dropped_too_long": 0,
+  "lone_cells": 4,
+  "split_cells": 13,
+  "split_families": 12,
+  "teacher": "deepseek_v4",
+  "version": "O",
+  "seed": 2,
+  "pool": "K",
+  "sha256": "7527bd5595528a0c8ff0a09da71c37a49a1a98caa37c977d7e079a6d7f8dfcdf",
+  "prompt_ids_sha256": "8a0d6faa994a6decff46920f571838dc9c0a9d6f4d6ce12d8555da93c2637efb",
+  "ordered_ids_sha256": "358819311845da0df1bb4e1981dfb67630dd274621e4fd0c27eb18757b5ba09e",
+  "ordered_prompts_sha256": "5f1ae712165e5f779a5e7f3e659698584e7f7ccaebab15a7ddac57dbfbd61f41",
+  "ordered_pairs_sha256": "1d9b8caed4a34e9d54905437f7ab51ef0de03324922cca96704b222e31dce096",
+  "pairs_sha256": "fa0f7fed0074f270239c5c7ad62988c95daec54a9e963dc703b8a30243e0eb5f",
+  "stress_sha256": "576b8c1753dc54ca9df5efc0023bbfb8307476510a74068b34192ae4d27f19e0",
+  "tokenizer": "Qwen/Qwen3-4B-Base",
+  "source_sha256": "8d3318306b1c2bbbd1605bb36213007a111535f50251c47b4e3fe95d0a775502"
+}
