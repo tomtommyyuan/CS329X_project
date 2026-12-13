@@ -1,0 +1,7 @@
+pool,subset,n,families,split_n,split_families,split_pct
+C,shared,1609,916,842,468,52.33064
+C,matched,1602,914,841,467,52.49688
+C,strict,1518,865,791,439,52.10804
+K,shared,5281,1485,30,28,0.56807
+K,matched,1602,914,11,10,0.68664
+K,strict,1518,865,13,12,0.85639

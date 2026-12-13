@@ -1,6 +1,6 @@
 # ACL-P0　复算教师特异性、模仿忠实度与问法偏差
 
-- Status: planning
+- Status: in-progress
 - Created: 2026-12-13
 - Branch: experiment/acl-p0-analysis（计划实施分支）
 - Issue: none
@@ -30,7 +30,7 @@
 
 ## 3. 现在可执行的核验
 
-在当前工作区根目录运行。原型尚未入 Git，干净副本先按第 4 节登记脚本。参考环境为 Python 3.12.4、NumPy 2.5.3、pandas 3.0.6、SciPy 1.18.1、scikit-learn 1.9.1。
+在当前工作区根目录运行。原型和 127 项输入哈希已登记在 `output/acl_review/`。参考环境为 Python 3.12.4、NumPy 2.5.3、pandas 3.0.6、SciPy 1.18.1、scikit-learn 1.9.1。
 
 ```bash
 set -eu
@@ -55,7 +55,7 @@ done
 ## 4. 实施清单
 
 - [x] **0.1 复核本地基线。** 核验上节命令、9 张 CSV 逐字节一致、压力集导出 2,508 行、13 项现有测试通过。
-- [ ] **0.2 登记参考实现。** 从本工作区单独纳入上节三个脚本及其 9 张参考 CSV，保留原目录以兼容 `parents[2]`，记录依赖和输入 SHA-256。核验在干净副本里不借助被忽略的 SFT、缓存或密钥能执行上节命令。
+- [x] **0.2 登记参考实现。** 从本工作区单独纳入上节三个脚本及其 9 张参考 CSV，保留原目录以兼容 `parents[2]`，记录依赖和输入 SHA-256。核验在干净副本里不借助被忽略的 SFT、缓存或密钥能执行上节命令。
 - [ ] **0.3 封装共同指标。** 新增 `src/vcd/analysis/acl_metrics.py`、`tests/test_acl_metrics.py`，由显式 run 清单指定对照、教师、seed，返回每题判定、掩码、逐 seed 量和配对区间。核验手算例覆盖 X=y、反序、平局、缺序、最强对手改变、重复情境和零分母。支持 P1 固定外部参照及 P2 三个种子。
 - [ ] **0.4 补齐训练侧核查。** 分开统计双序有效但翻转、缺一序、格式失败和稳定保留。固化临时重建流程，按 `scripts/17b_e2c_demo_inputs.py:12–17` 依次合并 train_demo、pool_screen、对应池 new_demo，再对各教师运行 `scripts/10_build_sft_data.py`，参数为 `--config configs/train_e2c.yaml --versions O --seeds 1,2,3,4,5 --no-paired --order-policy stable_one`，显式指定 prompts、demos、teacher 和 out-dir。按池分到两个临时目录以免同名文件覆盖。核验 30 份文件与各 `.meta.json` 的 sha256 和 prompt_ids_sha256 均相同，原输入不改。
 - [ ] **0.5 生成可引用结果。** 新入口 `scripts/27_acl_p0.py --out results/acl/p0` 输出 `per_seed.csv`、`contrasts.csv`、`coverage.csv`、`framing.csv`、`selection.csv`、`manifest.json` 与 `summary.md`。每个估计保留基座、对照、老师、子集、指标、单位、两臂点估计及区间、差与区间、有效样本数。核验已有值与参考表差 ≤0.00001 pp，按原键全量比对，覆盖上节检查。
