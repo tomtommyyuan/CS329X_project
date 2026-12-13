@@ -32,7 +32,7 @@
 
 ## 3. 运行顺序与命令
 
-以下是**实施后**的命令模板。脚本 11 的加权参数和脚本 28 待新增。先在本地导出压力集，向计算环境同步无答案 JSONL、训练文件和冻结清单。SHA-256 应为 `9d33e6147fa57a063595f759d697f1c2d018d9184a62d6ec7acdefccc00bfba2`。三教师 × T5/T6 × 两序的 12 个零温示范均有效且行动一致，827 个候选留 627 个。核验与训练情境无交集。
+脚本 11 的加权参数和脚本 28 已实现。下方临时导出仅作独立复核，正式评测统一使用仓库中的 `results/acl/p0/inputs/stress627.jsonl`。SHA-256 应为 `9d33e6147fa57a063595f759d697f1c2d018d9184a62d6ec7acdefccc00bfba2`。三教师 × T5/T6 × 两序的 12 个零温示范均有效且行动一致，827 个候选留 627 个。核验与训练情境无交集。
 
 ```bash
 set -eu
@@ -55,7 +55,7 @@ do
 done
 ```
 
-先在已分配 GPU 的计算节点激活训练环境，设置 `run` 为单个 run 目录，`stress` 为同步的 JSONL 路径。按 `scripts/12_eval_student.py:77–134` 对每个 run 运行下列命令。`slurm/eval.sbatch:64–68` 会根据常规 test 文件跳过同 split 作业，压力集须单独指定输出目录并直接跑脚本 12。
+先在已分配 GPU 的计算节点激活训练环境，设置 `run` 为单个 run 目录，`stress` 为 `results/acl/p0/inputs/stress627.jsonl`。按 `scripts/12_eval_student.py:77–134` 对每个 run 运行下列命令。`slurm/eval.sbatch:64–68` 会根据常规 test 文件跳过同 split 作业，压力集须单独指定输出目录并直接跑脚本 12。
 
 ```bash
 set -eu
@@ -64,12 +64,12 @@ readout=(python scripts/12_eval_student.py --config configs/train_e2c.yaml --run
 "${readout[@]}" --split dev
 ```
 
-全组通过 1.5 后，脚本 28 核验正式冻结文件与所有训练门槛，将通过记录写入 `results/acl/p1/gates_passed.json`。在同一计算环境设置 `run` 和 `stress` 后单独执行正式评测。
+全组完成 train 和 dev 后，按 1.5 运行 `python scripts/28_acl_p1.py --stage gates`，仅全部通过后才会写入 `results/acl/p1/gates_passed.json`。在同一计算环境设置 `run` 和 `stress` 后单独执行正式评测。
 
 ```bash
 set -eu
-test -s results/acl/p1/design.json
-test -s results/acl/p1/gates_passed.json
+python scripts/28_acl_p1.py --stage check
+stress=results/acl/p0/inputs/stress627.jsonl
 readout=(python scripts/12_eval_student.py --config configs/train_e2c.yaml --run-dir "$run" --backend transformers --dtype float32 --batch-size 64)
 "${readout[@]}" --split test
 "${readout[@]}" --split test --prompts "$stress" --out "$run/eval_stress627"
@@ -86,9 +86,10 @@ readout=(python scripts/12_eval_student.py --config configs/train_e2c.yaml --run
 
 - [x] **1.1 权重装载与预检。** 新增装载器和 `tests/test_acl_weights.py`。核验乱序输入结果相同，坏键全部失败，六列统计复现 P0 的 weight_checks.csv。
 - [x] **1.2 损失与训练入口。** 接通参数、collator、损失和日志。核验全 1 时有 padding 的 fp32 损失与梯度对齐原实现，非均匀权重和末步累积与手算一致。运行 `.venv/bin/python -m pytest -q tests/test_acl_weights.py tests/test_sft_smoke.py tests/test_readout.py`。
-- [ ] **1.3 实现分析。** 拟定入口 `scripts/28_acl_p1.py --design results/acl/p1/design.json --stage gates`，正式读数齐备后改用 `--stage analyze`。按设计文件中的完整 run 名单和两个输出目录读取，五行训练清单只提供数据路径。核验方向样本数不平衡时仍各占一半，相同两臂差为零，缺序及空方向触发预期处理。
-- [ ] **1.4 小跑与冻结。** 两臂各用 8 条合成数据跑 tiny 两步。合成测试独立提供 ID、权重和预期哈希，不套用正式数据的边际约束。正式数据须通过 1.1 全量核验，再在独立目录用真实数据短跑检查显存和 dev 读数。核验无 NaN、无错位，写入 design.json 和五行清单。显存不足先优化有效行计算，保持正式批次不变。
+- [x] **1.3 实现分析。** 入口 `scripts/28_acl_p1.py --design results/acl/p1/design.json --stage gates`，正式读数齐备后改用 `--stage analyze`。按设计文件中的完整 run 名单和两个输出目录读取，五行训练清单只提供数据路径。核验方向样本数不平衡时仍各占一半，相同两臂差为零，缺序及空方向触发预期处理。
+- [x] **1.4a CPU 小跑与清单。** `HF_HUB_OFFLINE=1 .venv/bin/python scripts/28b_acl_p1_preflight.py --cpu-smoke` 两臂各用 8 条合成数据跑 tiny 两步。正式清单另用 `.venv/bin/python scripts/28_acl_p1.py --stage verify` 核验。
+- [ ] **1.4b GPU 短跑和最终冻结。** 在独立目录用真实数据短跑检查显存和 dev 读数。核验无 NaN、无错位。显存不足先优化有效行计算，保持正式批次不变。
 - [ ] **1.5 正式训练与门槛。** 完成 10 份 manifest、train 和 dev 读数。分别核验 395 步、2,497 和 1,500 行。按 `src/vcd/analysis/e1_metrics.py:1130–1141` 用原始 argmax 字母测 E1a，缺行 0，逐 run ≥0.95，同时报 answer 率。失败时保留配对，先排查工程错误，确属欠拟合则停在 dev 并记录，禁止择种子。
 - [ ] **1.6 锁定评测与写作。** 逐 run 核验常规 test 3,000 行、压力集 2,508 行，路径、run_id、键集合及哈希均正确。生成 `results/acl/p1/{exposure,coverage,per_seed,stress,original_test}.csv`、`manifest.json`、`summary.md`。独立重算主差和区间，论文表并排展示方向分项、ΔA 和 ΔΦ，记录负结果。
 
-**记录**　2026-12-13 仅有 P0 权重和压力集预检。拟采用 5 对种子，尚未改训练器、提交作业或查看新读数。
+**记录**　2026-12-13 CPU 部分已完成。五对权重与训练文件一致，见[暴露量](../results/acl/p1/exposure.csv)、[小跑](../results/acl/p1/cpu_smoke.json)、[设计](../results/acl/p1/design.json)。新实验尚未训练，GPU 显存、训练门槛和评测结果均待验证。
