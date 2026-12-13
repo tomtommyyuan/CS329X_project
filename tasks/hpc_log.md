@@ -1141,3 +1141,16 @@ dose 门通过，冻结 a332f77
 - base2 的 E7（21）需要先在 provenance.py 注册 smollm3-3b-e2c / -e2ck 两个 namespace。
 - SmolLM3 的 S_0 在 dev 和 test 上都是 100% malformed，§4 的"S_0 一致率"只能报不过门的 base_control。
 - `data/prompts/e2c_CK_prompts.jsonl` 的生成顺序与 sha256 记在本日第一段。
+
+## 2026-12-13　Mac 端 ACL 补实验交接
+
+本轮在本机离线完成。分支 `experiment/acl-p2-matched` 已包含 P0、P1 和 P2 的 CPU 工作。没有登录集群、提交作业、调用教师 API 或接触新的正式模型读数。三组设计文件是训练前清单，正式通过凭据在完成 train 和 dev 后产生。
+
+| 范围 | 记录 |
+|---|---|
+| P0 | 代码 `b43c325`、清单 `1cacd10`。75 个原始 O 学生、351 条参考结果及区间通过，隔离副本完整结果目录逐字节相同。 |
+| P1 | `b52ace4`。五对配重和正式输入已验证。新增可选加权路径，默认 SFT 不使用样本权重。两个小模型各训两步。 |
+| P2 | `5015fd7`。18 份输入和 6 个小模型读回已验证。48 条读数均为 malformed，只验证流程。60 组双人盲审待真人评分，私有文件不上传。 |
+| 验收 | 本机 pytest 309 passed、1 skipped（缺可选 vLLM）。三套设计均用临时合成数据验证门槛和报告，无合成结果入库。 |
+
+下一步见[交接说明](../results/acl/README.md)。在计算节点还原忽略的 SFT 数据并验证清单后，P1 先查显存，P2 先只训练 C 的 Claude s1。不要从本机同步任何私有盲审资料。
