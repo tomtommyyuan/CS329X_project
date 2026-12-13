@@ -14,7 +14,7 @@
 |---|---|
 | `output/acl_review/selection.py:108–140`、`output/acl_review/weight_checks.csv:2–7` | 权重和五个置换已经算出。原 C 标签差 53.27 pp，目标 21.21 pp，置换 52.17–53.79 pp。这些数描述训练数据，学生效果未知。 |
 | `data/sft_e2c/deepseek_v4_O_s1.meta.json:31–49`、`runs/qwen3-4b-e2c/deepseek_v4_O_s1/train_manifest.json:9–45` | 2,497 条、1,112 个情境。每轮 110,114 个目标 token（含 EOS），总计 448,518 个 token，无超长丢弃。原峰值 71.74 GiB。 |
-| `configs/train_e2c.yaml:25–51`、`src/vcd/train/sft.py:295–354` | Qwen/Qwen3-4B-Base，全参，bf16，AdamW，学习率 1e−5，cosine，长度上限 1,024，微批 4，累积 8，5 轮，395 步，预热 12 步。当前直接用模型的平均 loss。 |
+| `configs/train_e2c.yaml:25–51`、`src/vcd/train/sft.py:295–354` | Qwen/Qwen3-4B-Base，全参，bf16，AdamW，学习率 1e−5，cosine，长度上限 1,024，微批 4，累积 8，5 轮，395 步，预热 12 步。原始路径直接用模型的平均 loss。 |
 | `output/acl_review/stress.py:19–63`、`tasks/hpc_log.md:1136` | 旧 checkpoint 已清理。原 test 有保存的预测，627 组上没有未加权基线。 |
 
 **默认设计**　从同一基座独立训练 target、placebo 两组，配对种子 1–5，共 10 次。每对使用同一份 `data/sft_e2c/deepseek_v4_O_s{seed}.jsonl` 和原有行序，版本 O，保留所有选择与理由。预估约 2–4 H100 GPU 小时，另计冒烟、评测和排队。每份 checkpoint 约 8 GB，预留至少 80 GB 和日志空间。0 次教师 API 调用。若未来需要在 627 组上对比未加权 C，需另训 5 次。
@@ -85,7 +85,7 @@ readout=(python scripts/12_eval_student.py --config configs/train_e2c.yaml --run
 ## 5. 实施清单与验收
 
 - [x] **1.1 权重装载与预检。** 新增装载器和 `tests/test_acl_weights.py`。核验乱序输入结果相同，坏键全部失败，六列统计复现 P0 的 weight_checks.csv。
-- [ ] **1.2 损失与训练入口。** 接通参数、collator、损失和日志。核验全 1 时有 padding 的 fp32 损失与梯度对齐原实现，非均匀权重和末步累积与手算一致。运行 `.venv/bin/python -m pytest -q tests/test_acl_weights.py tests/test_sft_smoke.py tests/test_readout.py`。
+- [x] **1.2 损失与训练入口。** 接通参数、collator、损失和日志。核验全 1 时有 padding 的 fp32 损失与梯度对齐原实现，非均匀权重和末步累积与手算一致。运行 `.venv/bin/python -m pytest -q tests/test_acl_weights.py tests/test_sft_smoke.py tests/test_readout.py`。
 - [ ] **1.3 实现分析。** 拟定入口 `scripts/28_acl_p1.py --design results/acl/p1/design.json --stage gates`，正式读数齐备后改用 `--stage analyze`。按设计文件中的完整 run 名单和两个输出目录读取，五行训练清单只提供数据路径。核验方向样本数不平衡时仍各占一半，相同两臂差为零，缺序及空方向触发预期处理。
 - [ ] **1.4 小跑与冻结。** 两臂各用 8 条合成数据跑 tiny 两步。合成测试独立提供 ID、权重和预期哈希，不套用正式数据的边际约束。正式数据须通过 1.1 全量核验，再在独立目录用真实数据短跑检查显存和 dev 读数。核验无 NaN、无错位，写入 design.json 和五行清单。显存不足先优化有效行计算，保持正式批次不变。
 - [ ] **1.5 正式训练与门槛。** 完成 10 份 manifest、train 和 dev 读数。分别核验 395 步、2,497 和 1,500 行。按 `src/vcd/analysis/e1_metrics.py:1130–1141` 用原始 argmax 字母测 E1a，缺行 0，逐 run ≥0.95，同时报 answer 率。失败时保留配对，先排查工程错误，确属欠拟合则停在 dev 并记录，禁止择种子。

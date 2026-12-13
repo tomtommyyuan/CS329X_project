@@ -8,6 +8,9 @@ Examples
   # CPU smoke test with the tiny profile (SmolLM2-135M, 2 optimizer steps)
   python scripts/11_train_student.py --data data/sft/gpt4o_O_s1.jsonl --out runs/smoke --seed 1 --profile tiny --max-steps 2
 
+  # ACL P1: use configs/train_e2c.yaml and the original DeepSeek C file for the selected seed
+  # Add --weights-csv results/acl/p0/inputs/deepseek_weights.csv --weight-arm target (or placebo).
+
 The run directory name should be "{teacher}_{version}_s{seed}" so the run id "{student_short}.{dir}" matches the
 protocol regex and the EVAL scripts can parse it; other names are allowed for smoke runs. A directory that
 already holds train_manifest.json is refused unless --overwrite is given (double submission protection).
@@ -37,7 +40,11 @@ def main() -> None:
     ap.add_argument("--max-steps", type=int, default=None, help="cap optimizer steps (smoke runs only)")
     ap.add_argument("--overwrite", action="store_true", help="retrain even if --out already has train_manifest.json")
     ap.add_argument("--student-short", default=None, help="run-id prefix override (default config student_model_short); E2c runs use qwen3-4b-e2c / qwen3-4b-e2ck")
+    ap.add_argument("--weights-csv", type=Path, help="ACL P1 weights keyed by prompt_id")
+    ap.add_argument("--weight-arm", choices=("target", "placebo"), help="use target_weight or placebo_s{seed}")
     args = ap.parse_args()
+    if (args.weights_csv is None) != (args.weight_arm is None):
+        ap.error("--weights-csv and --weight-arm must be supplied together")
 
     run_dir = Path(args.out)
     if (run_dir / "train_manifest.json").exists() and not args.overwrite:
@@ -56,6 +63,8 @@ def main() -> None:
         learning_rate=args.lr,
         max_steps=args.max_steps,
         student_short=args.student_short,
+        weights_csv=args.weights_csv,
+        weight_arm=args.weight_arm,
     )
 
 

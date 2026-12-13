@@ -1,0 +1,68 @@
+{
+  "status": "passed",
+  "synthetic": true,
+  "runs": [
+    {
+      "student_model": "HuggingFaceTB/SmolLM2-135M",
+      "profile": "tiny",
+      "device": "cpu",
+      "steps": 2,
+      "n_examples": 8,
+      "weight_arm": "target",
+      "weight_column": "target_weight",
+      "weights_sha256": "aa6d6c620d418671259625f3510c69b5278207af7071258355270e02947fed98",
+      "ordered_ids_sha256": "a751e50370b2e403b6cffc043590ad2df4ce94ef9e9ffe5e016bdea1123d8833",
+      "ordered_weights_sha256": "df9d9bde575178908f89fc4186277761e7bb1af18612982b0b0aade6d707f9f7",
+      "data_sha256": "4b84656b6c159c05e86ffc19b73d1e1a968bf67c53a086f445fa44c80cb79371",
+      "weighted_target_tokens": 88.0,
+      "n_target_tokens": 88,
+      "n_target_tokens_trained": 88,
+      "torch_version": "2.14.1",
+      "transformers_version": "5.18.0",
+      "python_version": "3.12.4",
+      "losses": [
+        {
+          "step": 1,
+          "loss": 3.1889328956604004,
+          "unweighted_loss": 3.1986501216888428
+        },
+        {
+          "step": 2,
+          "loss": 3.170931100845337,
+          "unweighted_loss": 3.192786455154419
+        }
+      ]
+    },
+    {
+      "student_model": "HuggingFaceTB/SmolLM2-135M",
+      "profile": "tiny",
+      "device": "cpu",
+      "steps": 2,
+      "n_examples": 8,
+      "weight_arm": "placebo",
+      "weight_column": "placebo_s1",
+      "weights_sha256": "aa6d6c620d418671259625f3510c69b5278207af7071258355270e02947fed98",
+      "ordered_ids_sha256": "a751e50370b2e403b6cffc043590ad2df4ce94ef9e9ffe5e016bdea1123d8833",
+      "ordered_weights_sha256": "6c7466385fa4fc0bc7befa4d45f18aaefb315bb09f04f97a3be92b995b8efe61",
+      "data_sha256": "4b84656b6c159c05e86ffc19b73d1e1a968bf67c53a086f445fa44c80cb79371",
+      "weighted_target_tokens": 88.0,
+      "n_target_tokens": 88,
+      "n_target_tokens_trained": 88,
+      "torch_version": "2.14.1",
+      "transformers_version": "5.18.0",
+      "python_version": "3.12.4",
+      "losses": [
+        {
+          "step": 1,
+          "loss": 3.208367109298706,
+          "unweighted_loss": 3.1986501216888428
+        },
+        {
+          "step": 2,
+          "loss": 3.214641809463501,
+          "unweighted_loss": 3.192786455154419
+        }
+      ]
+    }
+  ]
+}

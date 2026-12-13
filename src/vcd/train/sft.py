@@ -41,6 +41,7 @@ from typing import Any, Iterable, Optional, Sequence
 
 from vcd.config import PROJECT_ROOT
 from vcd.train.data import RUN_ID_RE, RUN_NAME_RE, load_sft_rows, load_train_yaml
+from vcd.train.weights import load_p1_weights, weighted_causal_loss
 
 IGNORE_INDEX = -100
 
@@ -96,7 +97,7 @@ def tokenize_example(tokenizer, text_prompt: str, text_target: str, max_seq_len:
 class TokenizedData:
     """All examples of one SFT file in file order plus the counts the manifest needs."""
 
-    examples: list[dict[str, list[int]]]
+    examples: list[dict[str, Any]]
     n_examples: int
     n_dropped_too_long: int
     n_target_tokens: int  # target + EOS, one epoch
@@ -104,16 +105,21 @@ class TokenizedData:
     dropped_prompt_ids: list[str] = field(default_factory=list)
 
 
-def tokenize_rows(tokenizer, rows: Sequence[dict], max_seq_len: int) -> TokenizedData:
+def tokenize_rows(tokenizer, rows: Sequence[dict], max_seq_len: int,
+                  weights: Optional[Sequence[float]] = None) -> TokenizedData:
     """Tokenize every row in order (order is the protocol: never sort or shuffle here)."""
     examples: list[dict] = []
     dropped: list[str] = []
     n_tgt = n_tot = 0
-    for r in rows:
+    if weights is not None and len(weights) != len(rows):
+        raise ValueError("need one weight per input row before filtering")
+    for i, r in enumerate(rows):
         ex = tokenize_example(tokenizer, r["text_prompt"], r["text_target"], max_seq_len)
         if ex is None:
             dropped.append(r.get("prompt_id", "?"))
             continue
+        if weights is not None:
+            ex["weight"] = weights[i]
         n_tgt += ex["n_target_tokens"]
         n_tot += len(ex["input_ids"])
         examples.append(ex)
@@ -126,7 +132,7 @@ class SftCollator:
 
     pad_id: int
 
-    def __call__(self, batch: Sequence[dict[str, list[int]]]) -> dict:
+    def __call__(self, batch: Sequence[dict[str, Any]]) -> dict:
         import torch
 
         width = max(len(ex["input_ids"]) for ex in batch)
@@ -138,7 +144,10 @@ class SftCollator:
             input_ids[i, :n] = torch.tensor(ex["input_ids"], dtype=torch.long)
             labels[i, :n] = torch.tensor(ex["labels"], dtype=torch.long)
             attention[i, :n] = 1
-        return {"input_ids": input_ids, "labels": labels, "attention_mask": attention}
+        result = {"input_ids": input_ids, "labels": labels, "attention_mask": attention}
+        if any("weight" in ex for ex in batch):
+            result["weights"] = torch.tensor([ex["weight"] for ex in batch], dtype=torch.float32)
+        return result
 
 
 # --------------------------------------------------------------------------------------------- helpers
@@ -261,6 +270,8 @@ def train_sft(
     learning_rate: Optional[float] = None,
     max_steps: Optional[int] = None,
     student_short: Optional[str] = None,
+    weights_csv: Optional[str | Path] = None,
+    weight_arm: Optional[str] = None,
     log=print,
 ) -> dict[str, Any]:
     """Train one student on one SFT file and return the manifest (also written to run_dir/train_manifest.json).
@@ -271,6 +282,8 @@ def train_sft(
     `max_steps` caps the number of optimizer steps (smoke runs); the cosine schedule is then computed over
     that cap so the smoke run is a shrunk copy of a real run.
     """
+    if (weights_csv is None) != (weight_arm is None):
+        raise ValueError("weights_csv and weight_arm must be supplied together")
     import numpy as np
     import torch
     from torch.utils.data import DataLoader
@@ -302,10 +315,20 @@ def train_sft(
     # ---- data (file order == training order)
     rows = read_sft_rows(data_path)
     identity = resolve_run_identity(run_dir, student_short, rows, seed)
+    weights, weight_info = None, {}
+    if weight_arm is not None:
+        tiny = cfg.get("profile") == "tiny"
+        if not tiny and (identity["teacher"], identity["version"]) != ("deepseek_v4", "O"):
+            raise ValueError("ACL P1 expects a DeepSeek original C run")
+        weights, weight_info = load_p1_weights(weights_csv, data_path, rows, weight_arm, seed, tiny=tiny)
     tokenizer = AutoTokenizer.from_pretrained(model_name)
     if tokenizer.pad_token_id is None:
         tokenizer.pad_token = tokenizer.eos_token
-    data = tokenize_rows(tokenizer, rows, max_seq_len)
+    data = tokenize_rows(tokenizer, rows, max_seq_len, weights)
+    if weights is not None:
+        if data.n_dropped_too_long:
+            raise ValueError("P1 cannot drop rows after the weight join")
+        weight_info["weighted_target_tokens"] = math.fsum(ex["weight"] * ex["n_target_tokens"] for ex in data.examples)
     if data.n_examples == 0:
         raise ValueError(f"no trainable examples in {data_path} (all {len(rows)} rows dropped as too long?)")
     log(f"[sft] {identity['run_id']}: {data.n_examples} examples ({data.n_dropped_too_long} dropped > {max_seq_len} tokens), "
@@ -340,6 +363,7 @@ def train_sft(
     step = 0
     final_loss: Optional[float] = None
     running: list[float] = []
+    unweighted_running: list[float] = []
     n_target_trained = 0  # loss tokens actually seen (all epochs), exact even when max_steps cuts the run
     group_sizes = accumulation_group_sizes(micro_per_epoch, accum)  # last group of an epoch may be partial
     done = False
@@ -347,12 +371,25 @@ def train_sft(
         micro_idx = 0
         for batch in loader:
             batch = {k: v.to(device) for k, v in batch.items()}
-            with torch.autocast(device_type="cuda", dtype=torch.bfloat16, enabled=use_bf16):
-                out = model(**batch)
-            loss = out.loss / group_sizes[micro_idx // accum]  # mean over the micro-batches of THIS step
+            labels = batch["labels"]
+            if weights is None:
+                with torch.autocast(device_type="cuda", dtype=torch.bfloat16, enabled=use_bf16):
+                    out = model(**batch)
+                micro_loss = out.loss
+            else:
+                batch_weights = batch.pop("weights")
+                batch.pop("labels")
+                with torch.autocast(device_type="cuda", dtype=torch.bfloat16, enabled=use_bf16):
+                    logits = model(**batch).logits
+                micro_loss, unweighted = weighted_causal_loss(logits, labels, batch_weights)
+                del logits
+                if not torch.isfinite(micro_loss):
+                    raise FloatingPointError(f"non-finite weighted loss at epoch {epoch}, microbatch {micro_idx}")
+                unweighted_running.append(float(unweighted))
+            loss = micro_loss / group_sizes[micro_idx // accum]  # mean over the micro-batches of THIS step
             loss.backward()
-            running.append(float(out.loss.detach()))
-            n_target_trained += int((batch["labels"] != IGNORE_INDEX).sum())
+            running.append(float(micro_loss.detach()))
+            n_target_trained += int((labels != IGNORE_INDEX).sum())
             micro_idx += 1
             is_last_micro = micro_idx == micro_per_epoch
             if micro_idx % accum == 0 or is_last_micro:
@@ -362,9 +399,14 @@ def train_sft(
                 optimizer.zero_grad(set_to_none=True)
                 step += 1
                 final_loss = float(np.mean(running))
+                if weights is not None:
+                    weight_info["final_unweighted_loss"] = float(np.mean(unweighted_running))
+                    unweighted_running.clear()
                 if step % logging_steps == 0 or step == total_steps or step == 1:
                     rec = {"step": step, "loss": final_loss, "lr": scheduler.get_last_lr()[0],
                            "epoch": round(epoch + micro_idx / micro_per_epoch, 4), "elapsed_s": round(time.time() - t0, 1)}
+                    if weights is not None:
+                        rec["unweighted_loss"] = weight_info["final_unweighted_loss"]
                     log_f.write(json.dumps(rec) + "\n")
                     log_f.flush()
                     log(f"[sft] step {step}/{total_steps} loss {final_loss:.4f} lr {rec['lr']:.2e} epoch {rec['epoch']}")
@@ -391,6 +433,7 @@ def train_sft(
 
     manifest = {
         **identity,
+        **weight_info,
         "student_model": model_name,
         "student_model_short": student_short,
         "data_path": str(data_path),
