@@ -53,7 +53,7 @@ STUDENT_SHORT=qwen3-4b-aclp2-c CONFIG=configs/train_e2c.yaml EXTRA_ARGS="" \
   DATA_LIST=data/sft_acl_p2_c/runs.txt sbatch --array=0 slurm/train.sbatch
 ```
 
-**预设分支**　缺行先修评测。若 Claude C s1 达到 E1a ≥0.95，计入正式 18 次，后续同目录由 `slurm/train.sbatch:47–82` 跳过已核验的首个 run。若确属欠拟合，在接触新 test 前只允许一次统一调整，另建与原配置仅轮数不同的 `configs/train_acl_p2_10ep.yaml`。六组全部从基座训 10 轮，480 步、预热 15 步，使用全新目录。首个诊断 run 另计，训练预算约翻倍。保留决策记录，禁止按老师分别挑轮数。
+**预设分支**　首个训练完成后，在其 1,518 条训练读数齐备时运行 `python scripts/30_acl_p2.py --stage pilot`，记录 `pilot_decision.json`。缺行先修评测。若 Claude C s1 达到 E1a ≥0.95，计入正式 18 次，后续同目录由 `slurm/train.sbatch:47–82` 跳过已核验的首个 run。若确属欠拟合，在接触新 test 前只允许一次统一调整，另建与原配置仅轮数不同的 `configs/train_acl_p2_10ep.yaml`。六组全部从基座训 10 轮，480 步、预热 15 步，使用全新目录。此时后续脚本 30 的各阶段均使用 `--design results/acl/p2/design_10ep.json`。首个诊断 run 另计，训练预算约翻倍。保留决策记录，禁止按老师分别挑轮数。
 
 ```bash
 set -eu
@@ -69,7 +69,7 @@ done
 
 - 按 P1 第 3 节的脚本 12 在 GPU 计算节点逐个评测。`--config` 使用实际配置，`--split train --prompts data/prompts/e2c_C_prompts.jsonl` 用于 C，K 改为 `data/prompts/e2c_K_prompts.jsonl`。train 仅 1,518 行，dev 1,500 行，test 3,000 行。统一 transformers、float32、batch 64。各 run 独立目录，保留读数、配置和日志。
 - E1a 要求 18 个学生各自训练字母复现率 ≥0.95、缺行 0。另报 answer 率。E1b 在 C 上对六个有向师对分别按 `contested_alignment` 汇总三种子，以情境配对重抽 10,000 次、种子 0，各自 95% 下限须 >0.5。K 的分歧支持太少，仅作描述。若全组训练门槛未过，记录失败并停在 dev。不能舍弃某一教师或种子后继续。
-- 先用 dev 核验管线，在 `results/acl/p2/design.json` 和 `tasks/hpc_log.md` 冻结配置、清单、代码提交、指标及判读，再跑一次 test。复用原 300 个 test 情境，无法提供全新样本上的独立复现。
+- 先用 dev 核验管线，在 `results/acl/p2/design.json` 和 `tasks/hpc_log.md` 冻结配置、清单、代码提交、指标及判读，再跑一次 test。复用原 300 个 test 情境，无法提供全新样本上的独立复现。脚本 30 的 `--stage check` 会复核门槛和所选训练轮数，`--stage analyze` 在原测试读数齐备后生成主表。
 
 ### 2.3 统计分析
 
@@ -88,7 +88,7 @@ done
 
 - [x] **2.1 锁定盲审样本。** 实现 `scripts/31_acl_p2_audit.py export --families results/acl/p0/inputs/stress_families.csv --out "$private"`，输出到访问受限的工作目录。核验四层各 15、重跑哈希一致、两份表同题无泄露。此步可在 P0 情境表锁定后立即开始。
 - [x] **2.2 构建匹配数据。** 实现脚本 29、元数据及忽略规则。核验 18 份文件满足第 2.1 节的跨教师和跨池逐行断言，错误配对及错序测试会失败。
-- [ ] **2.3 实现结果分析。** 入口拟为 `scripts/30_acl_p2.py --design results/acl/p2/design.json --stage gates`，从设计文件读六组 run 列表和配置。先验收训练和 dev，冻结后用 `--stage analyze`。复用 P0 指标和 E1 训练诊断。核验所有学生相同时 Φ 为零，人工构造独异题时符号正确，空分母和缺 run 单独处理。
+- [x] **2.3 实现结果分析。** 入口为 `scripts/30_acl_p2.py --design results/acl/p2/design.json --stage gates`，从设计文件读六组 run 列表和配置。先验收训练和 dev，冻结后用 `--stage analyze`。复用 P0 指标和 E1 训练诊断。核验所有学生相同时 Φ 为零，人工构造独异题时符号正确，空分母和缺 run 单独处理。
 - [x] **2.4a CPU 小跑。** 用 `.venv/bin/python scripts/29b_acl_p2_smoke.py` 在六组各取共同的 8 个配对位置做 tiny 两步测试，核验读回的 ID 与目标。
 - [ ] **2.4b 正式训练。** 记录 Claude s1 的判断，再按冻结分支补齐正式训练。验收 18 份一致配置的 manifest、复现率及六个 E1b 区间。
 - [ ] **2.5 评测并汇总。** 过门后按冻结版本生成 `results/acl/p2/{balance,train_gates,coverage,per_seed,matched_test}.csv` 和 `manifest.json`。核验宏平均可由三个教师差重建。结果含零或反向均如实保留。
