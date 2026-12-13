@@ -1,8 +1,8 @@
 # ACL-P1　重加权能否改善 DeepSeek 学生在两种问法下的忠实度
 
-- Status: planning
+- Status: in-progress
 - Created: 2026-12-13
-- Branch: experiment/acl-p1-reweighting（计划实施分支）
+- Branch: experiment/acl-p1-reweighting
 - Issue: none
 - [实验总表](../docs/03_experiments.md) · 依赖 [P0 复算与清单](2026-12-13-acl-p0-analysis.md) · 与 [P2 输入匹配和盲审](2026-12-13-acl-p2-matched.md) 可并行
 
@@ -84,7 +84,7 @@ readout=(python scripts/12_eval_student.py --config configs/train_e2c.yaml --run
 
 ## 5. 实施清单与验收
 
-- [ ] **1.1 权重装载与预检。** 新增装载器和 `tests/test_acl_weights.py`。核验乱序输入结果相同，坏键全部失败，六列统计复现 P0 的 weight_checks.csv。
+- [x] **1.1 权重装载与预检。** 新增装载器和 `tests/test_acl_weights.py`。核验乱序输入结果相同，坏键全部失败，六列统计复现 P0 的 weight_checks.csv。
 - [ ] **1.2 损失与训练入口。** 接通参数、collator、损失和日志。核验全 1 时有 padding 的 fp32 损失与梯度对齐原实现，非均匀权重和末步累积与手算一致。运行 `.venv/bin/python -m pytest -q tests/test_acl_weights.py tests/test_sft_smoke.py tests/test_readout.py`。
 - [ ] **1.3 实现分析。** 拟定入口 `scripts/28_acl_p1.py --design results/acl/p1/design.json --stage gates`，正式读数齐备后改用 `--stage analyze`。按设计文件中的完整 run 名单和两个输出目录读取，五行训练清单只提供数据路径。核验方向样本数不平衡时仍各占一半，相同两臂差为零，缺序及空方向触发预期处理。
 - [ ] **1.4 小跑与冻结。** 两臂各用 8 条合成数据跑 tiny 两步。合成测试独立提供 ID、权重和预期哈希，不套用正式数据的边际约束。正式数据须通过 1.1 全量核验，再在独立目录用真实数据短跑检查显存和 dev 读数。核验无 NaN、无错位，写入 design.json 和五行清单。显存不足先优化有效行计算，保持正式批次不变。

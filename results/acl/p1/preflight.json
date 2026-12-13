@@ -1,0 +1,27 @@
+{
+  "status": "verified",
+  "config_sha256": "8359e70d69fadc70383d8c60ab1d5679c3d8b2ffefab376d6bd7b67c7184eb74",
+  "model": "Qwen/Qwen3-4B-Base",
+  "tokenizer_commit": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+  "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+  "weights_sha256": "069f725d227ea4429a0151de60905f6661d23986ad2d8f88bb6770f85799785c",
+  "checks_sha256": "6df078aa7016373ec894686c998093e9d959c472d59d0bde1ef1c3a9bf669650",
+  "exposure_sha256": "b57bc3774dc47bd86624b89ec867fc257ae19e93dbc14c4f3844add1f18762d4",
+  "runs_sha256": "87c646d0aa989c88f4bb20ce4874c22ea887a8ec0ad90a89aa445984f31d9cdd",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "beta": {
+    "T5": -0.5259090624120151,
+    "T6": 1.1650084968167957
+  },
+  "n_target_tokens": 110114,
+  "n_total_tokens": 448518,
+  "n_dropped_too_long": 0,
+  "max_seq_len_seen": 562,
+  "exposure_definition": "Per epoch. n_i includes EOS. g = number of microbatches in update. answer_exposure uses w_i/(g * sum_micro n), exposure uses n_i times that. These are loss coefficients, not gradient measurements. Probability columns are fractions."
+}
