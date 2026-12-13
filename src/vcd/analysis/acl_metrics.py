@@ -76,7 +76,11 @@ def teachers(folder: Path, split: str, prompts: dict[str, Prompt],
     def wide(key: str) -> pd.DataFrame:
         return df.pivot(index=["family_id", "variant"], columns="teacher", values=key).reindex(index=idx, columns=TEACHERS)
 
-    return wide("p_sym").to_numpy(), wide("stable").eq(True).all(axis=1).to_numpy(), counts
+    sym = wide("p_sym").to_numpy()
+    for i, info in enumerate(counts):
+        info.update(rejected_orders=info["n"] - info.get("answer", 0), missing_cells=int(np.isnan(sym[:, i]).sum()),
+                    ties=int((sym[:, i] == .5).sum()))
+    return sym, wide("stable").eq(True).all(axis=1).to_numpy(), counts
 
 
 def load_arm(run_ids: list[list[str]], root: Path, split: str, prompts: dict[str, Prompt],

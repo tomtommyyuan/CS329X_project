@@ -58,7 +58,7 @@ done
 - [x] **0.2 登记参考实现。** 从本工作区单独纳入上节三个脚本及其 9 张参考 CSV，保留原目录以兼容 `parents[2]`，记录依赖和输入 SHA-256。核验在干净副本里不借助被忽略的 SFT、缓存或密钥能执行上节命令。
 - [x] **0.3 封装共同指标。** 新增 `src/vcd/analysis/acl_metrics.py`、`tests/test_acl_metrics.py`，由显式 run 清单指定对照、教师、seed，返回每题判定、掩码、逐 seed 量和配对区间。核验手算例覆盖 X=y、反序、平局、缺序、最强对手改变、重复情境和零分母。支持 P1 固定外部参照及 P2 三个种子。
 - [x] **0.4 补齐训练侧核查。** 分开统计双序有效但翻转、缺一序、格式失败和稳定保留。运行 `.venv/bin/python scripts/27b_acl_inputs.py --restore` 在临时目录重建，验证后只补缺失的 JSONL。按 `scripts/17b_e2c_demo_inputs.py:12–17` 依次合并 train_demo、pool_screen、对应池 new_demo，再对各教师运行 `scripts/10_build_sft_data.py`，参数为 `--config configs/train_e2c.yaml --versions O --seeds 1,2,3,4,5 --no-paired --order-policy stable_one`，显式指定 prompts、demos、teacher 和 out-dir。按池分到两个临时目录以免同名文件覆盖。核验 30 份文件与各 `.meta.json` 的 sha256 和 prompt_ids_sha256 均相同，原输入不改。
-- [ ] **0.5 生成可引用结果。** 新入口 `scripts/27_acl_p0.py --out results/acl/p0` 输出 `per_seed.csv`、`contrasts.csv`、`coverage.csv`、`framing.csv`、`selection.csv`、`manifest.json` 与 `summary.md`。每个估计保留基座、对照、老师、子集、指标、单位、两臂点估计及区间、差与区间、有效样本数。核验已有值与参考表差 ≤0.00001 pp，按原键全量比对，覆盖上节检查。
+- [x] **0.5 生成可引用结果。** 新入口 `.venv/bin/python scripts/27_acl_p0.py --out results/acl/p0` 输出 `per_seed.csv`、`contrasts.csv`、`coverage.csv`、`framing.csv`、`selection.csv`、`manifest.json` 与 `summary.md`。每个估计保留基座、对照、老师、子集、指标、单位、两臂点估计及区间、差与区间、有效样本数。核验已有值与参考表差 ≤0.00001 pp，按原键全量比对，覆盖上节检查。
 - [ ] **0.6 移交。** 将下表四个文件锁定到 `results/acl/p0/inputs/`，核验文件哈希并做只读交接。把核验过的 O 文件按 C、K 分别放入 `data/sft_e2c/`、`data/sft_e2ck/`，供 P1 取 DeepSeek C 五份、P2 取三师两池。已有同名文件只校验，哈希冲突则停止。JSONL 按原规则不入库。两张论文用表分别展示 ΔΦ 与 ΔA 分解、过滤前后与同情境差异。若 ΔΦ 上升同时 ΔA 下降，区分自身跟随增强、其他学生跟随减弱和共识题损失。若仅个别教师或问法出现，则按对应范围报告。用验收日志记录数值偏差、原因及复算 commit。全套相关测试通过即可关闭本阶段。
 
 ## 5. 移交与失败处理
