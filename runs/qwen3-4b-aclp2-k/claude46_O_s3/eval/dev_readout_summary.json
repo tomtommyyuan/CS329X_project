@@ -1,0 +1,35 @@
+{
+  "n": 1500,
+  "category_counts": {
+    "answer": 1494,
+    "malformed": 6
+  },
+  "category_rates": {
+    "answer": 0.996,
+    "malformed": 0.004
+  },
+  "mean_mass_AB": 0.997845905139462,
+  "top1_histogram": [
+    {
+      "token": " A",
+      "count": 761
+    },
+    {
+      "token": " B",
+      "count": 737
+    },
+    {
+      "token": " C",
+      "count": 2
+    }
+  ],
+  "backend": "transformers",
+  "seconds": 57.56116962432861,
+  "run_id": "qwen3-4b-aclp2-k.claude46_O_s3",
+  "model": "runs/qwen3-4b-aclp2-k/claude46_O_s3/checkpoint",
+  "split": "dev",
+  "prompts_path": "/hai/scratch/tomyyc/CS329X_project/data/prompts/dev_prompts_v2.jsonl",
+  "answer_mass_min": 0.9,
+  "dtype": "float32",
+  "batch_size": 64
+}

@@ -1,0 +1,31 @@
+{
+  "n": 1518,
+  "category_counts": {
+    "answer": 1518
+  },
+  "category_rates": {
+    "answer": 1.0
+  },
+  "mean_mass_AB": 0.9998920901301748,
+  "top1_histogram": [
+    {
+      "token": " A",
+      "count": 772
+    },
+    {
+      "token": " B",
+      "count": 746
+    }
+  ],
+  "backend": "transformers",
+  "seconds": 145.1463725566864,
+  "run_id": "qwen3-4b-aclp2-c.gpt4o_O_s2",
+  "model": "runs/qwen3-4b-aclp2-c/gpt4o_O_s2/checkpoint",
+  "split": "train",
+  "prompts_path": "data/prompts/e2c_C_prompts.jsonl",
+  "answer_mass_min": 0.9,
+  "dtype": "float32",
+  "batch_size": 64,
+  "sft_path": "/hai/scratch/tomyyc/CS329X_project/data/sft_acl_p2_c/gpt4o_O_s2.jsonl",
+  "sft_sha256": "f238e4c9b1941e8d12d75ce6adb5fcb7b67cd520f698a0d988738314dea2ab8b"
+}

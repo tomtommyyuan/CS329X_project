@@ -90,7 +90,7 @@ done
 - [x] **2.2 构建匹配数据。** 实现脚本 29、元数据及忽略规则。核验 18 份文件满足第 2.1 节的跨教师和跨池逐行断言，错误配对及错序测试会失败。
 - [x] **2.3 实现结果分析。** 入口为 `scripts/30_acl_p2.py --design results/acl/p2/design.json --stage gates`，从设计文件读六组 run 列表和配置。先验收训练和 dev，冻结后用 `--stage analyze`。复用 P0 指标和 E1 训练诊断。核验所有学生相同时 Φ 为零，人工构造独异题时符号正确，空分母和缺 run 单独处理。
 - [x] **2.4a CPU 小跑。** 用 `.venv/bin/python scripts/29b_acl_p2_smoke.py` 在六组各取共同的 8 个配对位置做 tiny 两步测试，核验读回的 ID 与目标。
-- [ ] **2.4b 正式训练。** 记录 Claude s1 的判断，再按冻结分支补齐正式训练。验收 18 份一致配置的 manifest、复现率及六个 E1b 区间。
+- [x] **2.4b 正式训练。** 记录 Claude s1 的判断，再按冻结分支补齐正式训练。验收 18 份一致配置的 manifest、复现率及六个 E1b 区间。
 - [ ] **2.5 评测并汇总。** 过门后按冻结版本生成 `results/acl/p2/{balance,train_gates,coverage,per_seed,matched_test}.csv` 和 `manifest.json`。核验宏平均可由三个教师差重建。结果含零或反向均如实保留。
 - [x] **2.6a 评分脚本。** 实现 `scripts/31_acl_p2_audit.py score --key "$private/key.csv" --ratings "$private/a.csv" "$private/b.csv" --out results/acl/p2` 和坏表测试。合成数据仅用于临时测试。
 - [ ] **2.6b 完成盲审与论文表。** 验收两人各 60 组、共 480 个条目评分。交付匿名汇总 `results/acl/p2/audit_summary.csv` 和 `audit_summary.md`，记录评审背景、招募、耗时、报酬、争议及限制。两人未完成时将盲审标为待补，训练结果可独立报告。
@@ -98,3 +98,5 @@ done
 **记录**　2026-12-13 双人盲表已分别导出至本机 `.acl_private/p2-audit/a.csv` 和 `b.csv`，核验 60 组原文及匿名编码。映射表和评分文件不入库。见[评分说明](../results/acl/p2/audit_instructions.md)和[抽样记录](../results/acl/p2/audit_design.json)。尚未发送、招募评审或录入真人评分。
 
 **CPU 验收**　[18 份输入的平衡情况](../results/acl/p2/balance.csv)和[小模型回读](../results/acl/p2/cpu_smoke.json)已记录。生成文件逐字节可复现，48 条小模型读数完整，但字母概率均未到 0.9，全部标为 malformed。该检查仅覆盖小模型训练与保存重载。
+
+**HPC 记录**　2026-12-13 2.4b 完成，详见 [hpc_log](hpc_log.md) 的「HPC：ACL 补实验 GPU 阶段」。Claude C s1 的 E1a 为 0.9717，[决定](../results/acl/p2/pilot_decision.json)全组 5 轮并沿用 `results/acl/p2/design.json`。18 份 manifest 配置一致，各 240 步，train 1,518 行、dev 1,500 行。E1a：C 的 Claude 0.963–0.972、DeepSeek 0.991–0.997、GPT-4o 0.987–0.990，K 全部 ≥0.998，缺行 0。C 的六个有向 E1b 下限 0.935–0.987，均 >0.5。见[门槛表](../results/acl/p2/train_gates.csv)、[dev 对照](../results/acl/p2/dev_contrasts.csv)、[通过记录](../results/acl/p2/gates_passed.json)。2.5 在冻结提交推送后进行，2.6b 仍待真人评分。

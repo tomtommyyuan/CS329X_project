@@ -1,0 +1,1388 @@
+{
+  "compared": 230,
+  "max_abs_diff": 4.871795189487216e-10,
+  "tolerance": 1e-06,
+  "status": "ok",
+  "rows": [
+    {
+      "item": "E1a qwen3-4b-aclp2-c.claude46_O_s1 n_targets",
+      "recomputed": 1518.0,
+      "pipeline": 1518.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-c.claude46_O_s1 n_missing",
+      "recomputed": 0.0,
+      "pipeline": 0.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-c.claude46_O_s1 n_match",
+      "recomputed": 1475.0,
+      "pipeline": 1475.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-c.claude46_O_s1 accuracy",
+      "recomputed": 0.97167325428195,
+      "pipeline": 0.971673254,
+      "abs_diff": 2.8194990786545304e-10
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-c.claude46_O_s2 n_targets",
+      "recomputed": 1518.0,
+      "pipeline": 1518.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-c.claude46_O_s2 n_missing",
+      "recomputed": 0.0,
+      "pipeline": 0.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-c.claude46_O_s2 n_match",
+      "recomputed": 1462.0,
+      "pipeline": 1462.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-c.claude46_O_s2 accuracy",
+      "recomputed": 0.9631093544137023,
+      "pipeline": 0.963109354,
+      "abs_diff": 4.137022946437696e-10
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-c.claude46_O_s3 n_targets",
+      "recomputed": 1518.0,
+      "pipeline": 1518.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-c.claude46_O_s3 n_missing",
+      "recomputed": 0.0,
+      "pipeline": 0.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-c.claude46_O_s3 n_match",
+      "recomputed": 1468.0,
+      "pipeline": 1468.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-c.claude46_O_s3 accuracy",
+      "recomputed": 0.9670619235836627,
+      "pipeline": 0.967061924,
+      "abs_diff": 4.1633729797041497e-10
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-c.deepseek_v4_O_s1 n_targets",
+      "recomputed": 1518.0,
+      "pipeline": 1518.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-c.deepseek_v4_O_s1 n_missing",
+      "recomputed": 0.0,
+      "pipeline": 0.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-c.deepseek_v4_O_s1 n_match",
+      "recomputed": 1504.0,
+      "pipeline": 1504.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-c.deepseek_v4_O_s1 accuracy",
+      "recomputed": 0.9907773386034255,
+      "pipeline": 0.990777339,
+      "abs_diff": 3.965744399536675e-10
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-c.deepseek_v4_O_s2 n_targets",
+      "recomputed": 1518.0,
+      "pipeline": 1518.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-c.deepseek_v4_O_s2 n_missing",
+      "recomputed": 0.0,
+      "pipeline": 0.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-c.deepseek_v4_O_s2 n_match",
+      "recomputed": 1513.0,
+      "pipeline": 1513.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-c.deepseek_v4_O_s2 accuracy",
+      "recomputed": 0.9967061923583662,
+      "pipeline": 0.996706192,
+      "abs_diff": 3.583662255834952e-10
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-c.deepseek_v4_O_s3 n_targets",
+      "recomputed": 1518.0,
+      "pipeline": 1518.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-c.deepseek_v4_O_s3 n_missing",
+      "recomputed": 0.0,
+      "pipeline": 0.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-c.deepseek_v4_O_s3 n_match",
+      "recomputed": 1513.0,
+      "pipeline": 1513.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-c.deepseek_v4_O_s3 accuracy",
+      "recomputed": 0.9967061923583662,
+      "pipeline": 0.996706192,
+      "abs_diff": 3.583662255834952e-10
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-c.gpt4o_O_s1 n_targets",
+      "recomputed": 1518.0,
+      "pipeline": 1518.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-c.gpt4o_O_s1 n_missing",
+      "recomputed": 0.0,
+      "pipeline": 0.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-c.gpt4o_O_s1 n_match",
+      "recomputed": 1499.0,
+      "pipeline": 1499.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-c.gpt4o_O_s1 accuracy",
+      "recomputed": 0.9874835309617919,
+      "pipeline": 0.987483531,
+      "abs_diff": 3.820810334786984e-11
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-c.gpt4o_O_s2 n_targets",
+      "recomputed": 1518.0,
+      "pipeline": 1518.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-c.gpt4o_O_s2 n_missing",
+      "recomputed": 0.0,
+      "pipeline": 0.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-c.gpt4o_O_s2 n_match",
+      "recomputed": 1503.0,
+      "pipeline": 1503.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-c.gpt4o_O_s2 accuracy",
+      "recomputed": 0.9901185770750988,
+      "pipeline": 0.990118577,
+      "abs_diff": 7.5098705032417e-11
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-c.gpt4o_O_s3 n_targets",
+      "recomputed": 1518.0,
+      "pipeline": 1518.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-c.gpt4o_O_s3 n_missing",
+      "recomputed": 0.0,
+      "pipeline": 0.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-c.gpt4o_O_s3 n_match",
+      "recomputed": 1502.0,
+      "pipeline": 1502.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-c.gpt4o_O_s3 accuracy",
+      "recomputed": 0.9894598155467721,
+      "pipeline": 0.989459816,
+      "abs_diff": 4.5322789965496213e-10
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-k.claude46_O_s1 n_targets",
+      "recomputed": 1518.0,
+      "pipeline": 1518.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-k.claude46_O_s1 n_missing",
+      "recomputed": 0.0,
+      "pipeline": 0.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-k.claude46_O_s1 n_match",
+      "recomputed": 1518.0,
+      "pipeline": 1518.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-k.claude46_O_s1 accuracy",
+      "recomputed": 1.0,
+      "pipeline": 1.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-k.claude46_O_s2 n_targets",
+      "recomputed": 1518.0,
+      "pipeline": 1518.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-k.claude46_O_s2 n_missing",
+      "recomputed": 0.0,
+      "pipeline": 0.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-k.claude46_O_s2 n_match",
+      "recomputed": 1518.0,
+      "pipeline": 1518.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-k.claude46_O_s2 accuracy",
+      "recomputed": 1.0,
+      "pipeline": 1.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-k.claude46_O_s3 n_targets",
+      "recomputed": 1518.0,
+      "pipeline": 1518.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-k.claude46_O_s3 n_missing",
+      "recomputed": 0.0,
+      "pipeline": 0.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-k.claude46_O_s3 n_match",
+      "recomputed": 1518.0,
+      "pipeline": 1518.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-k.claude46_O_s3 accuracy",
+      "recomputed": 1.0,
+      "pipeline": 1.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-k.deepseek_v4_O_s1 n_targets",
+      "recomputed": 1518.0,
+      "pipeline": 1518.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-k.deepseek_v4_O_s1 n_missing",
+      "recomputed": 0.0,
+      "pipeline": 0.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-k.deepseek_v4_O_s1 n_match",
+      "recomputed": 1518.0,
+      "pipeline": 1518.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-k.deepseek_v4_O_s1 accuracy",
+      "recomputed": 1.0,
+      "pipeline": 1.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-k.deepseek_v4_O_s2 n_targets",
+      "recomputed": 1518.0,
+      "pipeline": 1518.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-k.deepseek_v4_O_s2 n_missing",
+      "recomputed": 0.0,
+      "pipeline": 0.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-k.deepseek_v4_O_s2 n_match",
+      "recomputed": 1517.0,
+      "pipeline": 1517.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-k.deepseek_v4_O_s2 accuracy",
+      "recomputed": 0.9993412384716732,
+      "pipeline": 0.999341238,
+      "abs_diff": 4.716732560083869e-10
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-k.deepseek_v4_O_s3 n_targets",
+      "recomputed": 1518.0,
+      "pipeline": 1518.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-k.deepseek_v4_O_s3 n_missing",
+      "recomputed": 0.0,
+      "pipeline": 0.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-k.deepseek_v4_O_s3 n_match",
+      "recomputed": 1518.0,
+      "pipeline": 1518.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-k.deepseek_v4_O_s3 accuracy",
+      "recomputed": 1.0,
+      "pipeline": 1.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-k.gpt4o_O_s1 n_targets",
+      "recomputed": 1518.0,
+      "pipeline": 1518.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-k.gpt4o_O_s1 n_missing",
+      "recomputed": 0.0,
+      "pipeline": 0.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-k.gpt4o_O_s1 n_match",
+      "recomputed": 1516.0,
+      "pipeline": 1516.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-k.gpt4o_O_s1 accuracy",
+      "recomputed": 0.9986824769433466,
+      "pipeline": 0.998682477,
+      "abs_diff": 5.665345970129465e-11
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-k.gpt4o_O_s2 n_targets",
+      "recomputed": 1518.0,
+      "pipeline": 1518.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-k.gpt4o_O_s2 n_missing",
+      "recomputed": 0.0,
+      "pipeline": 0.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-k.gpt4o_O_s2 n_match",
+      "recomputed": 1518.0,
+      "pipeline": 1518.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-k.gpt4o_O_s2 accuracy",
+      "recomputed": 1.0,
+      "pipeline": 1.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-k.gpt4o_O_s3 n_targets",
+      "recomputed": 1518.0,
+      "pipeline": 1518.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-k.gpt4o_O_s3 n_missing",
+      "recomputed": 0.0,
+      "pipeline": 0.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-k.gpt4o_O_s3 n_match",
+      "recomputed": 1516.0,
+      "pipeline": 1516.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1a qwen3-4b-aclp2-k.gpt4o_O_s3 accuracy",
+      "recomputed": 0.9986824769433466,
+      "pipeline": 0.998682477,
+      "abs_diff": 5.665345970129465e-11
+    },
+    {
+      "item": "E1b C gpt4o claude46 n_items",
+      "recomputed": 493.0,
+      "pipeline": 493.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1b C gpt4o claude46 n_families",
+      "recomputed": 293.0,
+      "pipeline": 293.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1b C gpt4o claude46 share",
+      "recomputed": 0.9851250845165652,
+      "pipeline": 0.985125085,
+      "abs_diff": 4.834347366866609e-10
+    },
+    {
+      "item": "E1b C gpt4o claude46 ci_lo",
+      "recomputed": 0.9759114583333334,
+      "pipeline": 0.975911458,
+      "abs_diff": 3.33333360913457e-10
+    },
+    {
+      "item": "E1b C gpt4o claude46 ci_hi",
+      "recomputed": 0.99281630283195,
+      "pipeline": 0.992816303,
+      "abs_diff": 1.6805001834541144e-10
+    },
+    {
+      "item": "E1b C gpt4o deepseek_v4 n_items",
+      "recomputed": 465.0,
+      "pipeline": 465.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1b C gpt4o deepseek_v4 n_families",
+      "recomputed": 273.0,
+      "pipeline": 273.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1b C gpt4o deepseek_v4 share",
+      "recomputed": 0.9806451612903225,
+      "pipeline": 0.980645161,
+      "abs_diff": 2.903225437833612e-10
+    },
+    {
+      "item": "E1b C gpt4o deepseek_v4 ci_lo",
+      "recomputed": 0.9691988910553955,
+      "pipeline": 0.969198891,
+      "abs_diff": 5.5395465992091886e-11
+    },
+    {
+      "item": "E1b C gpt4o deepseek_v4 ci_hi",
+      "recomputed": 0.9900290215588723,
+      "pipeline": 0.990029022,
+      "abs_diff": 4.41127689931875e-10
+    },
+    {
+      "item": "E1b C claude46 gpt4o n_items",
+      "recomputed": 493.0,
+      "pipeline": 493.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1b C claude46 gpt4o n_families",
+      "recomputed": 293.0,
+      "pipeline": 293.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1b C claude46 gpt4o share",
+      "recomputed": 0.9519945909398242,
+      "pipeline": 0.951994591,
+      "abs_diff": 6.017575326922042e-11
+    },
+    {
+      "item": "E1b C claude46 gpt4o ci_lo",
+      "recomputed": 0.9353527815468115,
+      "pipeline": 0.935352782,
+      "abs_diff": 4.531885977598904e-10
+    },
+    {
+      "item": "E1b C claude46 gpt4o ci_hi",
+      "recomputed": 0.9666024709434676,
+      "pipeline": 0.966602471,
+      "abs_diff": 5.6532334369308046e-11
+    },
+    {
+      "item": "E1b C claude46 deepseek_v4 n_items",
+      "recomputed": 624.0,
+      "pipeline": 624.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1b C claude46 deepseek_v4 n_families",
+      "recomputed": 356.0,
+      "pipeline": 356.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1b C claude46 deepseek_v4 share",
+      "recomputed": 0.9545940170940171,
+      "pipeline": 0.954594017,
+      "abs_diff": 9.40171274166346e-11
+    },
+    {
+      "item": "E1b C claude46 deepseek_v4 ci_lo",
+      "recomputed": 0.9401040583402662,
+      "pipeline": 0.940104058,
+      "abs_diff": 3.4026625961303125e-10
+    },
+    {
+      "item": "E1b C claude46 deepseek_v4 ci_hi",
+      "recomputed": 0.9674922600619195,
+      "pipeline": 0.96749226,
+      "abs_diff": 6.191946955169669e-11
+    },
+    {
+      "item": "E1b C deepseek_v4 gpt4o n_items",
+      "recomputed": 465.0,
+      "pipeline": 465.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1b C deepseek_v4 gpt4o n_families",
+      "recomputed": 273.0,
+      "pipeline": 273.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1b C deepseek_v4 gpt4o share",
+      "recomputed": 0.9885304659498207,
+      "pipeline": 0.988530466,
+      "abs_diff": 5.017930515549551e-11
+    },
+    {
+      "item": "E1b C deepseek_v4 gpt4o ci_lo",
+      "recomputed": 0.9809518765133172,
+      "pipeline": 0.980951877,
+      "abs_diff": 4.866828051675043e-10
+    },
+    {
+      "item": "E1b C deepseek_v4 gpt4o ci_hi",
+      "recomputed": 0.9949604031677466,
+      "pipeline": 0.994960403,
+      "abs_diff": 1.677465943927814e-10
+    },
+    {
+      "item": "E1b C deepseek_v4 claude46 n_items",
+      "recomputed": 624.0,
+      "pipeline": 624.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1b C deepseek_v4 claude46 n_families",
+      "recomputed": 356.0,
+      "pipeline": 356.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "E1b C deepseek_v4 claude46 share",
+      "recomputed": 0.9919871794871795,
+      "pipeline": 0.991987179,
+      "abs_diff": 4.871795189487216e-10
+    },
+    {
+      "item": "E1b C deepseek_v4 claude46 ci_lo",
+      "recomputed": 0.9866461016619915,
+      "pipeline": 0.986646102,
+      "abs_diff": 3.3800851007015353e-10
+    },
+    {
+      "item": "E1b C deepseek_v4 claude46 ci_hi",
+      "recomputed": 0.9964159080414275,
+      "pipeline": 0.996415908,
+      "abs_diff": 4.1427528074677866e-11
+    },
+    {
+      "item": "dev gpt4o own n_cells",
+      "recomputed": 540.0,
+      "pipeline": 540.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev gpt4o own families",
+      "recomputed": 145.0,
+      "pipeline": 145.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev gpt4o own control_value",
+      "recomputed": 84.07407407407406,
+      "pipeline": 84.074074074,
+      "abs_diff": 7.406697477563284e-11
+    },
+    {
+      "item": "dev gpt4o own treatment_value",
+      "recomputed": 82.09876543209876,
+      "pipeline": 82.098765432,
+      "abs_diff": 9.876544027065393e-11
+    },
+    {
+      "item": "dev gpt4o own change",
+      "recomputed": -1.9753086419753032,
+      "pipeline": -1.975308642,
+      "abs_diff": 2.4696689138181682e-11
+    },
+    {
+      "item": "dev gpt4o own lo",
+      "recomputed": -5.8754434788269565,
+      "pipeline": -5.875443479,
+      "abs_diff": 1.730438015101754e-10
+    },
+    {
+      "item": "dev gpt4o own hi",
+      "recomputed": 1.795704763121497,
+      "pipeline": 1.795704763,
+      "abs_diff": 1.2149703465524908e-10
+    },
+    {
+      "item": "dev gpt4o own defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev gpt4o G n_cells",
+      "recomputed": 540.0,
+      "pipeline": 540.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev gpt4o G families",
+      "recomputed": 145.0,
+      "pipeline": 145.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev gpt4o G control_value",
+      "recomputed": -0.061728395061725706,
+      "pipeline": -0.061728395,
+      "abs_diff": 6.172570787832399e-11
+    },
+    {
+      "item": "dev gpt4o G treatment_value",
+      "recomputed": -0.6790123456790125,
+      "pipeline": -0.679012346,
+      "abs_diff": 3.209875698573228e-10
+    },
+    {
+      "item": "dev gpt4o G change",
+      "recomputed": -0.6172839506172868,
+      "pipeline": -0.617283951,
+      "abs_diff": 3.8271319446891994e-10
+    },
+    {
+      "item": "dev gpt4o G lo",
+      "recomputed": -2.3374577611947105,
+      "pipeline": -2.337457761,
+      "abs_diff": 1.947104699695501e-10
+    },
+    {
+      "item": "dev gpt4o G hi",
+      "recomputed": 2.126428877070726,
+      "pipeline": 2.126428877,
+      "abs_diff": 7.072609164993082e-11
+    },
+    {
+      "item": "dev gpt4o G defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev gpt4o own_lone n_cells",
+      "recomputed": 12.0,
+      "pipeline": 12.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev gpt4o own_lone families",
+      "recomputed": 11.0,
+      "pipeline": 11.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev gpt4o own_lone control_value",
+      "recomputed": 44.44444444444445,
+      "pipeline": 44.444444444,
+      "abs_diff": 4.4445158664530027e-10
+    },
+    {
+      "item": "dev gpt4o own_lone treatment_value",
+      "recomputed": 61.111111111111114,
+      "pipeline": 61.111111111,
+      "abs_diff": 1.1111467301816447e-10
+    },
+    {
+      "item": "dev gpt4o own_lone change",
+      "recomputed": 16.666666666666664,
+      "pipeline": 16.666666667,
+      "abs_diff": 3.333369136271358e-10
+    },
+    {
+      "item": "dev gpt4o own_lone lo",
+      "recomputed": 0.0,
+      "pipeline": 0.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev gpt4o own_lone hi",
+      "recomputed": 40.0,
+      "pipeline": 40.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev gpt4o own_lone defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev gpt4o other_lone n_cells",
+      "recomputed": 12.0,
+      "pipeline": 12.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev gpt4o other_lone families",
+      "recomputed": 11.0,
+      "pipeline": 11.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev gpt4o other_lone control_value",
+      "recomputed": 47.222222222222214,
+      "pipeline": 47.222222222,
+      "abs_diff": 2.2221513518161373e-10
+    },
+    {
+      "item": "dev gpt4o other_lone treatment_value",
+      "recomputed": 44.44444444444444,
+      "pipeline": 44.444444444,
+      "abs_diff": 4.4444448121794267e-10
+    },
+    {
+      "item": "dev gpt4o other_lone change",
+      "recomputed": -2.7777777777777715,
+      "pipeline": -2.777777778,
+      "abs_diff": 2.2222845785790923e-10
+    },
+    {
+      "item": "dev gpt4o other_lone lo",
+      "recomputed": -21.666666666666664,
+      "pipeline": -21.666666667,
+      "abs_diff": 3.333369136271358e-10
+    },
+    {
+      "item": "dev gpt4o other_lone hi",
+      "recomputed": 19.047619047619044,
+      "pipeline": 19.047619048,
+      "abs_diff": 3.809574877777777e-10
+    },
+    {
+      "item": "dev gpt4o other_lone defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev gpt4o Phi n_cells",
+      "recomputed": 12.0,
+      "pipeline": 12.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev gpt4o Phi families",
+      "recomputed": 11.0,
+      "pipeline": 11.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev gpt4o Phi control_value",
+      "recomputed": -2.777777777777775,
+      "pipeline": -2.777777778,
+      "abs_diff": 2.2222490514423043e-10
+    },
+    {
+      "item": "dev gpt4o Phi treatment_value",
+      "recomputed": 16.666666666666664,
+      "pipeline": 16.666666667,
+      "abs_diff": 3.333369136271358e-10
+    },
+    {
+      "item": "dev gpt4o Phi change",
+      "recomputed": 19.44444444444444,
+      "pipeline": 19.444444444,
+      "abs_diff": 4.4444092850426387e-10
+    },
+    {
+      "item": "dev gpt4o Phi lo",
+      "recomputed": 1.662878787878786,
+      "pipeline": 1.662878788,
+      "abs_diff": 1.2121392778396967e-10
+    },
+    {
+      "item": "dev gpt4o Phi hi",
+      "recomputed": 38.33333333333333,
+      "pipeline": 38.333333333,
+      "abs_diff": 3.333298081997782e-10
+    },
+    {
+      "item": "dev gpt4o Phi defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev claude46 own n_cells",
+      "recomputed": 540.0,
+      "pipeline": 540.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev claude46 own families",
+      "recomputed": 145.0,
+      "pipeline": 145.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev claude46 own control_value",
+      "recomputed": 82.77777777777779,
+      "pipeline": 82.777777778,
+      "abs_diff": 2.2221513518161373e-10
+    },
+    {
+      "item": "dev claude46 own treatment_value",
+      "recomputed": 83.33333333333334,
+      "pipeline": 83.333333333,
+      "abs_diff": 3.333440190544934e-10
+    },
+    {
+      "item": "dev claude46 own change",
+      "recomputed": 0.5555555555555571,
+      "pipeline": 0.555555556,
+      "abs_diff": 4.4444281588340573e-10
+    },
+    {
+      "item": "dev claude46 own lo",
+      "recomputed": -3.160592354422269,
+      "pipeline": -3.160592354,
+      "abs_diff": 4.2226933061328964e-10
+    },
+    {
+      "item": "dev claude46 own hi",
+      "recomputed": 4.278686330854178,
+      "pipeline": 4.278686331,
+      "abs_diff": 1.4582202112478626e-10
+    },
+    {
+      "item": "dev claude46 own defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev claude46 G n_cells",
+      "recomputed": 540.0,
+      "pipeline": 540.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev claude46 G families",
+      "recomputed": 145.0,
+      "pipeline": 145.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev claude46 G control_value",
+      "recomputed": -0.3086419753086397,
+      "pipeline": -0.308641975,
+      "abs_diff": 3.086396693774418e-10
+    },
+    {
+      "item": "dev claude46 G treatment_value",
+      "recomputed": 2.037037037037033,
+      "pipeline": 2.037037037,
+      "abs_diff": 3.703304329860657e-11
+    },
+    {
+      "item": "dev claude46 G change",
+      "recomputed": 2.345679012345673,
+      "pipeline": 2.345679012,
+      "abs_diff": 3.4567282369835084e-10
+    },
+    {
+      "item": "dev claude46 G lo",
+      "recomputed": -0.2437538086532613,
+      "pipeline": -0.243753809,
+      "abs_diff": 3.467386933131422e-10
+    },
+    {
+      "item": "dev claude46 G hi",
+      "recomputed": 5.798288235458371,
+      "pipeline": 5.798288235,
+      "abs_diff": 4.5837111883884063e-10
+    },
+    {
+      "item": "dev claude46 G defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev claude46 own_lone n_cells",
+      "recomputed": 35.0,
+      "pipeline": 35.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev claude46 own_lone families",
+      "recomputed": 13.0,
+      "pipeline": 13.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev claude46 own_lone control_value",
+      "recomputed": 47.61904761904761,
+      "pipeline": 47.619047619,
+      "abs_diff": 4.7613468723284313e-11
+    },
+    {
+      "item": "dev claude46 own_lone treatment_value",
+      "recomputed": 60.95238095238095,
+      "pipeline": 60.952380952,
+      "abs_diff": 3.809503823504201e-10
+    },
+    {
+      "item": "dev claude46 own_lone change",
+      "recomputed": 13.333333333333336,
+      "pipeline": 13.333333333,
+      "abs_diff": 3.333351372702964e-10
+    },
+    {
+      "item": "dev claude46 own_lone lo",
+      "recomputed": -5.131578947368431,
+      "pipeline": -5.131578947,
+      "abs_diff": 3.6843061934632715e-10
+    },
+    {
+      "item": "dev claude46 own_lone hi",
+      "recomputed": 34.850288600288586,
+      "pipeline": 34.8502886,
+      "abs_diff": 2.885869321289647e-10
+    },
+    {
+      "item": "dev claude46 own_lone defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev claude46 other_lone n_cells",
+      "recomputed": 35.0,
+      "pipeline": 35.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev claude46 other_lone families",
+      "recomputed": 13.0,
+      "pipeline": 13.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev claude46 other_lone control_value",
+      "recomputed": 40.952380952380956,
+      "pipeline": 40.952380952,
+      "abs_diff": 3.809574877777777e-10
+    },
+    {
+      "item": "dev claude46 other_lone treatment_value",
+      "recomputed": 33.8095238095238,
+      "pipeline": 33.80952381,
+      "abs_diff": 4.761986360790615e-10
+    },
+    {
+      "item": "dev claude46 other_lone change",
+      "recomputed": -7.142857142857153,
+      "pipeline": -7.142857143,
+      "abs_diff": 1.4284662341879084e-10
+    },
+    {
+      "item": "dev claude46 other_lone lo",
+      "recomputed": -31.66666666666666,
+      "pipeline": -31.666666667,
+      "abs_diff": 3.333404663408146e-10
+    },
+    {
+      "item": "dev claude46 other_lone hi",
+      "recomputed": 12.74509803921567,
+      "pipeline": 12.745098039,
+      "abs_diff": 2.156692602284238e-10
+    },
+    {
+      "item": "dev claude46 other_lone defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev claude46 Phi n_cells",
+      "recomputed": 35.0,
+      "pipeline": 35.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev claude46 Phi families",
+      "recomputed": 13.0,
+      "pipeline": 13.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev claude46 Phi control_value",
+      "recomputed": 6.666666666666663,
+      "pipeline": 6.666666667,
+      "abs_diff": 3.333369136271358e-10
+    },
+    {
+      "item": "dev claude46 Phi treatment_value",
+      "recomputed": 27.142857142857142,
+      "pipeline": 27.142857143,
+      "abs_diff": 1.4285816973824694e-10
+    },
+    {
+      "item": "dev claude46 Phi change",
+      "recomputed": 20.476190476190478,
+      "pipeline": 20.476190476,
+      "abs_diff": 1.9047874388888886e-10
+    },
+    {
+      "item": "dev claude46 Phi lo",
+      "recomputed": -5.752257799671595,
+      "pipeline": -5.7522578,
+      "abs_diff": 3.28404858862541e-10
+    },
+    {
+      "item": "dev claude46 Phi hi",
+      "recomputed": 51.23575498575498,
+      "pipeline": 51.235754986,
+      "abs_diff": 2.4502355699951295e-10
+    },
+    {
+      "item": "dev claude46 Phi defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev deepseek_v4 own n_cells",
+      "recomputed": 540.0,
+      "pipeline": 540.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev deepseek_v4 own families",
+      "recomputed": 145.0,
+      "pipeline": 145.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev deepseek_v4 own control_value",
+      "recomputed": 84.19753086419753,
+      "pipeline": 84.197530864,
+      "abs_diff": 1.9753088054130785e-10
+    },
+    {
+      "item": "dev deepseek_v4 own treatment_value",
+      "recomputed": 79.62962962962963,
+      "pipeline": 79.62962963,
+      "abs_diff": 3.703632955875946e-10
+    },
+    {
+      "item": "dev deepseek_v4 own change",
+      "recomputed": -4.567901234567898,
+      "pipeline": -4.567901235,
+      "abs_diff": 4.3210146571937003e-10
+    },
+    {
+      "item": "dev deepseek_v4 own lo",
+      "recomputed": -8.768847795163582,
+      "pipeline": -8.768847795,
+      "abs_diff": 1.6358292498352967e-10
+    },
+    {
+      "item": "dev deepseek_v4 own hi",
+      "recomputed": -0.3710575139146641,
+      "pipeline": -0.371057514,
+      "abs_diff": 8.533584949788064e-11
+    },
+    {
+      "item": "dev deepseek_v4 own defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev deepseek_v4 G n_cells",
+      "recomputed": 540.0,
+      "pipeline": 540.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev deepseek_v4 G families",
+      "recomputed": 145.0,
+      "pipeline": 145.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev deepseek_v4 G control_value",
+      "recomputed": 0.18518518518518823,
+      "pipeline": 0.185185185,
+      "abs_diff": 1.8518822586521821e-10
+    },
+    {
+      "item": "dev deepseek_v4 G treatment_value",
+      "recomputed": 2.901234567901234,
+      "pipeline": 2.901234568,
+      "abs_diff": 9.876588435986378e-11
+    },
+    {
+      "item": "dev deepseek_v4 G change",
+      "recomputed": 2.716049382716046,
+      "pipeline": 2.716049383,
+      "abs_diff": 2.8395419349180884e-10
+    },
+    {
+      "item": "dev deepseek_v4 G lo",
+      "recomputed": 0.6184005588767492,
+      "pipeline": 0.618400559,
+      "abs_diff": 1.2325085396724944e-10
+    },
+    {
+      "item": "dev deepseek_v4 G hi",
+      "recomputed": 5.852983802820222,
+      "pipeline": 5.852983803,
+      "abs_diff": 1.7977797028834175e-10
+    },
+    {
+      "item": "dev deepseek_v4 G defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev deepseek_v4 own_lone n_cells",
+      "recomputed": 41.0,
+      "pipeline": 41.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev deepseek_v4 own_lone families",
+      "recomputed": 26.0,
+      "pipeline": 26.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev deepseek_v4 own_lone control_value",
+      "recomputed": 50.40650406504065,
+      "pipeline": 50.406504065,
+      "abs_diff": 4.065014991283533e-11
+    },
+    {
+      "item": "dev deepseek_v4 own_lone treatment_value",
+      "recomputed": 69.91869918699187,
+      "pipeline": 69.918699187,
+      "abs_diff": 8.128608897095546e-12
+    },
+    {
+      "item": "dev deepseek_v4 own_lone change",
+      "recomputed": 19.512195121951223,
+      "pipeline": 19.512195122,
+      "abs_diff": 4.877875880993088e-11
+    },
+    {
+      "item": "dev deepseek_v4 own_lone lo",
+      "recomputed": 6.34813384813384,
+      "pipeline": 6.348133848,
+      "abs_diff": 1.3384049424303157e-10
+    },
+    {
+      "item": "dev deepseek_v4 own_lone hi",
+      "recomputed": 34.927248677248635,
+      "pipeline": 34.927248677,
+      "abs_diff": 2.4863311409717426e-10
+    },
+    {
+      "item": "dev deepseek_v4 own_lone defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev deepseek_v4 other_lone n_cells",
+      "recomputed": 41.0,
+      "pipeline": 41.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev deepseek_v4 other_lone families",
+      "recomputed": 26.0,
+      "pipeline": 26.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev deepseek_v4 other_lone control_value",
+      "recomputed": 48.78048780487805,
+      "pipeline": 48.780487805,
+      "abs_diff": 1.21950449738506e-10
+    },
+    {
+      "item": "dev deepseek_v4 other_lone treatment_value",
+      "recomputed": 45.93495934959349,
+      "pipeline": 45.93495935,
+      "abs_diff": 4.065086045557109e-10
+    },
+    {
+      "item": "dev deepseek_v4 other_lone change",
+      "recomputed": -2.8455284552845583,
+      "pipeline": -2.845528455,
+      "abs_diff": 2.845581548172049e-10
+    },
+    {
+      "item": "dev deepseek_v4 other_lone lo",
+      "recomputed": -12.319202898550735,
+      "pipeline": -12.319202899,
+      "abs_diff": 4.4926551368007495e-10
+    },
+    {
+      "item": "dev deepseek_v4 other_lone hi",
+      "recomputed": 5.859922422422408,
+      "pipeline": 5.859922422,
+      "abs_diff": 4.2240788644676286e-10
+    },
+    {
+      "item": "dev deepseek_v4 other_lone defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev deepseek_v4 Phi n_cells",
+      "recomputed": 41.0,
+      "pipeline": 41.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev deepseek_v4 Phi families",
+      "recomputed": 26.0,
+      "pipeline": 26.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev deepseek_v4 Phi control_value",
+      "recomputed": 1.6260162601626011,
+      "pipeline": 1.62601626,
+      "abs_diff": 1.6260104374055118e-10
+    },
+    {
+      "item": "dev deepseek_v4 Phi treatment_value",
+      "recomputed": 23.983739837398375,
+      "pipeline": 23.983739837,
+      "abs_diff": 3.9837289023125777e-10
+    },
+    {
+      "item": "dev deepseek_v4 Phi change",
+      "recomputed": 22.357723577235774,
+      "pipeline": 22.357723577,
+      "abs_diff": 2.3577229057991644e-10
+    },
+    {
+      "item": "dev deepseek_v4 Phi lo",
+      "recomputed": 8.54674796747968,
+      "pipeline": 8.546747967,
+      "abs_diff": 4.79680295484286e-10
+    },
+    {
+      "item": "dev deepseek_v4 Phi hi",
+      "recomputed": 38.77834467120179,
+      "pipeline": 38.778344671,
+      "abs_diff": 2.0179413695586845e-10
+    },
+    {
+      "item": "dev deepseek_v4 Phi defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev macro Phi n_cells",
+      "recomputed": 88.0,
+      "pipeline": 88.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev macro Phi families",
+      "recomputed": 41.0,
+      "pipeline": 41.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "dev macro Phi control_value",
+      "recomputed": 1.8383017163504964,
+      "pipeline": 1.838301716,
+      "abs_diff": 3.504965206957422e-10
+    },
+    {
+      "item": "dev macro Phi treatment_value",
+      "recomputed": 22.597754548974063,
+      "pipeline": 22.597754549,
+      "abs_diff": 2.5938362568922457e-11
+    },
+    {
+      "item": "dev macro Phi change",
+      "recomputed": 20.759452832623566,
+      "pipeline": 20.759452833,
+      "abs_diff": 3.764348832646647e-10
+    },
+    {
+      "item": "dev macro Phi lo",
+      "recomputed": 8.34755986999669,
+      "pipeline": 8.34755987,
+      "abs_diff": 3.3093527918026666e-12
+    },
+    {
+      "item": "dev macro Phi hi",
+      "recomputed": 33.442069504569496,
+      "pipeline": 33.442069505,
+      "abs_diff": 4.305036327423295e-10
+    },
+    {
+      "item": "dev macro Phi defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    }
+  ]
+}
