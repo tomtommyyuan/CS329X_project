@@ -1,0 +1,25 @@
+{
+  "design_sha256": "f6f4945bca6b63a3cf389cfb1c3e71d1a4d8f24f2435829f89dd7a4d4a55a4a3",
+  "epochs": 5,
+  "pilot": {
+    "gate": "E1a",
+    "run_id": "qwen3-4b-aclp2-c.claude46_O_s1",
+    "arm": "C",
+    "teacher": "claude46",
+    "seed": 1,
+    "required": true,
+    "passed": true,
+    "data_sha256": "5cf9c9ff768c30c7ee10a7f2ed6d7e869e320ec07a1118d5e41fe8dd033f5bcb",
+    "manifest_sha256": "c976ea7ea7a6bf1d2cadfe1b09729a4c1251e9ac4d166d32d95011b602b9ce05",
+    "log_sha256": "c01e6bde0328d42c4efcbee44779b6742f4b442e98271354a48092f4262b8494",
+    "answer_rate": 1.0,
+    "train_sha256": "1dcdd856d8979eff15d19d3254bc672b95aeb7b8ce1a5b0485b2cc71868d8d12",
+    "train_summary_sha256": "9bf0d77f2a0f6dfa32211937edb47d4f6482602fdf3f337b6dcde02352794cd7",
+    "n_targets": 1518,
+    "n_scored": 1518,
+    "n_missing": 0,
+    "n_no_letter": 0,
+    "n_match": 1475,
+    "accuracy": 0.97167325428195
+  }
+}

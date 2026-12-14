@@ -88,8 +88,10 @@ readout=(python scripts/12_eval_student.py --config configs/train_e2c.yaml --run
 - [x] **1.2 损失与训练入口。** 接通参数、collator、损失和日志。核验全 1 时有 padding 的 fp32 损失与梯度对齐原实现，非均匀权重和末步累积与手算一致。运行 `.venv/bin/python -m pytest -q tests/test_acl_weights.py tests/test_sft_smoke.py tests/test_readout.py`。
 - [x] **1.3 实现分析。** 入口 `scripts/28_acl_p1.py --design results/acl/p1/design.json --stage gates`，正式读数齐备后改用 `--stage analyze`。按设计文件中的完整 run 名单和两个输出目录读取，五行训练清单只提供数据路径。核验方向样本数不平衡时仍各占一半，相同两臂差为零，缺序及空方向触发预期处理。
 - [x] **1.4a CPU 小跑与清单。** `HF_HUB_OFFLINE=1 .venv/bin/python scripts/28b_acl_p1_preflight.py --cpu-smoke` 两臂各用 8 条合成数据跑 tiny 两步。正式清单另用 `.venv/bin/python scripts/28_acl_p1.py --stage verify` 核验。
-- [ ] **1.4b GPU 短跑和最终冻结。** 在独立目录用真实数据短跑检查显存和 dev 读数。核验无 NaN、无错位。显存不足先优化有效行计算，保持正式批次不变。
-- [ ] **1.5 正式训练与门槛。** 完成 10 份 manifest、train 和 dev 读数。分别核验 395 步、2,497 和 1,500 行。按 `src/vcd/analysis/e1_metrics.py:1130–1141` 用原始 argmax 字母测 E1a，缺行 0，逐 run ≥0.95，同时报 answer 率。失败时保留配对，先排查工程错误，确属欠拟合则停在 dev 并记录，禁止择种子。
+- [x] **1.4b GPU 短跑和最终冻结。** 在独立目录用真实数据短跑检查显存和 dev 读数。核验无 NaN、无错位。显存不足先优化有效行计算，保持正式批次不变。
+- [x] **1.5 正式训练与门槛。** 完成 10 份 manifest、train 和 dev 读数。分别核验 395 步、2,497 和 1,500 行。按 `src/vcd/analysis/e1_metrics.py:1130–1141` 用原始 argmax 字母测 E1a，缺行 0，逐 run ≥0.95，同时报 answer 率。失败时保留配对，先排查工程错误，确属欠拟合则停在 dev 并记录，禁止择种子。
 - [ ] **1.6 锁定评测与写作。** 逐 run 核验常规 test 3,000 行、压力集 2,508 行，路径、run_id、键集合及哈希均正确。生成 `results/acl/p1/{exposure,coverage,per_seed,stress,original_test}.csv`、`manifest.json`、`summary.md`。独立重算主差和区间，论文表并排展示方向分项、ΔA 和 ΔΦ，记录负结果。
 
 **记录**　2026-12-13 CPU 部分已完成。五对权重与训练文件一致，见[暴露量](../results/acl/p1/exposure.csv)、[小跑](../results/acl/p1/cpu_smoke.json)、[设计](../results/acl/p1/design.json)。新实验尚未训练，GPU 显存、训练门槛和评测结果均待验证。
+
+**HPC 记录**　2026-12-13 1.4b 与 1.5 完成，详见 [hpc_log](hpc_log.md) 的「HPC：ACL 补实验 GPU 阶段」。短跑峰值显存 68.86 GiB、无 NaN、第 1 步未加权 loss 与原始 C run 对齐，见[短跑记录](../results/acl/p1/gpu_smoke.json)。10 个正式 run 各 395 步，train 2,497 行、dev 1,500 行，E1a 全部 ≥0.989、缺行 0、answer 率 100%，见[门槛表](../results/acl/p1/train_gates.csv)、[dev 对照](../results/acl/p1/dev_contrasts.csv)、[通过记录](../results/acl/p1/gates_passed.json)。1.6 在冻结提交推送后进行。

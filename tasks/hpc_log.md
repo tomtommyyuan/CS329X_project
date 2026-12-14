@@ -24,6 +24,11 @@
 | E2c test（确认性） | 完成 2026-10-07 | primary PARTIAL（1/3，deepseek_v4）；归因 2/3；checkpoint 已清 |
 | E2c robustness K_n | 完成 2026-10-07 | dev 门过；test：C − K_n 归因 2/3；checkpoint 已清 |
 | E2c robustness Cnf | 完成 2026-10-07（修订 2） | 5 epoch 版门未过 → 按步数匹配重训：门过；test：primary PASS 2/3，Cnf − K 归因 1/3；checkpoint 已清 |
+| ACL 补实验：恢复与核验 | 完成 2026-12-13 | 分支 `experiment/acl-p2-matched` @ `3887e36`；27b / 29 / 三份 verify 全过；pytest 309 passed 1 skipped |
+| ACL P1：GPU 短跑 + 10 run + train / dev 门 | 完成 2026-12-13 | 短跑过（`results/acl/p1/gpu_smoke.json`）；10 / 10 训练；E1a 全过，`gates_passed.json` 已记录，冻结见日志 |
+| ACL P1：test + stress627 + 分析 | 冻结后进行 | 见日志末段 |
+| ACL P2：pilot | 完成 2026-12-13 | Claude C s1 E1a 过 0.95 → 全组 5 轮，沿用 `results/acl/p2/design.json`，pilot run 计入正式 18 个 |
+| ACL P2：18 run + train / dev 门 + test | 进行中 | 见日志末段 |
 
 ## 日志
 
@@ -1154,3 +1159,88 @@ dose 门通过，冻结 a332f77
 | 验收 | 本机 pytest 309 passed、1 skipped（缺可选 vLLM）。三套设计均用临时合成数据验证门槛和报告，无合成结果入库。 |
 
 下一步见[交接说明](../results/acl/README.md)。在计算节点还原忽略的 SFT 数据并验证清单后，P1 先查显存，P2 先只训练 C 的 Claude s1。不要从本机同步任何私有盲审资料。
+
+## 2026-12-13　HPC：ACL 补实验 GPU 阶段
+
+按 `results/acl/README.md`「GPU 阶段顺序」与两份实施计划（P1 1.4b–1.6、P2 2.4b–2.5）执行。设计、指标、阈值、种子均未改；没有调用任何教师 API，没有接触盲审私有文件。
+
+### 步骤 0：恢复与核验
+
+| 项 | 结果 |
+|---|---|
+| 代码 | `git pull --rebase` 后切到 `experiment/acl-p2-matched` @ `3887e36`。全部 Python 在交互分配 187771（hgx-5，1 × H100 80GB）或 `hai` 批作业内运行，登录节点零计算 |
+| 环境 | Python 3.12.14；numpy 2.5.3、pandas 3.0.6、scipy 1.18.1、scikit-learn 1.9.1、pydantic 2.13.5、pyyaml 6.0.3，与 `output/acl_review/inputs.json` 相同；torch 2.6.0+cu124、transformers 5.18.0、tokenizers 0.23.2；Qwen3-4B-Base snapshot `906bfd4b`；账户 `ingrai` / QoS `ingrai` 已用 `sacctmgr` 核实 |
+| `27b_acl_inputs.py --restore` | exit 0。C / K × 三 teacher 六组的五个哈希与稳定计数全部一致 |
+| `29_acl_p2_build.py` | 重建 18 份 JSONL。`.meta.json`、`runs.txt`、`balance.csv` 与已提交版本逐字节相同（`git status` 无改动）；每轮目标 token、最长序列 584、独异条数与 P2 计划 2.1 的表一致 |
+| verify | `28 --stage verify`：10 run、51 文件、5 轮；`30 --stage verify`：18 run、50 文件、5 轮；`--design results/acl/p2/design_10ep.json`：10 轮 |
+| pytest（CPU，分配内） | 309 passed、1 skipped，与 Mac 相同 |
+
+### P1 1.4b：GPU 短跑（独立目录 `runs/qwen3-4b-aclp1-smoke/`）
+
+README 的两条命令在交互分配里用 `bash slurm/train.sbatch` / `bash slurm/eval.sbatch` 原样执行（同一脚本，`REPO=$PWD SLURM_ARRAY_TASK_ID=0`）。记录在 [`results/acl/p1/gpu_smoke.json`](../results/acl/p1/gpu_smoke.json)，不计入任何正式验收。
+
+| 检查 | 值 |
+|---|---|
+| 训练 | target 臂、真实 seed 1 文件、`--max-steps 30`；bf16 / bfloat16；丢弃 0；无 NaN |
+| 峰值显存 / 用时 | 68.86 GiB / 135 s |
+| loss（加权）第 1 / 10 / 20 / 30 步 | 1.5674 / 1.2813 / 1.2572 / 1.1386 |
+| 错位检查 | 第 1 步未加权 loss 1.59124337，原始未加权 C run（`qwen3-4b-e2c.deepseek_v4_O_s1`）第 1 步 1.59124327，差 1.0e-7 |
+| dev 小跑（`--limit 64`，fp32，batch 64） | 64 / 64 answer，平均字母质量 0.9978 |
+
+### P2 2.2：pilot 判定
+
+| 项 | 值 |
+|---|---|
+| run | `qwen3-4b-aclp2-c.claude46_O_s1`，5 轮 240 步，515 s，峰值 71.92 GiB |
+| train 读数 | 1,518 行，answer 100%，缺行 0 |
+| E1a | 0.9717（1475 / 1518）≥ 0.95 |
+| 决定 | [`pilot_decision.json`](../results/acl/p2/pilot_decision.json)：全组 5 轮，沿用 `results/acl/p2/design.json`，该 run 计入正式 18 个；`design_10ep.json` 不启用 |
+
+### P1 1.5：10 个正式训练与 train / dev 门
+
+两个数组 `187910`（target）与 `187911`（placebo），命令同 P1 计划第 3 节（去掉 `%2` 限流），每个 run 395 步、2,497 条、丢弃 0、bf16、manifest 的 `git_commit` 均为 `3887e36`。train / dev 读数用 `slurm/acl_readout.sbatch results/acl/p1/design.json pretest`（fp32、transformers、batch 64），每个 run train 2,497 行、dev 1,500 行。
+
+| 臂 | teacher | seed | 节点 | 作业 | 步数 | 训练秒 | 峰值 GiB | final loss | E1a | 命中 / 目标 | 缺行 | train answer | dev answer |
+|---|---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| placebo | deepseek_v4 | 1 | hgx-4 | 188068 | 395 | 676 | 68.98 | 0.00035 | 0.9928 | 2479 / 2497 | 0 | 1.0000 | 1.0000 |
+| placebo | deepseek_v4 | 2 | hgx-4 | 188091 | 395 | 699 | 68.98 | 0.00017 | 0.9940 | 2482 / 2497 | 0 | 1.0000 | 1.0000 |
+| placebo | deepseek_v4 | 3 | hgx-3 | 188092 | 395 | 720 | 68.98 | 0.00002 | 0.9924 | 2478 / 2497 | 0 | 1.0000 | 1.0000 |
+| placebo | deepseek_v4 | 4 | hgx-4 | 188094 | 395 | 721 | 68.98 | 0.00003 | 0.9956 | 2486 / 2497 | 0 | 1.0000 | 1.0000 |
+| placebo | deepseek_v4 | 5 | hgx-4 | 187911 | 395 | 653 | 68.98 | 0.00020 | 0.9936 | 2481 / 2497 | 0 | 1.0000 | 1.0000 |
+| target | deepseek_v4 | 1 | hgx-3 | 187912 | 395 | 702 | 68.98 | 0.00041 | 0.9892 | 2470 / 2497 | 0 | 1.0000 | 1.0000 |
+| target | deepseek_v4 | 2 | hgx-4 | 187914 | 395 | 673 | 68.98 | 0.00015 | 0.9924 | 2478 / 2497 | 0 | 1.0000 | 1.0000 |
+| target | deepseek_v4 | 3 | hgx-4 | 187920 | 395 | 730 | 68.98 | 0.00050 | 0.9920 | 2477 / 2497 | 0 | 1.0000 | 1.0000 |
+| target | deepseek_v4 | 4 | hgx-4 | 187952 | 395 | 663 | 68.98 | 0.00006 | 0.9924 | 2478 / 2497 | 0 | 1.0000 | 1.0000 |
+| target | deepseek_v4 | 5 | hgx-3 | 187910 | 395 | 718 | 68.98 | 0.00031 | 0.9924 | 2478 / 2497 | 0 | 1.0000 | 1.0000 |
+
+`python scripts/28_acl_p1.py --stage gates` exit 0：10 / 10 E1a ≥ 0.95、缺行 0，写出 [`train_gates.csv`](../results/acl/p1/train_gates.csv)、[`dev_contrasts.csv`](../results/acl/p1/dev_contrasts.csv)、[`dev_coverage.csv`](../results/acl/p1/dev_coverage.csv)、[`gates_passed.json`](../results/acl/p1/gates_passed.json)；随后 `--stage check` 输出 `All required gates and frozen inputs verified`。
+
+dev（150 情境，仅核验管线，描述性；main 子集 545 个单元、146 个情境，教师排除 55、学生排除 0）：
+
+| 指标 | 单元 | 情境 | placebo | target | target − placebo（pp） | 95% 区间 |
+|---|---:|---:|---:|---:|---:|---|
+| own（与 DeepSeek 一致率） | 545 | 146 | 79.41 | 81.17 | +1.76 | [+0.52, +3.01] |
+| G | 545 | 146 | 3.96 | 4.11 | +0.15 | [−0.53, +0.82] |
+| own_unanimous | 454 | 132 | 81.28 | 83.22 | +1.94 | [+0.58, +3.43] |
+| own_split | 91 | 42 | 70.11 | 70.99 | +0.88 | [−1.46, +3.19] |
+| Φ（= own_lone） | 42 | 27 | 31.43 | 31.90 | +0.48 | [−3.27, +4.19] |
+
+### P1 冻结（test 与 stress627 读数之前）
+
+| 项 | 值 |
+|---|---|
+| 设计 | `results/acl/p1/design.json`，sha256 `2710515c851b61541a01994d44da6777133307ec39b0c8dfc9e5162c7e0f444f`（10 run、5 轮、51 个钉住的文件哈希） |
+| 门槛证据 | `train_gates.csv` sha256 `b66f0c9d…`，`dev_contrasts.csv` sha256 `5b40c4e5…`，均登记在 `gates_passed.json` |
+| 代码提交 | `3887e36`（训练、读数、门槛所用代码；`gates_passed.json` 的 `code_commit`）。本段所在提交只新增结果、日志与独立复算脚本，不改任何钉住的文件 |
+| 主指标与判读 | 不变，见 P1 计划第 4 节：stress627 两方向等权一致率，target − placebo；按方向分层、情境配对重抽 2,000 次、种子 0；区间全正支持改善，全负提示恶化，跨零报告不确定 |
+| 独立复算 | 新增 `scripts/33_acl_recheck.py`（不 import `vcd`，只用 json / numpy / pandas 按计划文字重写规则）。`p0` 自检复现 `results/acl/p0/contrasts.csv` 的 256 个数；`p1 --stage gates` 复现 10 个 run 的 E1a 与 dev main 的五个指标，共 80 个数，最大差 4.8e-10（[`recheck_gates.json`](../results/acl/p1/recheck_gates.json)）。加 `tests/test_acl_recheck.py` 6 个测试后 pytest 315 passed、1 skipped |
+
+P1 的 test 与 stress627 读数在本段提交并推送之后才启动，只跑一次。
+
+### 工程异常（均未影响设计）
+
+| 现象 | 处理 |
+|---|---|
+| hgx-3 的 NFS 元数据慢，Python import 约 15 分钟才开始第 1 步 | 训练照常完成（作业 23–28 分钟，hgx-4 上 7–12 分钟）；读数作业一律 `--exclude=haic-hgx-[2-3]` |
+| 在交互 GPU 上同时跑两个读数：单个 fp32 batch 64 读数峰值约 62 GiB，第二个进程 CUDA OOM | 三个任务（P1 pretest 下标 1–3）在写出任何文件前失败，eval 目录为空；停掉第二个 worker，改回单路后重跑通过。脚本 12 只在结束时写 responses 与 summary，没有残缺输出 |
+| 16:38 起 `hai` 分区 GPU 全满，我方待跑作业优先级低于他人积压 | 逐个核对 `sacct --format=SubmitLine` 后只撤掉仍在 PENDING 的自己的作业，改在交互 GPU 上用同一 sbatch 脚本串行跑（`REPO=$PWD SLURM_ARRAY_TASK_ID=<i> bash slurm/train.sbatch` / `acl_readout.sbatch`）。同一 run 目录任何时刻只有一个写入者 |

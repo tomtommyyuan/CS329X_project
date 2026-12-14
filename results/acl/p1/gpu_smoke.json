@@ -1,0 +1,88 @@
+{
+  "status": "passed",
+  "synthetic": false,
+  "purpose": "GPU memory and readout check for the weighted P1 path. 30 optimizer steps on the real seed-1 file, then 64 dev prompts. Not a study run.",
+  "train": {
+    "run_id": "qwen3-4b-aclp1-smoke.deepseek_v4_O_s1",
+    "student_model": "Qwen/Qwen3-4B-Base",
+    "profile": "default",
+    "device": "cuda",
+    "device_name": "NVIDIA H100 80GB HBM3",
+    "hostname": "haic-hgx-5.stanford.edu",
+    "slurm_job_id": "187771",
+    "git_commit": "3887e36f9e4f745161aa7c8eb574b612c9fb1f15",
+    "steps": 30,
+    "max_steps": 30,
+    "steps_per_epoch": 79,
+    "accumulation_group_sizes": [
+      1,
+      8
+    ],
+    "n_examples": 2497,
+    "n_dropped_too_long": 0,
+    "n_target_tokens": 110114,
+    "n_total_tokens": 448518,
+    "n_target_tokens_trained": 42635,
+    "weight_arm": "target",
+    "weight_column": "target_weight",
+    "weights_sha256": "069f725d227ea4429a0151de60905f6661d23986ad2d8f88bb6770f85799785c",
+    "ordered_ids_sha256": "59ce8922bb0ec716030ee69a299b6e4e0d106984cf59d6eb69cbd296271bd215",
+    "ordered_weights_sha256": "020ead3225be3a8aa68576e35fda7d80f096e2cd2c9ce3f0bec8ac9dbf991ca0",
+    "weighted_target_tokens": 110022.28065994983,
+    "data_sha256": "76eba6265e7e8469be440b3dcd27cfdd7a9de66d4cd61d71d5d4865d76487a5e",
+    "precision": "bf16",
+    "checkpoint_dtype": "bfloat16",
+    "peak_memory_gib": 68.86,
+    "wall_time_sec": 135.29,
+    "torch_version": "2.6.0+cu124",
+    "transformers_version": "5.18.0",
+    "python_version": "3.12.14"
+  },
+  "losses": [
+    {
+      "step": 1,
+      "loss": 1.567396953701973,
+      "unweighted_loss": 1.5912433713674545
+    },
+    {
+      "step": 10,
+      "loss": 1.2813110873103142,
+      "unweighted_loss": 1.2702055126428604
+    },
+    {
+      "step": 20,
+      "loss": 1.2571963593363762,
+      "unweighted_loss": 1.2287512123584747
+    },
+    {
+      "step": 30,
+      "loss": 1.138562150299549,
+      "unweighted_loss": 1.1861138567328453
+    }
+  ],
+  "alignment_check": {
+    "note": "Step 1 precedes any update, so the unweighted loss must equal the step-1 loss of the original unweighted C run on the same file and seed.",
+    "reference_run": "qwen3-4b-e2c.deepseek_v4_O_s1",
+    "reference_step1_loss": 1.5912432670593262,
+    "smoke_step1_unweighted_loss": 1.5912433713674545,
+    "abs_difference": 1.043081283569336e-07
+  },
+  "dev_readout": {
+    "n": 64,
+    "category_counts": {
+      "answer": 64
+    },
+    "category_rates": {
+      "answer": 1.0
+    },
+    "mean_mass_AB": 0.9978262861132465,
+    "backend": "transformers",
+    "dtype": "float32",
+    "batch_size": 64,
+    "answer_mass_min": 0.9
+  },
+  "commands": [
+    "STUDENT_SHORT=qwen3-4b-aclp1-smoke CONFIG=configs/train_e2c.yaml DATA_LIST=results/acl/p1/runs.txt EXTRA_ARGS=\"--weights-csv results/acl/p0/inputs/deepseek_weights.csv --weight-arm target --max-steps 30\" SLURM_ARRAY_TASK_ID=0 bash slurm/train.sbatch",
+    "EXTRA_ARGS=\"--config configs/train_e2c.yaml --dtype float32 --limit 64\" BACKEND=transformers BATCH=64 bash slurm/eval.sbatch runs/qwen3-4b-aclp1-smoke/deepseek_v4_O_s1 dev"
+  ]
+}

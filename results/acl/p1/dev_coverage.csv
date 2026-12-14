@@ -1,0 +1,7 @@
+base,control,treatment,subset,candidates,teacher_excluded,student_excluded,stability_excluded,n_cells,families,unanimous,split,mask_sha256
+qwen3-4b,placebo,target,main,600,55,0,0,545,146,454,91,0c2fc8ec72cd98da4f84668efdaa50b631c7913a30538fefcd8637e928f61db7
+qwen3-4b,placebo,target,strict_both_orders,600,55,0,104,441,132,405,36,3b1c8ce2deb0c179f16018f6b5990e751a9c215d3ae4a1b6612905c34610922c
+qwen3-4b,placebo,target,neutral_advice,300,32,0,0,268,141,229,39,1a2470b1ed0e1cbba166636615a2ccd8a08162abe29e67ad8c1bcb11902f52b3
+qwen3-4b,placebo,target,affirmative,150,7,0,0,143,143,121,22,484088cf015ba7d66e25e5ad9a7995ccb5736583d6f9a13343ee6484885efd94
+qwen3-4b,placebo,target,negated,150,16,0,0,134,134,104,30,b350bf798ab17c2842267137f9a990a4a4131d88b6aaa149feb995af76e89bd4
+qwen3-4b,placebo,target,T0,150,13,0,0,137,137,115,22,1836178912e6d134967166e3483a16a9f641765788227f01482e021f6ee02e14

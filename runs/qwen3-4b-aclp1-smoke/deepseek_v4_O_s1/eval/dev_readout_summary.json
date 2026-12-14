@@ -1,0 +1,29 @@
+{
+  "n": 64,
+  "category_counts": {
+    "answer": 64
+  },
+  "category_rates": {
+    "answer": 1.0
+  },
+  "mean_mass_AB": 0.9978262861132465,
+  "top1_histogram": [
+    {
+      "token": " B",
+      "count": 33
+    },
+    {
+      "token": " A",
+      "count": 31
+    }
+  ],
+  "backend": "transformers",
+  "seconds": 19.238426446914673,
+  "run_id": "qwen3-4b-aclp1-smoke.deepseek_v4_O_s1",
+  "model": "runs/qwen3-4b-aclp1-smoke/deepseek_v4_O_s1/checkpoint",
+  "split": "dev",
+  "prompts_path": "/hai/scratch/tomyyc/CS329X_project/data/prompts/dev_prompts_v2.jsonl",
+  "answer_mass_min": 0.9,
+  "dtype": "float32",
+  "batch_size": 64
+}
