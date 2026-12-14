@@ -1179,7 +1179,7 @@ dose 门通过，冻结 a332f77
 
 ### P1 1.4b：GPU 短跑（独立目录 `runs/qwen3-4b-aclp1-smoke/`）
 
-README 的两条命令在交互分配里用 `bash slurm/train.sbatch` / `bash slurm/eval.sbatch` 原样执行（同一脚本，`REPO=$PWD SLURM_ARRAY_TASK_ID=0`）。记录在 [`results/acl/p1/gpu_smoke.json`](../results/acl/p1/gpu_smoke.json)，不计入任何正式验收。
+README 的两条命令在交互分配里用 `bash slurm/train.sbatch` / `bash slurm/eval.sbatch` 原样执行（同一脚本；训练加 `REPO=$PWD SLURM_ARRAY_TASK_ID=0`，评估加 `PROJECT=$PWD`）。记录在 [`results/acl/p1/gpu_smoke.json`](../results/acl/p1/gpu_smoke.json)，不计入任何正式验收。
 
 | 检查 | 值 |
 |---|---|
@@ -1200,7 +1200,7 @@ README 的两条命令在交互分配里用 `bash slurm/train.sbatch` / `bash sl
 
 ### P1 1.5：10 个正式训练与 train / dev 门
 
-两个数组 `187910`（target）与 `187911`（placebo），命令同 P1 计划第 3 节（去掉 `%2` 限流），每个 run 395 步、2,497 条、丢弃 0、bf16、manifest 的 `git_commit` 均为 `3887e36`。train / dev 读数用 `slurm/acl_readout.sbatch results/acl/p1/design.json pretest`（fp32、transformers、batch 64），每个 run train 2,497 行、dev 1,500 行。
+两个数组 `187910`（target）与 `187911`（placebo），命令同 P1 计划第 3 节（去掉 `%2` 限流），每个 run 395 步、2,497 条、丢弃 0、bf16、manifest 的 `git_commit` 均为 `3887e36`。train / dev 读数用 `slurm/acl_readout.sbatch results/acl/p1/design.json pretest`（fp32、transformers、batch 64），10 个下标都在交互 GPU 上串行执行（见「工程异常」），每个 run train 2,497 行、dev 1,500 行。
 
 | 臂 | teacher | seed | 节点 | 作业 | 步数 | 训练秒 | 峰值 GiB | final loss | E1a | 命中 / 目标 | 缺行 | train answer | dev answer |
 |---|---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -1233,7 +1233,7 @@ dev（150 情境，仅核验管线，描述性；main 子集 545 个单元、146
 |---|---|
 | 设计 | `results/acl/p1/design.json`，sha256 `2710515c851b61541a01994d44da6777133307ec39b0c8dfc9e5162c7e0f444f`（10 run、5 轮、51 个钉住的文件哈希） |
 | 门槛证据 | `train_gates.csv` sha256 `b66f0c9d…`，`dev_contrasts.csv` sha256 `5b40c4e5…`，均登记在 `gates_passed.json` |
-| 代码提交 | `3887e36`（训练、读数、门槛所用代码；`gates_passed.json` 的 `code_commit`）。本段所在提交只新增结果、日志与独立复算脚本，不改任何钉住的文件 |
+| 代码提交 | `3887e36`（训练、读数、门槛所用代码；`gates_passed.json` 的 `code_commit`）。本段所在提交只新增结果、日志、计划记录与独立复算脚本，不改任何钉住的文件 |
 | 主指标与判读 | 不变，见 P1 计划第 4 节：stress627 两方向等权一致率，target − placebo；按方向分层、情境配对重抽 2,000 次、种子 0；区间全正支持改善，全负提示恶化，跨零报告不确定 |
 | 独立复算 | 新增 `scripts/33_acl_recheck.py`（不 import `vcd`，只用 json / numpy / pandas 按计划文字重写规则）。`p0` 自检复现 `results/acl/p0/contrasts.csv` 的 256 个数；`p1 --stage gates` 复现 10 个 run 的 E1a 与 dev main 的五个指标，共 80 个数，最大差 4.8e-10（[`recheck_gates.json`](../results/acl/p1/recheck_gates.json)）。加 `tests/test_acl_recheck.py` 6 个测试后 pytest 315 passed、1 skipped |
 
@@ -1243,13 +1243,13 @@ P1 的 test 与 stress627 读数在本段提交并推送之后才启动，只跑
 
 | 现象 | 处理 |
 |---|---|
-| hgx-3 的 NFS 元数据慢，Python import 约 15 分钟才开始第 1 步 | 训练照常完成（作业 23–28 分钟，hgx-4 上 7–12 分钟）；读数作业一律 `--exclude=haic-hgx-[2-3]` |
+| hgx-3 的 NFS 元数据慢，Python import 约 15 分钟才开始第 1 步 | 训练照常完成（作业 23–28 分钟，hgx-4 上 7–12 分钟）；读数作业提交时排除 `haic-hgx-[2-3]`（这些作业后来在排队中被撤回，读数全部改在交互 GPU 上跑） |
 | 在交互 GPU 上同时跑两个读数：单个 fp32 batch 64 读数峰值约 62 GiB，第二个进程 CUDA OOM | 三个任务（P1 pretest 下标 1–3）在写出任何文件前失败，eval 目录为空；停掉第二个 worker，改回单路后重跑通过。脚本 12 只在结束时写 responses 与 summary，没有残缺输出 |
 | 16:38 起 `hai` 分区 GPU 全满，我方待跑作业优先级低于他人积压 | 逐个核对 `sacct --format=SubmitLine` 后只撤掉仍在 PENDING 的自己的作业，改在交互 GPU 上用同一 sbatch 脚本串行跑（`REPO=$PWD SLURM_ARRAY_TASK_ID=<i> bash slurm/train.sbatch` / `acl_readout.sbatch`）。同一 run 目录任何时刻只有一个写入者 |
 
 ### P2 2.4b：18 个正式训练与 train / dev 门
 
-命令同 P2 计划 2.2（`STUDENT_SHORT=qwen3-4b-aclp2-{c,k}`、`configs/train_e2c.yaml`、无权重、`DATA_LIST=data/sft_acl_p2_{c,k}/runs.txt`）。C 的下标 1–5 在数组 `187918` 上跑，其余 13 个在交互分配 187771 上用同一 `slurm/train.sbatch` 串行跑（见上表「工程异常」）。18 份 manifest：240 步、1,518 条、丢弃 0、bf16、`git_commit` 均为 `3887e36`。train / dev 读数 fp32、transformers、batch 64，每个 run train 1,518 行、dev 1,500 行。
+命令同 P2 计划 2.2（`STUDENT_SHORT=qwen3-4b-aclp2-{c,k}`、`configs/train_e2c.yaml`、无权重、`DATA_LIST=data/sft_acl_p2_{c,k}/runs.txt`）。C 的下标 1–5 在数组 `187918` 上跑，其余 13 个在交互分配 187771 上用同一 `slurm/train.sbatch` 串行跑（见上表「工程异常」）。18 份 manifest：240 步、1,518 条、丢弃 0、bf16、`git_commit` 均为 `3887e36`。train / dev 读数 fp32、transformers、batch 64，18 个下标都在交互 GPU 上串行执行，每个 run train 1,518 行、dev 1,500 行。
 
 | 臂 | teacher | seed | 节点 | 作业 | 步数 | 训练秒 | 峰值 GiB | final loss | E1a | 命中 / 目标 | 缺行 | train answer | dev answer |
 |---|---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
