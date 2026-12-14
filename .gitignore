@@ -37,3 +37,7 @@ data/teacher_e2c/*_e2c_K_demo.jsonl
 .acl_private/
 data/sft_acl_p2_c/*.jsonl
 data/sft_acl_p2_k/*.jsonl
+
+# P3 local source-derived holdout and fresh raw readouts
+data/acl_p3/
+runs/**/eval_acl_p3/

@@ -1,6 +1,6 @@
 # ACL-P3　独立情境上的教师特异性和总体一致率
 
-- Status: planning
+- Status: in-progress
 - Created: 2026-12-13
 - Branch: experiment/acl-p3-independent
 - Issue: none
@@ -26,7 +26,7 @@
 
 ## 实施与验收
 
-- [ ] 1. 构建候选和泄漏报告，锁定哈希，验证人称、行动双序和抽样可复现。提交 `feat: freeze independent request scenarios`。
+- [x] 1. 构建候选和泄漏报告，锁定哈希，验证人称、行动双序和抽样可复现。提交 `feat: freeze independent request scenarios`。
 - [ ] 2. 实现可离线运行的教师预检、独立学生读数及输入校验，测试错模型、缺键、复用旧路径。提交 `feat: guard P3 teacher and student readouts`。
 - [ ] 3. 实现成对统计与覆盖检查，在旧 P2 四问上回放核对。提交 `feat: test joint transfer estimates`。
 - [ ] 4. 记录 CPU 验收和剩余前置条件。提交 `docs: record P3 preflight and handoff`。
@@ -35,3 +35,9 @@
 ## 执行记录
 
 仅在本项目的离线记录上核查来源。新派生数据、历史题库快照和响应不进入公开提交。
+
+### 1　题库冻结
+
+- [筛选统计](../results/acl/p3/selection.json)列出原始 CSV 的版本和 SHA-256、历史 4 版池及题库的 Git 对象。按规范化请求合并两个划分，674 个两类理由齐全的请求中，历史情境相近 17 个、行动相近 95 个，二者重合 7 个。再排除 11 个请求间的近重复，得 558 个。抽到 test 216 个、test_hard 284 个。
+- 两次离线构建逐字节一致。对照 CSV 核验了 500 组中的全部 4,000 条提示，包括引语、视角、两序和动作。Qwen3-4B-Base 本地 tokenizer 加上与学生读数相同的 render_prompt 后，长度 106–146，合计 476,360 个 token。筛选测试 5 项通过。
+- 直接引语里的第一、二人称保持不变。T3 仅把外层 You ask 改成 I ask。所有情境的行动文字相同，教师差异也可能体现对该措辞或接受理由的倾向。字符相似度不能排除所有语义改写。

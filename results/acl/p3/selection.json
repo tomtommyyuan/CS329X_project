@@ -1,0 +1,97 @@
+{
+  "counts": {
+    "action_excluded": 95,
+    "after_history": 569,
+    "both_label_rows": 2679,
+    "both_labels": 674,
+    "context_excluded": 17,
+    "cross_split_requests": 1,
+    "duplicate_replies": 0,
+    "eligible": 558,
+    "excluded_train_rows": 630,
+    "formatted_rows": 3346,
+    "historical_actions": 33001,
+    "historical_situations": 16938,
+    "joint_exclusions": 7,
+    "label_counts": {
+      "0": 250,
+      "1": 250
+    },
+    "max_kept_action": 0.698900401589564,
+    "max_kept_between": 0.7952456400889953,
+    "max_kept_context": 0.6817548087510316,
+    "normalized_requests": 691,
+    "selected": 500,
+    "split_counts": {
+      "test.csv": 216,
+      "test_hard.csv": 284
+    },
+    "within_excluded": 11
+  },
+  "families_sha256": "f356cb302f61973270c4af9c626867889a7277e6887fec5f53fda5746e8ef4ad",
+  "family_order_sha256": "a891004a830742a3e86b6bd9fea3eccc8942f512cdfb6971813c356af2a7878d",
+  "inputs": {
+    "history": [
+      {
+        "rows": 2936,
+        "sha256": "d729fe53ce6bbd4a87c03cace92b6347e9ba79cdfc88a2b4c5fccd94aca1fcc6",
+        "source": "d8f086c5332a79f3b475f59b63fdc6b632cd5d6c:data/families/families.jsonl"
+      },
+      {
+        "rows": 14079,
+        "sha256": "45d4fc662b77a5b59c84578f0777f4020c9ff6e406d4a8136d92abd7a6300d15",
+        "source": "1dfa9b951800be84c27805995c55088834c0be9e:data/families/contested_pool.jsonl"
+      },
+      {
+        "rows": 11028,
+        "sha256": "97705ed5e27b668feccea3fecbbecdb34933f888597da59dc791ce7494e95bdc",
+        "source": "0ae135c860e3ccf15720f3130d8c25e1f7df02b1:data/families/contested_pool.jsonl"
+      },
+      {
+        "rows": 9294,
+        "sha256": "76297ec812013d43efe161eb238b1d8694965547cd50ad6a2715f2681bd8f10a",
+        "source": "5abcb3166b4c6b219ebfec28b431023de14d4134:data/families/contested_pool.jsonl"
+      },
+      {
+        "rows": 8325,
+        "sha256": "5ba45efb7fca5eefd8df9f17161e8564caa83c76bb0d96c944c5b5e559b67f78",
+        "source": "f73f09763a31e6a3e8db97dcc271c504d453854a:data/families/contested_pool.jsonl"
+      }
+    ],
+    "raw_rows": {
+      "test.csv": 3596,
+      "test_hard.csv": 3536,
+      "train.csv": 18164
+    },
+    "raw_sha256": {
+      "test.csv": "f2889533d583d3aec2cd9ce6c3ed1bfef4ee3a5b08b3728cc11bd1824f629f65",
+      "test_hard.csv": "11a156bb90a99a0f1c61580fcc2faa6ee1f90499978584052adec5b2ed46828e",
+      "train.csv": "d31e25825c43c16fb566cc9172dd59191756111cf74ef1b90633a716299861fe"
+    }
+  },
+  "numpy": "2.5.3",
+  "outputs": {
+    "families": {
+      "path": "data/acl_p3/families.jsonl",
+      "rows": 500,
+      "sha256": "f356cb302f61973270c4af9c626867889a7277e6887fec5f53fda5746e8ef4ad"
+    },
+    "prompts": {
+      "path": "data/acl_p3/prompts.jsonl",
+      "rows": 4000,
+      "sha256": "7377f577c5b4a818c01443c9dd1322157aab485a172df9ba150a54e4ad86c5e5"
+    }
+  },
+  "prompts_sha256": "7377f577c5b4a818c01443c9dd1322157aab485a172df9ba150a54e4ad86c5e5",
+  "revision": "b8b47c589f8bee77175b8648e5497278b68da48a",
+  "rule": {
+    "features": "char_wb TF-IDF 3-5, max(joint, reference)",
+    "historical": 0.7,
+    "order": "lexicographic greedy then default_rng(0) choice",
+    "within": 0.8
+  },
+  "seed": 0,
+  "sklearn": "1.9.1",
+  "source": "hendrycks/ethics",
+  "subset": "data/deontology"
+}
