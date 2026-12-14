@@ -38,6 +38,10 @@ data/teacher_e2c/*_e2c_K_demo.jsonl
 data/sft_acl_p2_c/*.jsonl
 data/sft_acl_p2_k/*.jsonl
 
-# P3 local source-derived holdout and fresh raw readouts
+# P3 raw sources, prompts, API ledger and teacher responses stay local.
 data/acl_p3/
-runs/**/eval_acl_p3/
+# Return only the 18 validated P2 student predictions and their metadata.
+runs/**/eval_acl_p3/*
+!runs/qwen3-4b-aclp2-[ck]/*/eval_acl_p3/test_responses.jsonl
+!runs/qwen3-4b-aclp2-[ck]/*/eval_acl_p3/test_readout_summary.json
+!runs/qwen3-4b-aclp2-[ck]/*/eval_acl_p3/receipt.json
