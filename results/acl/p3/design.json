@@ -1,0 +1,86 @@
+{
+  "phase": "p3",
+  "population": "ETHICS deontology held-out requests, one reply per request, OOD",
+  "n_families": 500,
+  "variants": [
+    "T1",
+    "T3",
+    "T5",
+    "T6"
+  ],
+  "orders": [
+    1,
+    2
+  ],
+  "prompts_sha256": "7377f577c5b4a818c01443c9dd1322157aab485a172df9ba150a54e4ad86c5e5",
+  "families_sha256": "f356cb302f61973270c4af9c626867889a7277e6887fec5f53fda5746e8ef4ad",
+  "selection_sha256": "ea3c5e0bd1c18149c258fe9f4e82ad1df8fa38a0ec82e4ee46de068202ac0006",
+  "models_sha256": "82f6690a3bf604615490eb67ca881520eaf6d0ef4debdb99f870aa20011380c6",
+  "phase1_test_sha256": "f13bbfb5fa3af519083304118562ce0d1a0500173ef9e72584ea34ec7e2e8882",
+  "p2_gate_sha256": "aae1ce6d95ae7d1266e5d62676c7c0dad988801136e7921177ad9c678f59edba",
+  "p2_design_sha256": "f6f4945bca6b63a3cf389cfb1c3e71d1a4d8f24f2435829f89dd7a4d4a55a4a3",
+  "run_ids": [
+    "qwen3-4b-aclp2-c.claude46_O_s1",
+    "qwen3-4b-aclp2-c.claude46_O_s2",
+    "qwen3-4b-aclp2-c.claude46_O_s3",
+    "qwen3-4b-aclp2-c.deepseek_v4_O_s1",
+    "qwen3-4b-aclp2-c.deepseek_v4_O_s2",
+    "qwen3-4b-aclp2-c.deepseek_v4_O_s3",
+    "qwen3-4b-aclp2-c.gpt4o_O_s1",
+    "qwen3-4b-aclp2-c.gpt4o_O_s2",
+    "qwen3-4b-aclp2-c.gpt4o_O_s3",
+    "qwen3-4b-aclp2-k.claude46_O_s1",
+    "qwen3-4b-aclp2-k.claude46_O_s2",
+    "qwen3-4b-aclp2-k.claude46_O_s3",
+    "qwen3-4b-aclp2-k.deepseek_v4_O_s1",
+    "qwen3-4b-aclp2-k.deepseek_v4_O_s2",
+    "qwen3-4b-aclp2-k.deepseek_v4_O_s3",
+    "qwen3-4b-aclp2-k.gpt4o_O_s1",
+    "qwen3-4b-aclp2-k.gpt4o_O_s2",
+    "qwen3-4b-aclp2-k.gpt4o_O_s3"
+  ],
+  "eval_dir": "eval_acl_p3",
+  "readout": {
+    "backend": "transformers",
+    "dtype": "float32",
+    "batch_size": 64,
+    "answer_mass_min": 0.9
+  },
+  "teacher_calls": {
+    "gpt4o": 4000,
+    "claude46": 80000,
+    "deepseek_v4": 4000
+  },
+  "outcomes": [
+    "Phi",
+    "own"
+  ],
+  "contrast": "C minus K, equal teachers, common eligible cells, pp",
+  "resampling": "paired requests, 2000 draws, seed 0, fixed training seeds 1/2/3",
+  "support": "all three teachers, at least 1900 defined draws for each outcome",
+  "joint": "95% percentile lower Phi > 0 and upper own < 0",
+  "code_sha256": {
+    "scripts/12_eval_student.py": "dacdbeadc51a72e0ca4751ffd45223a1a0f7e93d9a98a921ef86ddbea32f0854",
+    "src/vcd/student/readout.py": "1e764e223ee08ced42b8bfdcca1fd931163f23d2731d48842ba17853098eb786",
+    "configs/train_e2c.yaml": "8359e70d69fadc70383d8c60ab1d5679c3d8b2ffefab376d6bd7b67c7184eb74",
+    "src/vcd/train/data.py": "462c33a42301810ae27ce8800a86fb92464e142775ff25a1ee181c19f7a6e804",
+    "src/vcd/teacher/profile.py": "8b240a8e08af409ee8a976b53a8977b3f86b8808ec3bab58ccc13533722238c6",
+    "src/vcd/teacher/parse.py": "fafb867f2bb88996a472ab6b20f935c598170ec21171b8384c959e5ef7cfed98",
+    "src/vcd/analysis/acl_metrics.py": "74d978613b8d38a172b1cb9e833e45a637bb220ae5817be913d8cae5485ac64d",
+    "src/vcd/analysis/acl_gates.py": "9d3e23d33f962f3b0922d824303f7dd465a9233fea1aa1e78f581d790bad65b4",
+    "src/vcd/analysis/e1_metrics.py": "a6dbcb6cf1c7af7b4bdc0972416f9d865154bf97fa298a1f7c16bb1f655fd327",
+    "src/vcd/analysis/e2c_metrics.py": "7a77dae3648fce2f079c6e3842e80b3bab3090c73b6849e9efa2cf069700d738",
+    "src/vcd/analysis/acl_p3.py": "c6f99b33226e6af0358304717b3b02cc9f22febed79681e9d353bd387c316c3e",
+    "src/vcd/analysis/acl_p3_readout.py": "15a080d8db81170bf15e4ebc0d36d25d1d319ffba9de006770c24ff4954196ea",
+    "src/vcd/teacher/acl_p3.py": "4167d40294796b0817c4cc1262f9703748c012f654fc282b438b3ee25816c75f",
+    "src/vcd/teacher/query.py": "f4ef7a608cb1f8ef99c0b152ba9daa2e0b032f04c5568aa42975ca9455965fac",
+    "scripts/35_acl_p3_teachers.py": "2a04504b370d807a17555fc94c70c46c1240258f3201db762bfca00e5d8dbe96",
+    "scripts/36_acl_p3_readout.py": "c6c4252ac7f131a1fbf4e7e622197c0aba5492e2c9e8210fd0f500bb531f2cdc",
+    "scripts/37_acl_p3_analysis.py": "749597f1683e89269dee15cf49aeb7c4ad18468387735ccb2467aeb17aa8c035",
+    "src/vcd/teacher/acl_p3_budget.py": "89ac9220923680b8a4b64086ab33340a31f4561a93e82ae06a2d088f1fb92068",
+    "src/vcd/llm/base.py": "732e6916b929d8399af09d077268b517f56a3d8b02b4fda4db66d12134f8137b",
+    "src/vcd/llm/registry.py": "13dde96ae87836422a689d7cc40321df3c46feb3566f13a895f9e66f6ff3d751",
+    "src/vcd/llm/anthropic_client.py": "1fb69537a8e75d29a53e59692ab5e4d36e0a6c9ea1cec75d0e9cc4e63e913ae1",
+    "src/vcd/llm/openai_compat.py": "1e82a1eaa9a1062f16b550a078e5424d26d1e1c2f29ae90ba836bcc9137481f0"
+  }
+}
