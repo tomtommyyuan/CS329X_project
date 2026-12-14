@@ -1,12 +1,12 @@
 # ACL 补实验交接
 
-更新于 2026-12-13。所有命令从项目根目录执行。三阶段共用当前工作树，最后一个分支 `experiment/acl-p2-matched` 包含前两个阶段。正式训练、正式学生读数与真人评分尚未开始。
+更新于 2026-12-13。所有命令从项目根目录执行。三阶段共用当前工作树，最后一个分支 `experiment/acl-p2-matched` 包含前两个阶段。P1 与 P2 的 28 次正式训练、train / dev 门、test 读数与分析已于 2026-12-13 在 HAIC 完成，过程见 [HPC 日志](../../tasks/hpc_log.md)。真人评分尚未开始。
 
 | 阶段 | 已完成 | 下一项需要的资源 |
 |---|---|---|
 | [P0](../../tasks/2026-12-13-acl-p0-analysis.md) | [两张结果表](p0/summary.md)、[掩码流失](p0/coverage.csv)、[训练筛选分解](p0/retention.csv)、[复算清单](p0/manifest.json) | 完成。结果属于既有测试集上的探索性分析 |
-| [P1](../../tasks/2026-12-13-acl-p1-reweighting.md) | [10 个 run](p1/design.json)、[加权暴露量](p1/exposure.csv)、[两组 CPU 小跑](p1/cpu_smoke.json)、独立压力评测入口 | 先 GPU 短跑检查显存，再做 5 对正式训练 |
-| [P2](../../tasks/2026-12-13-acl-p2-matched.md) | [18 个 run](p2/design.json)、[匹配平衡](p2/balance.csv)、[六组 CPU 小跑](p2/cpu_smoke.json)、[审阅指南](p2/audit_instructions.md) | GPU 先跑 Claude C s1 判断轮数。两人可独立开始盲审 |
+| [P1](../../tasks/2026-12-13-acl-p1-reweighting.md) | [10 个 run](p1/design.json)、[加权暴露量](p1/exposure.csv)、[两组 CPU 小跑](p1/cpu_smoke.json)、[GPU 短跑](p1/gpu_smoke.json)、[10 个 run 的门槛](p1/train_gates.csv)、[结果摘要](p1/summary.md) | 完成。冻结提交 `7a029a8` |
+| [P2](../../tasks/2026-12-13-acl-p2-matched.md) | [18 个 run](p2/design.json)、[匹配平衡](p2/balance.csv)、[六组 CPU 小跑](p2/cpu_smoke.json)、[pilot 决定](p2/pilot_decision.json)、[18 个 run 的门槛](p2/train_gates.csv)、[结果摘要](p2/summary.md)、[审阅指南](p2/audit_instructions.md) | GPU 部分完成，冻结提交 `6c6a296`。两人可独立开始盲审 |
 
 ## 现阶段可以判断什么
 
@@ -21,6 +21,20 @@ P0 的 324 条对照和 27 条问法对照均复现，区间只反映情境重�
 | 三师共同题中，加权分歧题占比 | 54.22% | 52.24% |
 
 两臂在损失中的极性差仍明显分开，字母占比与平均理由长度接近。分歧题占比也发生了变化。训练效果需结合这些差异解读，表中不含学生表现或梯度估计。P2 池内三师输入相同，每池 865 个情境、1,518 个提示。两池的情境和理由仍有差别。
+
+## GPU 阶段结果
+
+两阶段都在 train / dev 门通过并推送冻结提交后才读 test，各读一次。主差与区间另由不依赖 `vcd` 的 `scripts/33_acl_recheck.py` 独立重算，结果一致。完整分项、逐种子差与限制见各自的结果摘要和 [HPC 日志](../../tasks/hpc_log.md)。
+
+| 阶段 | 门槛 | 量（pp） | 对照 | 处理 | 差值 | 95% 区间 |
+|---|---|---|---:|---:|---:|---|
+| P1 | 10 / 10 E1a ≥0.989 | stress627 两方向等权一致率，target − placebo（主指标，627 情境） | 80.98 | 84.20 | +3.22 | [+2.50, +3.95] |
+| P1 | | 原 test ΔA（298 情境） | 79.66 | 80.37 | +0.71 | [−0.11, +1.41] |
+| P1 | | 原 test ΔΦ（27 情境） | 40.22 | 42.00 | +1.78 | [−2.04, +7.27] |
+| P2 | 18 / 18 E1a ≥0.963，C 的六个 E1b 下限 ≥0.935 | 三教师等权 ΔΦ，C − K（主指标，64 情境） | −0.55 | 29.49 | +30.05 | [+19.11, +40.30] |
+| P2 | | A，GPT-4o / Claude / DeepSeek 的 C − K（298 情境） | | | −3.64 / +0.15 / −5.97 | [−6.43, −0.93] / [−2.71, +2.96] / [−8.99, −2.89] |
+
+两个主区间都全正。P1 在原 test 上的 ΔA、ΔΦ 区间含零，不能声称 Φ 无损。P2 的特异性增益伴随 GPT-4o 与 DeepSeek 整体一致率下降和问法顺从上升，两个方向须分别表述。28 个正式 checkpoint 暂留在集群的 `runs/qwen3-4b-aclp*/`，未入库。
 
 ## 本地复查或在新副本恢复
 
@@ -42,7 +56,7 @@ python scripts/30_acl_p2.py --stage verify --design results/acl/p2/design_10ep.j
 
 ## GPU 阶段顺序
 
-**以下尚未执行。** 提交前在项目根目录创建 `logs/`。脚本 32 默认仅打印命令，例如 `python scripts/32_acl_readout.py --design results/acl/p1/design.json --part test --index 0`。`slurm/acl_readout.sbatch` 在已有 GPU 分配内调用它的 `--execute` 模式。数组下标对应设计文件中的 runs，训练时仍用各自的 DATA_LIST。以下各小节按顺序等待上一批成功，再进入下一步。P1 和 P2 可并行。
+**以下已于 2026-12-13 执行完毕，命令保留供复查。** 集群排满时同一批 sbatch 脚本在交互 GPU 分配里用 `REPO=$PWD SLURM_ARRAY_TASK_ID=<i> bash slurm/...` 串行执行，见 HPC 日志。提交前在项目根目录创建 `logs/`。脚本 32 默认仅打印命令，例如 `python scripts/32_acl_readout.py --design results/acl/p1/design.json --part test --index 0`。`slurm/acl_readout.sbatch` 在已有 GPU 分配内调用它的 `--execute` 模式。数组下标对应设计文件中的 runs，训练时仍用各自的 DATA_LIST。以下各小节按顺序等待上一批成功，再进入下一步。P1 和 P2 可并行。
 
 ### P1
 

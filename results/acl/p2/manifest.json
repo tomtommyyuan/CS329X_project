@@ -1,0 +1,13 @@
+{
+  "phase": "p2",
+  "verified": {
+    "matched_test.csv": "d9d2616cceb669f7e9d95f03aa20f4b6a97842989a93c69995e7a6fa38eeb9a4",
+    "per_seed.csv": "2e67cdd6ae4a85729fe909a8b5d6eadec456b049d35fb3a3a308296137462799",
+    "coverage.csv": "546a4fa4eeb61b06ed5b674d65286c5461657c5c0ca921846cf20012d4c13920",
+    "framing.csv": "d551cb4b2154757b089a320d861e01b0d16f31fb3b08072e26d7bb219ef67eec",
+    "masks.csv": "d68a4d1cfba27fcd49d9cf64d9dde89963368c476be6643b7cc28120e29875ab",
+    "test_readouts.csv": "f0aff1aa5bf14741f125b023ca606d058900d33e84b596d67e5f7876be886bce",
+    "summary.md": "2338bf7b106b66da0f4fee1de0734474c80d1a1ae7d7f55863b9a0a0f1a12fa2",
+    "gates_passed.json": "aae1ce6d95ae7d1266e5d62676c7c0dad988801136e7921177ad9c678f59edba"
+  }
+}

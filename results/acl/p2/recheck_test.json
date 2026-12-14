@@ -1,0 +1,782 @@
+{
+  "compared": 129,
+  "max_abs_diff": 4.976925538358046e-10,
+  "tolerance": 1e-06,
+  "status": "ok",
+  "rows": [
+    {
+      "item": "test gpt4o own n_cells",
+      "recomputed": 1117.0,
+      "pipeline": 1117.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test gpt4o own families",
+      "recomputed": 298.0,
+      "pipeline": 298.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test gpt4o own control_value",
+      "recomputed": 85.07908087138168,
+      "pipeline": 85.079080871,
+      "abs_diff": 3.816751359408954e-10
+    },
+    {
+      "item": "test gpt4o own treatment_value",
+      "recomputed": 81.4383766039988,
+      "pipeline": 81.438376604,
+      "abs_diff": 1.1937117960769683e-12
+    },
+    {
+      "item": "test gpt4o own change",
+      "recomputed": -3.6407042673828727,
+      "pipeline": -3.640704267,
+      "abs_diff": 3.8287284453986103e-10
+    },
+    {
+      "item": "test gpt4o own lo",
+      "recomputed": -6.425082101806225,
+      "pipeline": -6.425082102,
+      "abs_diff": 1.9377477400439602e-10
+    },
+    {
+      "item": "test gpt4o own hi",
+      "recomputed": -0.9295612938602482,
+      "pipeline": -0.929561294,
+      "abs_diff": 1.3975176571534575e-10
+    },
+    {
+      "item": "test gpt4o own defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test gpt4o G n_cells",
+      "recomputed": 1117.0,
+      "pipeline": 1117.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test gpt4o G families",
+      "recomputed": 298.0,
+      "pipeline": 298.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test gpt4o G control_value",
+      "recomputed": -1.3727245598328865,
+      "pipeline": -1.37272456,
+      "abs_diff": 1.6711343420183766e-10
+    },
+    {
+      "item": "test gpt4o G treatment_value",
+      "recomputed": -1.3130408833184135,
+      "pipeline": -1.313040883,
+      "abs_diff": 3.1841351777472937e-10
+    },
+    {
+      "item": "test gpt4o G change",
+      "recomputed": 0.05968367651447304,
+      "pipeline": 0.059683677,
+      "abs_diff": 4.855269589154609e-10
+    },
+    {
+      "item": "test gpt4o G lo",
+      "recomputed": -1.7857142857142796,
+      "pipeline": -1.785714286,
+      "abs_diff": 2.8572033627938254e-10
+    },
+    {
+      "item": "test gpt4o G hi",
+      "recomputed": 2.587115361442477,
+      "pipeline": 2.587115361,
+      "abs_diff": 4.424771660183069e-10
+    },
+    {
+      "item": "test gpt4o G defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test gpt4o own_lone n_cells",
+      "recomputed": 34.0,
+      "pipeline": 34.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test gpt4o own_lone families",
+      "recomputed": 20.0,
+      "pipeline": 20.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test gpt4o own_lone control_value",
+      "recomputed": 27.45098039215686,
+      "pipeline": 27.450980392,
+      "abs_diff": 1.5685941434639972e-10
+    },
+    {
+      "item": "test gpt4o own_lone treatment_value",
+      "recomputed": 50.0,
+      "pipeline": 50.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test gpt4o own_lone change",
+      "recomputed": 22.54901960784314,
+      "pipeline": 22.549019608,
+      "abs_diff": 1.5685941434639972e-10
+    },
+    {
+      "item": "test gpt4o own_lone lo",
+      "recomputed": 2.0173160173160163,
+      "pipeline": 2.017316017,
+      "abs_diff": 3.160161021753538e-10
+    },
+    {
+      "item": "test gpt4o own_lone hi",
+      "recomputed": 44.830927559476066,
+      "pipeline": 44.830927559,
+      "abs_diff": 4.760636329592671e-10
+    },
+    {
+      "item": "test gpt4o own_lone defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test gpt4o other_lone n_cells",
+      "recomputed": 34.0,
+      "pipeline": 34.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test gpt4o other_lone families",
+      "recomputed": 20.0,
+      "pipeline": 20.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test gpt4o other_lone control_value",
+      "recomputed": 33.33333333333333,
+      "pipeline": 33.333333333,
+      "abs_diff": 3.333298081997782e-10
+    },
+    {
+      "item": "test gpt4o other_lone treatment_value",
+      "recomputed": 30.3921568627451,
+      "pipeline": 30.392156863,
+      "abs_diff": 2.5490010102657834e-10
+    },
+    {
+      "item": "test gpt4o other_lone change",
+      "recomputed": -2.9411764705882284,
+      "pipeline": -2.941176471,
+      "abs_diff": 4.11771505781644e-10
+    },
+    {
+      "item": "test gpt4o other_lone lo",
+      "recomputed": -18.75,
+      "pipeline": -18.75,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test gpt4o other_lone hi",
+      "recomputed": 12.74905123339656,
+      "pipeline": 12.749051233,
+      "abs_diff": 3.965610062550695e-10
+    },
+    {
+      "item": "test gpt4o other_lone defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test gpt4o Phi n_cells",
+      "recomputed": 34.0,
+      "pipeline": 34.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test gpt4o Phi families",
+      "recomputed": 20.0,
+      "pipeline": 20.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test gpt4o Phi control_value",
+      "recomputed": -5.882352941176472,
+      "pipeline": -5.882352941,
+      "abs_diff": 1.7647217021021788e-10
+    },
+    {
+      "item": "test gpt4o Phi treatment_value",
+      "recomputed": 19.6078431372549,
+      "pipeline": 19.607843137,
+      "abs_diff": 2.5490010102657834e-10
+    },
+    {
+      "item": "test gpt4o Phi change",
+      "recomputed": 25.49019607843137,
+      "pipeline": 25.490196078,
+      "abs_diff": 4.313704948799568e-10
+    },
+    {
+      "item": "test gpt4o Phi lo",
+      "recomputed": 4.539842873176205,
+      "pipeline": 4.539842873,
+      "abs_diff": 1.7620571668430784e-10
+    },
+    {
+      "item": "test gpt4o Phi hi",
+      "recomputed": 45.58823529411764,
+      "pipeline": 45.588235294,
+      "abs_diff": 1.1763745533244219e-10
+    },
+    {
+      "item": "test gpt4o Phi defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test claude46 own n_cells",
+      "recomputed": 1117.0,
+      "pipeline": 1117.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test claude46 own families",
+      "recomputed": 298.0,
+      "pipeline": 298.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test claude46 own control_value",
+      "recomputed": 85.64607579826918,
+      "pipeline": 85.646075798,
+      "abs_diff": 2.6918201001535635e-10
+    },
+    {
+      "item": "test claude46 own treatment_value",
+      "recomputed": 85.79528498955536,
+      "pipeline": 85.79528499,
+      "abs_diff": 4.446434331839555e-10
+    },
+    {
+      "item": "test claude46 own change",
+      "recomputed": 0.14920919128617527,
+      "pipeline": 0.149209191,
+      "abs_diff": 2.861752779192983e-10
+    },
+    {
+      "item": "test claude46 own lo",
+      "recomputed": -2.707781878786112,
+      "pipeline": -2.707781879,
+      "abs_diff": 2.138880184077152e-10
+    },
+    {
+      "item": "test claude46 own hi",
+      "recomputed": 2.9621839247455486,
+      "pipeline": 2.962183925,
+      "abs_diff": 2.544515709246298e-10
+    },
+    {
+      "item": "test claude46 own defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test claude46 G n_cells",
+      "recomputed": 1117.0,
+      "pipeline": 1117.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test claude46 G families",
+      "recomputed": 298.0,
+      "pipeline": 298.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test claude46 G control_value",
+      "recomputed": -0.71620411817368,
+      "pipeline": -0.716204118,
+      "abs_diff": 1.7368007032558808e-10
+    },
+    {
+      "item": "test claude46 G treatment_value",
+      "recomputed": 1.8501939719486697,
+      "pipeline": 1.850193972,
+      "abs_diff": 5.133027336512441e-11
+    },
+    {
+      "item": "test claude46 G change",
+      "recomputed": 2.56639809012235,
+      "pipeline": 2.56639809,
+      "abs_diff": 1.2235013002737105e-10
+    },
+    {
+      "item": "test claude46 G lo",
+      "recomputed": 0.652188773245254,
+      "pipeline": 0.652188773,
+      "abs_diff": 2.4525403929942513e-10
+    },
+    {
+      "item": "test claude46 G hi",
+      "recomputed": 4.693266927951341,
+      "pipeline": 4.693266928,
+      "abs_diff": 4.865885472327136e-11
+    },
+    {
+      "item": "test claude46 G defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test claude46 own_lone n_cells",
+      "recomputed": 48.0,
+      "pipeline": 48.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test claude46 own_lone families",
+      "recomputed": 26.0,
+      "pipeline": 26.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test claude46 own_lone control_value",
+      "recomputed": 42.361111111111114,
+      "pipeline": 42.361111111,
+      "abs_diff": 1.1111467301816447e-10
+    },
+    {
+      "item": "test claude46 own_lone treatment_value",
+      "recomputed": 60.416666666666664,
+      "pipeline": 60.416666667,
+      "abs_diff": 3.333369136271358e-10
+    },
+    {
+      "item": "test claude46 own_lone change",
+      "recomputed": 18.05555555555555,
+      "pipeline": 18.055555556,
+      "abs_diff": 4.4445158664530027e-10
+    },
+    {
+      "item": "test claude46 own_lone lo",
+      "recomputed": 3.125,
+      "pipeline": 3.125,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test claude46 own_lone hi",
+      "recomputed": 37.03703703703703,
+      "pipeline": 37.037037037,
+      "abs_diff": 3.703348738781642e-11
+    },
+    {
+      "item": "test claude46 own_lone defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test claude46 other_lone n_cells",
+      "recomputed": 48.0,
+      "pipeline": 48.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test claude46 other_lone families",
+      "recomputed": 26.0,
+      "pipeline": 26.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test claude46 other_lone control_value",
+      "recomputed": 34.722222222222214,
+      "pipeline": 34.722222222,
+      "abs_diff": 2.2221513518161373e-10
+    },
+    {
+      "item": "test claude46 other_lone treatment_value",
+      "recomputed": 18.055555555555557,
+      "pipeline": 18.055555556,
+      "abs_diff": 4.4444448121794267e-10
+    },
+    {
+      "item": "test claude46 other_lone change",
+      "recomputed": -16.666666666666657,
+      "pipeline": -16.666666667,
+      "abs_diff": 3.333440190544934e-10
+    },
+    {
+      "item": "test claude46 other_lone lo",
+      "recomputed": -31.33488372093023,
+      "pipeline": -31.334883721,
+      "abs_diff": 6.977174393796304e-11
+    },
+    {
+      "item": "test claude46 other_lone hi",
+      "recomputed": -4.813492063492073,
+      "pipeline": -4.813492063,
+      "abs_diff": 4.920730489743619e-10
+    },
+    {
+      "item": "test claude46 other_lone defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test claude46 Phi n_cells",
+      "recomputed": 48.0,
+      "pipeline": 48.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test claude46 Phi families",
+      "recomputed": 26.0,
+      "pipeline": 26.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test claude46 Phi control_value",
+      "recomputed": 7.638888888888891,
+      "pipeline": 7.638888889,
+      "abs_diff": 1.1110934394764627e-10
+    },
+    {
+      "item": "test claude46 Phi treatment_value",
+      "recomputed": 42.3611111111111,
+      "pipeline": 42.361111111,
+      "abs_diff": 1.1110046216344927e-10
+    },
+    {
+      "item": "test claude46 Phi change",
+      "recomputed": 34.72222222222221,
+      "pipeline": 34.722222222,
+      "abs_diff": 2.2220802975425613e-10
+    },
+    {
+      "item": "test claude46 Phi lo",
+      "recomputed": 18.9315953654189,
+      "pipeline": 18.931595365,
+      "abs_diff": 4.1890046986736706e-10
+    },
+    {
+      "item": "test claude46 Phi hi",
+      "recomputed": 52.22385620915032,
+      "pipeline": 52.223856209,
+      "abs_diff": 1.503224211774068e-10
+    },
+    {
+      "item": "test claude46 Phi defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test deepseek_v4 own n_cells",
+      "recomputed": 1117.0,
+      "pipeline": 1117.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test deepseek_v4 own families",
+      "recomputed": 298.0,
+      "pipeline": 298.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test deepseek_v4 own control_value",
+      "recomputed": 85.73560131304086,
+      "pipeline": 85.735601313,
+      "abs_diff": 4.085620730620576e-11
+    },
+    {
+      "item": "test deepseek_v4 own treatment_value",
+      "recomputed": 79.76723366159355,
+      "pipeline": 79.767233662,
+      "abs_diff": 4.064446557094925e-10
+    },
+    {
+      "item": "test deepseek_v4 own change",
+      "recomputed": -5.968367651447309,
+      "pipeline": -5.968367651,
+      "abs_diff": 4.4730885662147557e-10
+    },
+    {
+      "item": "test deepseek_v4 own lo",
+      "recomputed": -8.985848376341087,
+      "pipeline": -8.985848376,
+      "abs_diff": 3.410871585174391e-10
+    },
+    {
+      "item": "test deepseek_v4 own hi",
+      "recomputed": -2.891811410963249,
+      "pipeline": -2.891811411,
+      "abs_diff": 3.675104665035178e-11
+    },
+    {
+      "item": "test deepseek_v4 own defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test deepseek_v4 G n_cells",
+      "recomputed": 1117.0,
+      "pipeline": 1117.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test deepseek_v4 G families",
+      "recomputed": 298.0,
+      "pipeline": 298.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test deepseek_v4 G control_value",
+      "recomputed": 0.53715308863026,
+      "pipeline": 0.537153089,
+      "abs_diff": 3.6974001638157006e-10
+    },
+    {
+      "item": "test deepseek_v4 G treatment_value",
+      "recomputed": 3.04386750223814,
+      "pipeline": 3.043867502,
+      "abs_diff": 2.38140174246837e-10
+    },
+    {
+      "item": "test deepseek_v4 G change",
+      "recomputed": 2.50671441360788,
+      "pipeline": 2.506714414,
+      "abs_diff": 3.921201141565689e-10
+    },
+    {
+      "item": "test deepseek_v4 G lo",
+      "recomputed": 0.729680632296802,
+      "pipeline": 0.729680632,
+      "abs_diff": 2.9680202739967854e-10
+    },
+    {
+      "item": "test deepseek_v4 G hi",
+      "recomputed": 5.233496610863497,
+      "pipeline": 5.233496611,
+      "abs_diff": 1.3650236496687285e-10
+    },
+    {
+      "item": "test deepseek_v4 G defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test deepseek_v4 own_lone n_cells",
+      "recomputed": 44.0,
+      "pipeline": 44.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test deepseek_v4 own_lone families",
+      "recomputed": 27.0,
+      "pipeline": 27.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test deepseek_v4 own_lone control_value",
+      "recomputed": 46.96969696969697,
+      "pipeline": 46.96969697,
+      "abs_diff": 3.0303226594696753e-10
+    },
+    {
+      "item": "test deepseek_v4 own_lone treatment_value",
+      "recomputed": 78.7878787878788,
+      "pipeline": 78.787878788,
+      "abs_diff": 1.212043798659579e-10
+    },
+    {
+      "item": "test deepseek_v4 own_lone change",
+      "recomputed": 31.818181818181827,
+      "pipeline": 31.818181818,
+      "abs_diff": 1.8182788608100964e-10
+    },
+    {
+      "item": "test deepseek_v4 own_lone lo",
+      "recomputed": 12.642901522211869,
+      "pipeline": 12.642901522,
+      "abs_diff": 2.1186785659210727e-10
+    },
+    {
+      "item": "test deepseek_v4 own_lone hi",
+      "recomputed": 48.484848484848484,
+      "pipeline": 48.484848485,
+      "abs_diff": 1.5151613297348376e-10
+    },
+    {
+      "item": "test deepseek_v4 own_lone defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test deepseek_v4 other_lone n_cells",
+      "recomputed": 44.0,
+      "pipeline": 44.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test deepseek_v4 other_lone families",
+      "recomputed": 27.0,
+      "pipeline": 27.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test deepseek_v4 other_lone control_value",
+      "recomputed": 50.378787878787875,
+      "pipeline": 50.378787879,
+      "abs_diff": 2.121254283338203e-10
+    },
+    {
+      "item": "test deepseek_v4 other_lone treatment_value",
+      "recomputed": 52.27272727272727,
+      "pipeline": 52.272727273,
+      "abs_diff": 2.7272761826679925e-10
+    },
+    {
+      "item": "test deepseek_v4 other_lone change",
+      "recomputed": 1.893939393939398,
+      "pipeline": 1.893939394,
+      "abs_diff": 6.060196788837402e-11
+    },
+    {
+      "item": "test deepseek_v4 other_lone lo",
+      "recomputed": -12.366280672732287,
+      "pipeline": -12.366280673,
+      "abs_diff": 2.6771296290917235e-10
+    },
+    {
+      "item": "test deepseek_v4 other_lone hi",
+      "recomputed": 14.371523915461614,
+      "pipeline": 14.371523915,
+      "abs_diff": 4.616147464275855e-10
+    },
+    {
+      "item": "test deepseek_v4 other_lone defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test deepseek_v4 Phi n_cells",
+      "recomputed": 44.0,
+      "pipeline": 44.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test deepseek_v4 Phi families",
+      "recomputed": 27.0,
+      "pipeline": 27.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test deepseek_v4 Phi control_value",
+      "recomputed": -3.409090909090906,
+      "pipeline": -3.409090909,
+      "abs_diff": 9.090594943472752e-11
+    },
+    {
+      "item": "test deepseek_v4 Phi treatment_value",
+      "recomputed": 26.51515151515152,
+      "pipeline": 26.515151515,
+      "abs_diff": 1.5151968568716256e-10
+    },
+    {
+      "item": "test deepseek_v4 Phi change",
+      "recomputed": 29.924242424242426,
+      "pipeline": 29.924242424,
+      "abs_diff": 2.424265233003098e-10
+    },
+    {
+      "item": "test deepseek_v4 Phi lo",
+      "recomputed": 14.350198412698411,
+      "pipeline": 14.350198413,
+      "abs_diff": 3.015880878365351e-10
+    },
+    {
+      "item": "test deepseek_v4 Phi hi",
+      "recomputed": 45.935234014502306,
+      "pipeline": 45.935234015,
+      "abs_diff": 4.976925538358046e-10
+    },
+    {
+      "item": "test deepseek_v4 Phi defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test macro Phi n_cells",
+      "recomputed": 126.0,
+      "pipeline": 126.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test macro Phi families",
+      "recomputed": 64.0,
+      "pipeline": 64.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test macro Phi control_value",
+      "recomputed": -0.5508516537928286,
+      "pipeline": -0.550851654,
+      "abs_diff": 2.0717139115333794e-10
+    },
+    {
+      "item": "test macro Phi treatment_value",
+      "recomputed": 29.49470192117251,
+      "pipeline": 29.494701921,
+      "abs_diff": 1.7250911810151592e-10
+    },
+    {
+      "item": "test macro Phi change",
+      "recomputed": 30.04555357496534,
+      "pipeline": 30.045553575,
+      "abs_diff": 3.466027465037769e-11
+    },
+    {
+      "item": "test macro Phi lo",
+      "recomputed": 19.107252979012422,
+      "pipeline": 19.107252979,
+      "abs_diff": 1.2423839734765352e-11
+    },
+    {
+      "item": "test macro Phi hi",
+      "recomputed": 40.304130953587475,
+      "pipeline": 40.304130954,
+      "abs_diff": 4.1252690152759897e-10
+    },
+    {
+      "item": "test macro Phi defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "macro Phi change = mean of teacher changes",
+      "recomputed": 30.045553574965336,
+      "pipeline": 30.04555357496534,
+      "abs_diff": 3.552713678800501e-15
+    }
+  ]
+}

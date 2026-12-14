@@ -91,7 +91,7 @@ done
 - [x] **2.3 实现结果分析。** 入口为 `scripts/30_acl_p2.py --design results/acl/p2/design.json --stage gates`，从设计文件读六组 run 列表和配置。先验收训练和 dev，冻结后用 `--stage analyze`。复用 P0 指标和 E1 训练诊断。核验所有学生相同时 Φ 为零，人工构造独异题时符号正确，空分母和缺 run 单独处理。
 - [x] **2.4a CPU 小跑。** 用 `.venv/bin/python scripts/29b_acl_p2_smoke.py` 在六组各取共同的 8 个配对位置做 tiny 两步测试，核验读回的 ID 与目标。
 - [x] **2.4b 正式训练。** 记录 Claude s1 的判断，再按冻结分支补齐正式训练。验收 18 份一致配置的 manifest、复现率及六个 E1b 区间。
-- [ ] **2.5 评测并汇总。** 过门后按冻结版本生成 `results/acl/p2/{balance,train_gates,coverage,per_seed,matched_test}.csv` 和 `manifest.json`。核验宏平均可由三个教师差重建。结果含零或反向均如实保留。
+- [x] **2.5 评测并汇总。** 过门后按冻结版本生成 `results/acl/p2/{balance,train_gates,coverage,per_seed,matched_test}.csv` 和 `manifest.json`。核验宏平均可由三个教师差重建。结果含零或反向均如实保留。
 - [x] **2.6a 评分脚本。** 实现 `scripts/31_acl_p2_audit.py score --key "$private/key.csv" --ratings "$private/a.csv" "$private/b.csv" --out results/acl/p2` 和坏表测试。合成数据仅用于临时测试。
 - [ ] **2.6b 完成盲审与论文表。** 验收两人各 60 组、共 480 个条目评分。交付匿名汇总 `results/acl/p2/audit_summary.csv` 和 `audit_summary.md`，记录评审背景、招募、耗时、报酬、争议及限制。两人未完成时将盲审标为待补，训练结果可独立报告。
 
@@ -100,3 +100,20 @@ done
 **CPU 验收**　[18 份输入的平衡情况](../results/acl/p2/balance.csv)和[小模型回读](../results/acl/p2/cpu_smoke.json)已记录。生成文件逐字节可复现，48 条小模型读数完整，但字母概率均未到 0.9，全部标为 malformed。该检查仅覆盖小模型训练与保存重载。
 
 **HPC 记录**　2026-12-13 2.4b 完成，详见 [hpc_log](hpc_log.md) 的「HPC：ACL 补实验 GPU 阶段」。Claude C s1 的 E1a 为 0.9717，[决定](../results/acl/p2/pilot_decision.json)全组 5 轮并沿用 `results/acl/p2/design.json`。18 份 manifest 配置一致，各 240 步，train 1,518 行、dev 1,500 行。E1a：C 的 Claude 0.963–0.972、DeepSeek 0.991–0.997、GPT-4o 0.987–0.990，K 全部 ≥0.998，缺行 0。C 的六个有向 E1b 下限 0.935–0.987，均 >0.5。见[门槛表](../results/acl/p2/train_gates.csv)、[dev 对照](../results/acl/p2/dev_contrasts.csv)、[通过记录](../results/acl/p2/gates_passed.json)。2.5 在冻结提交推送后进行，2.6b 仍待真人评分。
+
+**HPC 结果**　2026-12-13 2.5 完成，冻结提交 `6c6a296`，test 只读一次。18 个 run 各 3,000 行，answer 率 99.80%–100%，main 子集 1,117 单元、298 情境，2,000 次重抽全部有效。[结果摘要](../results/acl/p2/summary.md)、[主表](../results/acl/p2/matched_test.csv)、[逐种子](../results/acl/p2/per_seed.csv)、[覆盖](../results/acl/p2/coverage.csv)、[问法](../results/acl/p2/framing.csv)、[清单](../results/acl/p2/manifest.json)。`scripts/33_acl_recheck.py p2 --stage test` 独立重算 129 个数，最大差 5.0e-10，宏平均等于三个教师差的算术平均，见[复算记录](../results/acl/p2/recheck_test.json)。
+
+| 量（C − K，pp） | 单元 | 情境 | K | C | 差值 | 95% 区间 |
+|---|---:|---:|---:|---:|---:|---|
+| 三教师等权 ΔΦ（主指标） | 126 | 64 | −0.55 | 29.49 | +30.05 | [+19.11, +40.30] |
+| Φ，GPT-4o | 34 | 20 | −5.88 | 19.61 | +25.49 | [+4.54, +45.59] |
+| Φ，Claude | 48 | 26 | 7.64 | 42.36 | +34.72 | [+18.93, +52.22] |
+| Φ，DeepSeek | 44 | 27 | −3.41 | 26.52 | +29.92 | [+14.35, +45.94] |
+| A，GPT-4o | 1117 | 298 | 85.08 | 81.44 | −3.64 | [−6.43, −0.93] |
+| A，Claude | 1117 | 298 | 85.65 | 85.80 | +0.15 | [−2.71, +2.96] |
+| A，DeepSeek | 1117 | 298 | 85.74 | 79.77 | −5.97 | [−8.99, −2.89] |
+| G，GPT-4o | 1117 | 298 | −1.37 | −1.31 | +0.06 | [−1.79, +2.59] |
+| G，Claude | 1117 | 298 | −0.72 | 1.85 | +2.57 | [+0.65, +4.69] |
+| G，DeepSeek | 1117 | 298 | 0.54 | 3.04 | +2.51 | [+0.73, +5.23] |
+
+主区间全正，三位教师的 ΔΦ 区间也全正，三个种子的配对差同号。忠实度方向另行表述：GPT-4o 与 DeepSeek 的 A 下降且区间全负，下降来自三师共识题，同时这两位教师的 π、翻转率和 JSD 在 C 池升高。共识与分歧分解、问法指标、与 P0 原流程的并排表见 [hpc_log](hpc_log.md)。2.6b 仍待真人评分。

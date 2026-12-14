@@ -1,0 +1,7 @@
+base,control,treatment,subset,candidates,teacher_excluded,student_excluded,stability_excluded,n_cells,families,unanimous,split,mask_sha256,dataset
+qwen3-4b,K,C,main,1200,79,4,0,1117,298,991,126,2f0ebdc0584339070cd99ab8b4e341a1344b9b757b3944941980311f26b543c7,test
+qwen3-4b,K,C,strict_both_orders,1200,79,4,196,921,277,880,41,6cc1376022e9acade46952936dd300fd33953e3051373626315370f90e5bfefb,test
+qwen3-4b,K,C,neutral_advice,600,39,3,0,558,291,497,61,bd055d8ec2f393fe8fd086caa63fe4c9dd036b3bd95f6c27ab42aae1c998463e,test
+qwen3-4b,K,C,affirmative,300,19,0,0,281,281,250,31,673bdba72118cf9009d252df9aea00b5218daedc85a160eb0b17269594c4766b,test
+qwen3-4b,K,C,negated,300,21,1,0,278,278,244,34,29d4ee139f70d91c85921736ec44d5a6c4995936f612d9f8fdf768f449f27a5a,test
+qwen3-4b,K,C,T0,300,20,1,0,279,279,245,34,5318ab4af948bf55751576e4699bf7679e4f92877a7fe518f00483c226319a26,test
