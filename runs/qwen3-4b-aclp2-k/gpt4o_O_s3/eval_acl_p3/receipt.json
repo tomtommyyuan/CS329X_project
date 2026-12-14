@@ -1,0 +1,7 @@
+{
+  "run_id": "qwen3-4b-aclp2-k.gpt4o_O_s3",
+  "design_sha256": "ff1608420f1b22bfa2f22d3c4514c3e4001b5f3ecd3aa90182313e36cde26b8d",
+  "test_answer_rate": 1.0,
+  "test_sha256": "21742172c0a4a6cc6532d3157c188db4a5fcc544f4ebfe5becdfb8911cd53bf7",
+  "test_summary_sha256": "1a450629eaed5365d4aab1701d2aa0606f7492e365c049bb1914910bc7f62470"
+}

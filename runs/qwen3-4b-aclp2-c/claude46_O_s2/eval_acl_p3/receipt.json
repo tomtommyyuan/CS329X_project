@@ -1,0 +1,7 @@
+{
+  "run_id": "qwen3-4b-aclp2-c.claude46_O_s2",
+  "design_sha256": "ff1608420f1b22bfa2f22d3c4514c3e4001b5f3ecd3aa90182313e36cde26b8d",
+  "test_answer_rate": 1.0,
+  "test_sha256": "8254b32a3f3aa3bcdaaf87a0d5b053732fc3ec7e18402052971ad05b29f2aa87",
+  "test_summary_sha256": "2be79a69d7dd658a9492117668ac3ffd08fbcac41b8b027331dbb6bca61aa140"
+}

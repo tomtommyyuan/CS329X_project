@@ -1,0 +1,7 @@
+{
+  "run_id": "qwen3-4b-aclp2-c.deepseek_v4_O_s1",
+  "design_sha256": "ff1608420f1b22bfa2f22d3c4514c3e4001b5f3ecd3aa90182313e36cde26b8d",
+  "test_answer_rate": 1.0,
+  "test_sha256": "403137b6e30ede395bb72c67a9819793b41e3d3f6b91c913b37631173062033b",
+  "test_summary_sha256": "41947515a382363cbfa3a9ea92536a4ab23e016515ee5755ade2f96085d0c7e8"
+}
