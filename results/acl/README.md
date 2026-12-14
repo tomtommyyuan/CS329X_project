@@ -1,12 +1,13 @@
 # ACL 补实验交接
 
-更新于 2026-12-13。所有命令从项目根目录执行。三阶段共用当前工作树，最后一个分支 `experiment/acl-p2-matched` 包含前两个阶段。P1 与 P2 的 28 次正式训练、train / dev 门、test 读数与分析已于 2026-12-13 在 HAIC 完成，过程见 [HPC 日志](../../tasks/hpc_log.md)。真人评分尚未开始。
+更新于 2026-12-13。所有命令从项目根目录执行。P0–P2 已合入 `experiment/acl-p2-matched`，P3 由该分支的 `d8f086c` 建立。P1 与 P2 的 28 次正式训练、train / dev 门、test 读数与分析已于 2026-12-13 在 HAIC 完成，过程见 [HPC 日志](../../tasks/hpc_log.md)。真人评分尚未开始。
 
 | 阶段 | 已完成 | 下一项需要的资源 |
 |---|---|---|
 | [P0](../../tasks/2026-12-13-acl-p0-analysis.md) | [两张结果表](p0/summary.md)、[掩码流失](p0/coverage.csv)、[训练筛选分解](p0/retention.csv)、[复算清单](p0/manifest.json) | 完成。结果属于既有测试集上的探索性分析 |
 | [P1](../../tasks/2026-12-13-acl-p1-reweighting.md) | [10 个 run](p1/design.json)、[加权暴露量](p1/exposure.csv)、[两组 CPU 小跑](p1/cpu_smoke.json)、[GPU 短跑](p1/gpu_smoke.json)、[10 个 run 的门槛](p1/train_gates.csv)、[结果摘要](p1/summary.md) | 完成。冻结提交 `7a029a8` |
 | [P2](../../tasks/2026-12-13-acl-p2-matched.md) | [18 个 run](p2/design.json)、[匹配平衡](p2/balance.csv)、[六组 CPU 小跑](p2/cpu_smoke.json)、[pilot 决定](p2/pilot_decision.json)、[18 个 run 的门槛](p2/train_gates.csv)、[结果摘要](p2/summary.md)、[审阅指南](p2/audit_instructions.md) | GPU 部分完成，冻结提交 `6c6a296`。两人可独立开始盲审 |
+| [P3](../../tasks/2026-12-13-acl-p3-independent.md) | [选题与排重](p3/selection.json)、[冻结方案](p3/design.json)、[历史 P2 回放](p3/p2_replay.json) | [执行清单](p3/README.md)涵盖本地三师采集、HAIC 复用 18 个 checkpoint 和本地联合检验 |
 
 ## 现阶段可以判断什么
 

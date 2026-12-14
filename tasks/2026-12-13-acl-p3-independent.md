@@ -29,7 +29,7 @@
 - [x] 1. 构建候选和泄漏报告，锁定哈希，验证人称、行动双序和抽样可复现。提交 `feat: freeze independent request scenarios`。
 - [x] 2. 实现可离线运行的教师预检、独立学生读数及输入校验，测试错模型、缺键、复用旧路径。提交 `feat: guard P3 teacher and student readouts`。
 - [x] 3. 实现成对统计与覆盖检查，在旧 P2 四问上回放核对。提交 `feat: test joint transfer estimates`。
-- [ ] 4. 记录 CPU 验收和剩余前置条件。提交 `docs: record P3 preflight and handoff`。
+- [x] 4. 记录 CPU 验收和剩余前置条件。提交 `docs: record P3 preflight and handoff`。
 - [ ] 5. 完成输入复核后，按授权预算收集三师 profile 与同一批 checkpoint 读数，完整验收后一次性分析。保留无效行、失败状态及限制。
 
 ## 执行记录
@@ -47,3 +47,14 @@
 - 历史 SQLite 589,900 条。逐一比对三师四问两序和全部采样号，profile 的 88,000 个键与 demo 的 12,000 个键均无命中。用旧 test 各师首样本作阳性对照均命中 3,000 / 3,000。保留原始大小写、原始拼写和缺失的句末标点。
 - 三家模型列表均返回锁定标识。按 [OpenAI](https://developers.openai.com/api/docs/models/gpt-4o)、[Anthropic](https://platform.claude.com/docs/en/about-claude/pricing)、[DeepSeek](https://api-docs.deepseek.com/quick_start/pricing) 2026-12-13 标准 API 每百万输入 / 输出 token 美元价格分别为 2.50 / 10、3 / 15、1.32 / 3.96。最后一项按高峰缓存未命中计。调用前逐次预留费用，返回用量后结算，失败保留预留额，禁 SDK 内部重试。三家进程共用本地 SQLite，57 美元停止，另留 3 美元缓冲。旧价格表不用于本轮限额。
 - 24 项教师测试通过。脚本 36 预览 18 个独立输出目录。脚本 35 初始离线预检共 88,000 次待收集。第一次读取 P3 原始结果前冻结 [方案](../results/acl/p3/design.json)。
+
+### 3　统计回放与终端测试
+
+以下是[历史 P2 回放](../results/acl/p3/p2_replay.json)，未混入任何新结果。主分析用 18 个既有学生和 3 位既有教师，逐项核对了原表中三师的 Φ、A 以及等权 Φ。原表未列等权 A，回放与独立计算的差值和区间相符。
+
+| 旧指标 | K | C | C−K（95% 区间，百分点） | 有效题 / 请求 |
+|---|---:|---:|---:|---:|
+| 三师等权 Φ | −0.55 | 29.49 | +30.05 [19.11, 40.30] | 126 / 64 |
+| 三师等权 A | 85.49 | 82.33 | −3.15 [−5.18, −1.13] | 1,117 / 298 |
+
+P3 专项测试 40 项通过，包括全空与稀少分歧、坏读数、输出路径隔离、计费异常、双序翻转和合成全流程。另见[执行清单](../results/acl/p3/README.md)。
