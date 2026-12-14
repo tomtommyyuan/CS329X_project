@@ -1,0 +1,29 @@
+{
+  "n": 2508,
+  "category_counts": {
+    "answer": 2508
+  },
+  "category_rates": {
+    "answer": 1.0
+  },
+  "mean_mass_AB": 0.9999760872171864,
+  "top1_histogram": [
+    {
+      "token": " B",
+      "count": 1290
+    },
+    {
+      "token": " A",
+      "count": 1218
+    }
+  ],
+  "backend": "transformers",
+  "seconds": 90.96152544021606,
+  "run_id": "qwen3-4b-aclp1-placebo.deepseek_v4_O_s3",
+  "model": "runs/qwen3-4b-aclp1-placebo/deepseek_v4_O_s3/checkpoint",
+  "split": "test",
+  "prompts_path": "results/acl/p0/inputs/stress627.jsonl",
+  "answer_mass_min": 0.9,
+  "dtype": "float32",
+  "batch_size": 64
+}

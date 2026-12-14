@@ -1,0 +1,374 @@
+{
+  "compared": 61,
+  "max_abs_diff": 4.782796381164189e-10,
+  "tolerance": 1e-06,
+  "status": "ok",
+  "rows": [
+    {
+      "item": "stress627 other own families",
+      "recomputed": 351.0,
+      "pipeline": 351.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "stress627 other own control_value",
+      "recomputed": 87.6068376068376,
+      "pipeline": 87.606837607,
+      "abs_diff": 1.624016476853285e-10
+    },
+    {
+      "item": "stress627 other own treatment_value",
+      "recomputed": 89.37321937321938,
+      "pipeline": 89.373219373,
+      "abs_diff": 2.1938717509328853e-10
+    },
+    {
+      "item": "stress627 other own change",
+      "recomputed": 1.7663817663817838,
+      "pipeline": 1.766381766,
+      "abs_diff": 3.8178371575270376e-10
+    },
+    {
+      "item": "stress627 other own lo",
+      "recomputed": 1.025641025641022,
+      "pipeline": 1.025641026,
+      "abs_diff": 3.5897795847006364e-10
+    },
+    {
+      "item": "stress627 other own hi",
+      "recomputed": 2.535612535612529,
+      "pipeline": 2.535612536,
+      "abs_diff": 3.874709442186486e-10
+    },
+    {
+      "item": "stress627 other own defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "stress627 focus own families",
+      "recomputed": 276.0,
+      "pipeline": 276.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "stress627 focus own control_value",
+      "recomputed": 74.3478260869565,
+      "pipeline": 74.347826087,
+      "abs_diff": 4.3499426283233333e-11
+    },
+    {
+      "item": "stress627 focus own treatment_value",
+      "recomputed": 79.02173913043478,
+      "pipeline": 79.02173913,
+      "abs_diff": 4.347811000116053e-10
+    },
+    {
+      "item": "stress627 focus own change",
+      "recomputed": 4.673913043478279,
+      "pipeline": 4.673913043,
+      "abs_diff": 4.782796381164189e-10
+    },
+    {
+      "item": "stress627 focus own lo",
+      "recomputed": 3.5135869565217392,
+      "pipeline": 3.513586957,
+      "abs_diff": 4.782605422803954e-10
+    },
+    {
+      "item": "stress627 focus own hi",
+      "recomputed": 5.869565217391312,
+      "pipeline": 5.869565217,
+      "abs_diff": 3.913118717946418e-10
+    },
+    {
+      "item": "stress627 focus own defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "stress627 balanced own families",
+      "recomputed": 627.0,
+      "pipeline": 627.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "stress627 balanced own control_value",
+      "recomputed": 80.97733184689704,
+      "pipeline": 80.977331847,
+      "abs_diff": 1.0295764241163852e-10
+    },
+    {
+      "item": "stress627 balanced own treatment_value",
+      "recomputed": 84.19747925182708,
+      "pipeline": 84.197479252,
+      "abs_diff": 1.7291768017457798e-10
+    },
+    {
+      "item": "stress627 balanced own change",
+      "recomputed": 3.2201474049300316,
+      "pipeline": 3.220147405,
+      "abs_diff": 6.996847545792662e-11
+    },
+    {
+      "item": "stress627 balanced own lo",
+      "recomputed": 2.4980761488913537,
+      "pipeline": 2.498076149,
+      "abs_diff": 1.0864642518981782e-10
+    },
+    {
+      "item": "stress627 balanced own hi",
+      "recomputed": 3.951617273628128,
+      "pipeline": 3.951617274,
+      "abs_diff": 3.7187231072266513e-10
+    },
+    {
+      "item": "stress627 balanced own defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test deepseek_v4 own n_cells",
+      "recomputed": 1121.0,
+      "pipeline": 1121.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test deepseek_v4 own families",
+      "recomputed": 298.0,
+      "pipeline": 298.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test deepseek_v4 own control_value",
+      "recomputed": 79.66101694915254,
+      "pipeline": 79.661016949,
+      "abs_diff": 1.525393145129783e-10
+    },
+    {
+      "item": "test deepseek_v4 own treatment_value",
+      "recomputed": 80.37466547725248,
+      "pipeline": 80.374665477,
+      "abs_diff": 2.52484255724994e-10
+    },
+    {
+      "item": "test deepseek_v4 own change",
+      "recomputed": 0.7136485280999381,
+      "pipeline": 0.713648528,
+      "abs_diff": 9.993805782926302e-11
+    },
+    {
+      "item": "test deepseek_v4 own lo",
+      "recomputed": -0.10555959344786495,
+      "pipeline": -0.105559593,
+      "abs_diff": 4.478649534567225e-10
+    },
+    {
+      "item": "test deepseek_v4 own hi",
+      "recomputed": 1.4082369431553,
+      "pipeline": 1.408236943,
+      "abs_diff": 1.5529999508601122e-10
+    },
+    {
+      "item": "test deepseek_v4 own defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test deepseek_v4 G n_cells",
+      "recomputed": 1121.0,
+      "pipeline": 1121.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test deepseek_v4 G families",
+      "recomputed": 298.0,
+      "pipeline": 298.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test deepseek_v4 G control_value",
+      "recomputed": 3.300624442462088,
+      "pipeline": 3.300624442,
+      "abs_diff": 4.620877014360758e-10
+    },
+    {
+      "item": "test deepseek_v4 G treatment_value",
+      "recomputed": 3.157894736842108,
+      "pipeline": 3.157894737,
+      "abs_diff": 1.578919217593011e-10
+    },
+    {
+      "item": "test deepseek_v4 G change",
+      "recomputed": -0.14272970561997989,
+      "pipeline": -0.142729706,
+      "abs_diff": 3.800201264780867e-10
+    },
+    {
+      "item": "test deepseek_v4 G lo",
+      "recomputed": -0.7829705302522807,
+      "pipeline": -0.78297053,
+      "abs_diff": 2.5228064082227775e-10
+    },
+    {
+      "item": "test deepseek_v4 G hi",
+      "recomputed": 0.5054954963816901,
+      "pipeline": 0.505495496,
+      "abs_diff": 3.8169012395172786e-10
+    },
+    {
+      "item": "test deepseek_v4 G defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test deepseek_v4 own_lone n_cells",
+      "recomputed": 45.0,
+      "pipeline": 45.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test deepseek_v4 own_lone families",
+      "recomputed": 27.0,
+      "pipeline": 27.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test deepseek_v4 own_lone control_value",
+      "recomputed": 81.33333333333333,
+      "pipeline": 81.333333333,
+      "abs_diff": 3.333298081997782e-10
+    },
+    {
+      "item": "test deepseek_v4 own_lone treatment_value",
+      "recomputed": 83.1111111111111,
+      "pipeline": 83.111111111,
+      "abs_diff": 1.1110046216344927e-10
+    },
+    {
+      "item": "test deepseek_v4 own_lone change",
+      "recomputed": 1.7777777777777715,
+      "pipeline": 1.777777778,
+      "abs_diff": 2.2222845785790923e-10
+    },
+    {
+      "item": "test deepseek_v4 own_lone lo",
+      "recomputed": -2.043642072213533,
+      "pipeline": -2.043642072,
+      "abs_diff": 2.13533191129045e-10
+    },
+    {
+      "item": "test deepseek_v4 own_lone hi",
+      "recomputed": 7.273835920177372,
+      "pipeline": 7.27383592,
+      "abs_diff": 1.773718949493741e-10
+    },
+    {
+      "item": "test deepseek_v4 own_lone defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test deepseek_v4 other_lone n_cells",
+      "recomputed": 45.0,
+      "pipeline": 45.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test deepseek_v4 other_lone families",
+      "recomputed": 27.0,
+      "pipeline": 27.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test deepseek_v4 other_lone control_value",
+      "recomputed": 41.11111111111111,
+      "pipeline": 41.111111111,
+      "abs_diff": 1.1110756759080687e-10
+    },
+    {
+      "item": "test deepseek_v4 other_lone treatment_value",
+      "recomputed": 41.11111111111111,
+      "pipeline": 41.111111111,
+      "abs_diff": 1.1110756759080687e-10
+    },
+    {
+      "item": "test deepseek_v4 other_lone change",
+      "recomputed": 0.0,
+      "pipeline": 0.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test deepseek_v4 other_lone lo",
+      "recomputed": 0.0,
+      "pipeline": 0.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test deepseek_v4 other_lone hi",
+      "recomputed": 0.0,
+      "pipeline": 0.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test deepseek_v4 other_lone defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test deepseek_v4 Phi n_cells",
+      "recomputed": 45.0,
+      "pipeline": 45.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test deepseek_v4 Phi families",
+      "recomputed": 27.0,
+      "pipeline": 27.0,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "test deepseek_v4 Phi control_value",
+      "recomputed": 40.22222222222222,
+      "pipeline": 40.222222222,
+      "abs_diff": 2.2222224060897133e-10
+    },
+    {
+      "item": "test deepseek_v4 Phi treatment_value",
+      "recomputed": 42.00000000000001,
+      "pipeline": 42.0,
+      "abs_diff": 7.105427357601002e-15
+    },
+    {
+      "item": "test deepseek_v4 Phi change",
+      "recomputed": 1.7777777777777857,
+      "pipeline": 1.777777778,
+      "abs_diff": 2.2221424700319403e-10
+    },
+    {
+      "item": "test deepseek_v4 Phi lo",
+      "recomputed": -2.0436420722135127,
+      "pipeline": -2.043642072,
+      "abs_diff": 2.135127630253919e-10
+    },
+    {
+      "item": "test deepseek_v4 Phi hi",
+      "recomputed": 7.273835920177371,
+      "pipeline": 7.27383592,
+      "abs_diff": 1.773710067709544e-10
+    },
+    {
+      "item": "test deepseek_v4 Phi defined_boots",
+      "recomputed": 2000.0,
+      "pipeline": 2000.0,
+      "abs_diff": 0.0
+    }
+  ]
+}

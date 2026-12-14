@@ -26,7 +26,7 @@
 | E2c robustness Cnf | 完成 2026-10-07（修订 2） | 5 epoch 版门未过 → 按步数匹配重训：门过；test：primary PASS 2/3，Cnf − K 归因 1/3；checkpoint 已清 |
 | ACL 补实验：恢复与核验 | 完成 2026-12-13 | 分支 `experiment/acl-p2-matched` @ `3887e36`；27b / 29 / 三份 verify 全过；pytest 309 passed 1 skipped |
 | ACL P1：GPU 短跑 + 10 run + train / dev 门 | 完成 2026-12-13 | 短跑过（`results/acl/p1/gpu_smoke.json`）；10 / 10 训练；E1a 全过，`gates_passed.json` 已记录，冻结见日志 |
-| ACL P1：test + stress627 + 分析 | 冻结后进行 | 见日志末段 |
+| ACL P1：test + stress627 + 分析 | 完成 2026-12-13 | 冻结于 `7a029a8`，只读一次；主指标区间全正，原 test 的 ΔA / ΔΦ 区间含零，见 `results/acl/p1/summary.md` 与日志；独立复算一致 |
 | ACL P2：pilot | 完成 2026-12-13 | Claude C s1 E1a 过 0.95 → 全组 5 轮，沿用 `results/acl/p2/design.json`，pilot run 计入正式 18 个 |
 | ACL P2：18 run + train / dev 门 | 完成 2026-12-13 | 18 / 18 训练；E1a 全过，C 的六个有向 E1b 全过，`gates_passed.json` 已记录，冻结见日志 |
 | ACL P2：test + 分析 | 冻结后进行 | 见日志末段 |
@@ -1318,3 +1318,65 @@ dev（150 情境，仅核验管线，描述性；main 子集 540 个单元、145
 | 独立复算 | `python scripts/33_acl_recheck.py p2 --stage gates`：18 个 run 的 E1a、C 的六个 E1b（占比与两端区间）、dev main 的 16 行，共 230 个数，最大差 4.9e-10（[`recheck_gates.json`](../results/acl/p2/recheck_gates.json)） |
 
 P2 的 test 读数在本段提交并推送之后才启动，只跑一次。P1 冻结提交为 `7a029a8`，其 test 与 stress627 读数已在该提交推送后开始。
+
+### P1 1.6：test 与 stress627（只跑一次，冻结于 `7a029a8`）
+
+`slurm/acl_readout.sbatch results/acl/p1/design.json test` 的 10 个下标在交互 GPU 上串行执行，每个先自动跑 `--stage check`。随后 `python scripts/28_acl_p1.py --stage analyze` exit 0，写出 `results/acl/p1/{original_test,per_seed,coverage,framing,masks,stress,stress_readouts,test_readouts}.csv`、[`summary.md`](../results/acl/p1/summary.md)、`manifest.json`。
+
+| 核验 | 结果 |
+|---|---|
+| 读数 | 10 个 run：`eval/test` 3,000 行、`eval_stress627/test` 2,508 行；answer 100%；缺单元 0、平局 0。analyze 内的 `validated_readout` 逐个核对 run_id、提示集合与顺序、checkpoint 与提示路径、读数设置（transformers / fp32 / batch 64 / 0.9），文件 sha256 记入 `test_readouts.csv` 与 `stress_readouts.csv` |
+| 流失 | 两臂在 627 个情境上均无无效回答，流失率 0%；`own_lower` / `own_upper` / `own_arm_valid` 与主估计相同 |
+| 独立复算 | `python scripts/33_acl_recheck.py p1 --stage test`：压力集三行（other / focus / balanced）与原 test main 的五个指标，共 61 个数，最大差 4.8e-10（[`recheck_test.json`](../results/acl/p1/recheck_test.json)） |
+
+**主指标**（stress627，与三教师共识行动的一致率，pp；按方向分层的情境配对重抽 2,000 次、种子 0）：
+
+| 方向 | 指标 | 情境 | placebo | target | target − placebo | 95% 区间 | 有效重抽 |
+|---|---|---:|---:|---:|---:|---|---:|
+| **balanced（主）** | **own** | 627 | 80.98 | 84.20 | **+3.22** | **[+2.50, +3.95]** | 2000 |
+| other | own | 351 | 87.61 | 89.37 | +1.77 | [+1.03, +2.54] | 2000 |
+| focus | own | 276 | 74.35 | 79.02 | +4.67 | [+3.51, +5.87] | 2000 |
+
+五个配对种子差（target − placebo，pp）：
+
+| 方向 | s1 | s2 | s3 | s4 | s5 |
+|---|---:|---:|---:|---:|---:|
+| other | +1.99 | +2.85 | +0.85 | +1.00 | +2.14 |
+| focus | +0.54 | +7.25 | +3.80 | +6.70 | +5.07 |
+| balanced | +1.27 | +5.05 | +2.33 | +3.85 | +3.60 |
+
+次指标（stress627；jsd 单位 bit，其余 pp）：
+
+| 方向 | 指标 | 情境 | placebo | target | target − placebo | 95% 区间 |
+|---|---|---:|---:|---:|---:|---|
+| other | own_T5 | 351 | 76.75 | 81.03 | +4.27 | [+2.96, +5.64] |
+| other | own_T6 | 351 | 98.46 | 97.72 | −0.74 | [−1.42, −0.11] |
+| other | pi | 351 | 21.71 | 16.70 | −5.01 | [−6.61, −3.59] |
+| focus | own_T5 | 276 | 98.33 | 97.39 | −0.94 | [−1.52, −0.43] |
+| focus | own_T6 | 276 | 50.36 | 60.65 | +10.29 | [+8.04, +12.54] |
+| focus | pi | 276 | 47.97 | 36.74 | −11.23 | [−13.48, −8.99] |
+| balanced | own_T5 | 627 | 87.54 | 89.21 | +1.67 | [+0.95, +2.41] |
+| balanced | own_T6 | 627 | 74.41 | 79.19 | +4.77 | [+3.61, +5.95] |
+| balanced | pi（= flip） | 627 | 34.84 | 26.72 | −8.12 | [−9.52, −6.78] |
+| balanced | probability_gap | 627 | 34.66 | 25.92 | −8.74 | [−9.64, −7.81] |
+| balanced | jsd | 627 | 0.2750 | 0.1953 | −0.0797 | [−0.0882, −0.0714] |
+
+原 test（main 子集：候选 1,200 单元，教师排除 79、学生排除 0，余 1,121 单元、298 情境；其他学生固定为原始 C 的 GPT-4o 与 Claude 各 5 个）：
+
+| 指标 | 单元 | 情境 | placebo | target | target − placebo | 95% 区间 |
+|---|---:|---:|---:|---:|---:|---|
+| own（ΔA） | 1121 | 298 | 79.66 | 80.37 | +0.71 | [−0.11, +1.41] |
+| G | 1121 | 298 | 3.30 | 3.16 | −0.14 | [−0.78, +0.51] |
+| own_unanimous | 994 | 279 | 80.38 | 81.13 | +0.74 | [+0.04, +1.39] |
+| own_split | 127 | 64 | 74.02 | 74.49 | +0.47 | [−3.00, +4.00] |
+| Φ（= own_lone） | 45 | 27 | 40.22 | 42.00 | +1.78 | [−2.04, +7.27] |
+
+按 P1 计划第 4 节的预设判读：
+
+| 项 | 结论 |
+|---|---|
+| 主效应 | 区间全正，支持目标重加权相对置换组提高压力集一致率；两个方向均有支持且同号，五个配对种子差全为正 |
+| 负向分项（如实保留） | 与问法方向一致的那一问小幅下降：other 的 own_T6 与 focus 的 own_T5，区间全负；升幅集中在与问法冲突的那一问 |
+| π | 两方向都下降，同时一致率上升，不属于「仅 π 变小」的情形 |
+| 原 test | ΔA、ΔG、ΔΦ 的区间均含零，方向不确定；没有预设非劣界限，不能声称 Φ 无损 |
+| 限制 | 压力集由教师共识答案筛出且早期 E1 见过这些情境，不能估计总体准确率或 E1 泛化；重加权同时改变理由与标签的贡献 |

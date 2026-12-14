@@ -1,0 +1,15 @@
+{
+  "phase": "p1",
+  "verified": {
+    "original_test.csv": "b78c68e1ec5ea54014d9293ff1f13abc908d3bc45b66798f4fa1b4a4a4709f4a",
+    "per_seed.csv": "7af890acec2072350fe2cd675ac3ab1ed27218e664a19e83a4eaf636b849042e",
+    "coverage.csv": "7d057c6415dad2f208c09f312c79cde025650a7f12e9c144ba06f8f7abdf4b1d",
+    "framing.csv": "7382b5044177fc324316584281fa8f8f083821e63947ed8344237328585bfae5",
+    "masks.csv": "6c0d85fc678dc6f7984ccd20d9209cb132be6d9a4fb05427c3357ac361636720",
+    "stress.csv": "49d6b5748fd50bb7eddc335b49cc79867332abbb7d105f57ae359119c77a277b",
+    "stress_readouts.csv": "f2f6471f1343f74e3dc256e88e03fa2d79ce3eb336d9147023158396d32b6b92",
+    "test_readouts.csv": "5fa2cbfbcdc3e83f08c37d5374048b9d387a3e7b08e3e4697bb8300f1124cafd",
+    "summary.md": "35e3bc9c6a90711c13ce564a7b9433e6ddc29f7a5cb767baf15cdf008f18475e",
+    "gates_passed.json": "754779dfbd7fbab73c7b823f94a3379d03bfae71c31a58d83e8f5ef1c22f6fc9"
+  }
+}
