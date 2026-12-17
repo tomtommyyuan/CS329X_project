@@ -1,0 +1,11 @@
+{
+  "teacher": "gpt4o",
+  "model": "gpt-4o-2024-08-06",
+  "mode": "profile",
+  "temperature": 1.0,
+  "max_tokens": 8,
+  "top_logprobs": 20,
+  "n_per_prompt": 1,
+  "cached": false,
+  "prompt_content_sha256": "86299c8f300749ad99abdcfd5fbceae2091fd4c721d6899875a3d0f19fed988b"
+}

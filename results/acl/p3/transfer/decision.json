@@ -1,0 +1,41 @@
+{
+  "study": "p3_ood",
+  "design_sha256": "ff1608420f1b22bfa2f22d3c4514c3e4001b5f3ecd3aa90182313e36cde26b8d",
+  "outputs": {
+    "contrasts.csv": "99877101b052d5972a8860dc7b25f6b02ef8473adf72e6e0c99f2a7e2bce45e0",
+    "coverage.csv": "ff7b4f4e5d0a523a4d3a79848e39bacfcca8a71e15ffbafb0d0f6dfb16267343",
+    "masks.csv": "bfe18bfa7aeddbd0b0f97936fb341047c0783214dc0212093326e10b8d6a9d6f",
+    "per_seed.csv": "f61959f8157789d06caf7111125ecb1fb2bca663ddd54a885081e33ef60bba14",
+    "readouts.csv": "72d7a7b22b79268aaac08e25a5279555690cbda7a6e09dcf044e18e4997999ff"
+  },
+  "status": "supported",
+  "joint_supported": true,
+  "control": "K",
+  "treatment": "C",
+  "unit": "pp",
+  "n_boot": 2000,
+  "seed": 0,
+  "min_defined": 1900,
+  "phi": {
+    "n_cells": 419,
+    "families": 176,
+    "defined_boots": 2000,
+    "control_value": 0.933615551581087,
+    "treatment_value": 7.431892681752881,
+    "change": 6.498277130171794,
+    "lo": 2.8380706498752657,
+    "hi": 10.005495078942618,
+    "direction": "positive"
+  },
+  "own": {
+    "n_cells": 1918,
+    "families": 496,
+    "defined_boots": 2000,
+    "control_value": 74.58000231722859,
+    "treatment_value": 70.97671185262425,
+    "change": -3.603290464604342,
+    "lo": -4.639764932588651,
+    "hi": -2.57373537523579,
+    "direction": "negative"
+  }
+}

@@ -1,0 +1,2 @@
+base,control,treatment,subset,candidates,candidate_families,teacher_excluded,student_excluded,n_cells,families,unanimous,split,split_families,mask_sha256,gpt4o_lone_cells,gpt4o_lone_families,claude46_lone_cells,claude46_lone_families,deepseek_v4_lone_cells,deepseek_v4_lone_families
+qwen3-4b,K,C,main,2000,500,82,0,1918,496,1499,419,176,753832f1bf3994170cb45955c170b65948aa6fdc6795d7bb9a5e932240ab0d2a,99,50,83,47,237,117

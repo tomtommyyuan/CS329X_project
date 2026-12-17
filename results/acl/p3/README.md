@@ -2,7 +2,11 @@
 
 [研究方案](../../../tasks/2026-12-13-acl-p3-independent.md) · [题目筛选记录](selection.json) · [冻结的设计](design.json) · [历史 P2 回放](p2_replay.json)
 
-仅在三师新输出、18 个学生的新读数全部验收后报告 P3 主结果。旧回放只用来核验统计实现。下面的命令从仓库根目录执行。
+三师采集、18 个学生读数和联合检验均已完成。见[结果解读](summary.md)、[正式判定](transfer/decision.json)、[教师采集统计](collection/teacher_summary.json)与[离线核验说明](diagnostics/README.md)。
+
+现在可直接在仓库根目录运行 `.venv/bin/python results/acl/p3/diagnostics/check.py --archive`，核验主表与事后诊断。已归档的 [GPT-4o](collection/gpt4o_p3_profile.protocol.json)、[Claude](collection/claude46_p3_profile.protocol.json)、[DeepSeek](collection/deepseek_v4_p3_profile.protocol.json) 采样设置和双序聚合的教师概率支持核对。原始请求、逐条教师响应与账本仍在本地。
+
+以下为当时从零执行的记录。脚本 37 仅用于首次生成主表，已有 `transfer/` 时无需重跑。
 
 ## Mac 数据与教师
 

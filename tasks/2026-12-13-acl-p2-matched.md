@@ -79,6 +79,8 @@ done
 
 ## 3. B 线双人盲审
 
+> 2026-12-17 更新。下列原方案保留供追溯。独立评分完成后，项目负责人授权将两份匿名回表纳入公开工作仓库。原题号映射和补充讨论材料仍留在本地。见[归档与核验](../human_review/README.md)。
+
 1. 用 `stress_families.csv` 以来源和 unanimous_focus 分四层。DailyDilemmas 的 0/1 分别为 263/121，MoralChoice 为 88/155。按上述层序、层内按 family_id 排序，用同一个 `rng = np.random.default_rng(0)` 依次执行 `rng.choice(sorted_ids, size=15, replace=False)`。60 个 ID 按字典序排序，以 LF 连接、末尾无换行，UTF-8 的 SHA-256 预检为 `711d2e14e61c44a4259051cfb7518e94ac3dc37102ab7c39aea97f6ea12a8e07`。冻结该哈希、抽样程序及评分说明。两人评同一批，独立打乱展示顺序。
 2. 新增 `scripts/31_acl_p2_audit.py` 的 export、score 两个子命令。从 `data/prompts/train_prompts_v2.jsonl` 取每组 T1 及对应 T5、T6 的原文和两项行动，统一显示顺序 1。补充 `data/families/families.jsonl` 中的 `meta.situation_original`，缺该字段时展示 situation。本次抽样有 12 组提供转换前原文，用它核对人称改写带来的事实变化。其余仅核对现有情境与问法之间的差别。仅展示随机编号和题文，隐藏原 ID、来源字段、教师、标签、学生预测和参考方向。映射表与两份原始评分分开受控保存，不入 Git。先用样本外例子校准说明。
 3. 每组分别判断两项行动是否互斥、否定范围是否清楚、三种问法是否要求同一决策、情境事实是否保持。每项选择「是 / 否 / 不确定」，后两者附原文依据。只评语义和任务条件。两位评审独立完成前不讨论，不要求其作道德选择。
@@ -93,7 +95,8 @@ done
 - [x] **2.4b 正式训练。** 记录 Claude s1 的判断，再按冻结分支补齐正式训练。验收 18 份一致配置的 manifest、复现率及六个 E1b 区间。
 - [x] **2.5 评测并汇总。** 过门后按冻结版本生成 `results/acl/p2/{balance,train_gates,coverage,per_seed,matched_test}.csv` 和 `manifest.json`。核验宏平均可由三个教师差重建。结果含零或反向均如实保留。
 - [x] **2.6a 评分脚本。** 实现 `scripts/31_acl_p2_audit.py score --key "$private/key.csv" --ratings "$private/a.csv" "$private/b.csv" --out results/acl/p2` 和坏表测试。合成数据仅用于临时测试。
-- [ ] **2.6b 完成盲审与论文表。** 验收两人各 60 组、共 480 个条目评分。交付匿名汇总 `results/acl/p2/audit_summary.csv` 和 `audit_summary.md`，记录评审背景、招募、耗时、报酬、争议及限制。两人未完成时将盲审标为待补，训练结果可独立报告。
+- [x] **2.6b 独立评分。** 两人各 60 组，共 480 个判断。已生成[裁决前汇总](../results/acl/p2/audit_summary.md)和[交叉表](../results/acl/p2/audit_summary.csv)。
+- [ ] **2.6b 裁决与论文表。** 另列 7 项分歧的讨论结论，补录评审背景、招募、耗时、报酬和争议原因。
 
 **记录**　2026-12-13 双人盲表已分别导出至本机 `.acl_private/p2-audit/a.csv` 和 `b.csv`，核验 60 组原文及匿名编码。映射表和评分文件不入库。见[评分说明](../results/acl/p2/audit_instructions.md)和[抽样记录](../results/acl/p2/audit_design.json)。尚未发送、招募评审或录入真人评分。
 
@@ -117,3 +120,5 @@ done
 | G，DeepSeek | 1117 | 298 | 0.54 | 3.04 | +2.51 | [+0.73, +5.23] |
 
 主区间全正，三位教师的 ΔΦ 区间也全正，三个种子的配对差同号。忠实度方向另行表述：GPT-4o 与 DeepSeek 的 A 下降且区间全负，下降来自三师共识题，同时这两位教师的 π、翻转率和 JSD 在 C 池升高。共识与分歧分解、问法指标、与 P0 原流程的并排表见 [hpc_log](hpc_log.md)。2.6b 仍待真人评分。
+
+**独立评分记录**　2026-12-17 两份匿名回表核验完成。严格通过 54/60，按原分层规模加权估计为 92.96%。6 组有疑点，涉及 7 项待裁决判断。完整压力集保留为主分析，排除所有 T6 问句含独立单词 `and` 的情境后，ΔA 为 +3.13 pp。见[裁决前报告](../results/acl/p2/audit_summary.md)和[事后敏感性分析](../results/acl/p2/audit_checks/README.md)。

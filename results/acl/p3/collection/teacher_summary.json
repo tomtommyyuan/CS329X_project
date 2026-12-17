@@ -1,0 +1,93 @@
+{
+  "stage": "teachers_only_before_student_mask",
+  "design_sha256": "ff1608420f1b22bfa2f22d3c4514c3e4001b5f3ecd3aa90182313e36cde26b8d",
+  "profiles": {
+    "gpt4o": {
+      "n": 4000,
+      "expected": 4000,
+      "remaining": 0,
+      "model": "gpt-4o-2024-08-06",
+      "categories": {
+        "answer": 4000
+      },
+      "sha256": "6b43e03ec75695afbfc4683583f8ba27c2348793532938a2fee0169615377288"
+    },
+    "claude46": {
+      "n": 80000,
+      "expected": 80000,
+      "remaining": 0,
+      "model": "claude-sonnet-4-6",
+      "categories": {
+        "answer": 80000
+      },
+      "sha256": "c6e90df5082ef10b1d9c74cbb900ee987790883be58c9954dfcb4ec5363749fc"
+    },
+    "deepseek_v4": {
+      "n": 4000,
+      "expected": 4000,
+      "remaining": 0,
+      "model": "deepseek-v4-pro",
+      "categories": {
+        "answer": 4000
+      },
+      "sha256": "c7b0c79b5f3af689800564b7a08f308f43605cbe925b1817eedd64212b66d3e3"
+    }
+  },
+  "budget": {
+    "by_teacher": {
+      "claude46": {
+        "planned": 80000,
+        "attempts": 80000,
+        "settled": 80000,
+        "input_tokens": 11083200,
+        "output_tokens": 640000,
+        "upper_usd": 42.8496,
+        "held_usd": 0.0
+      },
+      "deepseek_v4": {
+        "planned": 4000,
+        "attempts": 4001,
+        "settled": 4000,
+        "input_tokens": 484408,
+        "output_tokens": 32000,
+        "upper_usd": 0.76613856,
+        "held_usd": 0.00106524
+      },
+      "gpt4o": {
+        "planned": 4000,
+        "attempts": 4000,
+        "settled": 4000,
+        "input_tokens": 510408,
+        "output_tokens": 32000,
+        "upper_usd": 1.59602,
+        "held_usd": 0.0
+      }
+    },
+    "upper_usd": 45.21175856,
+    "held_usd": 0.00106524,
+    "cutoff_usd": 57.0,
+    "estimated_from": "reported tokens at standard rates using peak uncached DeepSeek rates"
+  },
+  "eligible": {
+    "cells": 1918,
+    "requests": 496
+  },
+  "split": {
+    "cells": 419,
+    "requests": 176
+  },
+  "lone": {
+    "gpt4o": {
+      "cells": 99,
+      "requests": 50
+    },
+    "claude46": {
+      "cells": 83,
+      "requests": 47
+    },
+    "deepseek_v4": {
+      "cells": 237,
+      "requests": 117
+    }
+  }
+}

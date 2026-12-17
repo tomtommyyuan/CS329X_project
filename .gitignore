@@ -33,8 +33,14 @@ data/prompts/e2c_*_new_prompts.jsonl
 # assembled per-teacher E2c demo files (17b assemble of committed sources); rebuilt on the cluster
 data/teacher_e2c/*_e2c_C_demo.jsonl
 data/teacher_e2c/*_e2c_K_demo.jsonl
-# ACL follow-up: blind key, human ratings and reproducible training shards
+# Keep the blind key and follow-ups local. Only the two anonymous returns are archived.
 .acl_private/
+/human_review/*
+!/human_review/a_reviewed.csv
+!/human_review/b_reviewed.csv
+!/human_review/verify.py
+!/human_review/README.md
+# Reproducible training shards
 data/sft_acl_p2_c/*.jsonl
 data/sft_acl_p2_k/*.jsonl
 
