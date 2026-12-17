@@ -1,5 +1,7 @@
 # Value-consistency distillation: E0 pilot
 
+**ACL 工作区**　[论文主线与图表计划](docs/acl_paper_plan.md) · [P0–P3 实验索引](results/acl/README.md) · [跨任务结果](results/acl/p3/summary.md) · [双人审阅与复算](human_review/README.md)
+
 研究文档在 [docs/](docs/)（01 related work，02 模型与数据，03 实验，04 指标）；工程计划与状态在 [tasks/e0_plan.md](tasks/e0_plan.md)。
 
 ## 环境

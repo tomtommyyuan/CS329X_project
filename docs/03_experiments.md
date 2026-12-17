@@ -3,7 +3,7 @@
 > 其余文档：[01 Related work](01_related_work.md)、[02 模型与数据](02_models_and_datasets.md)、[04 指标](04_eval_metrics.md)。
 > 记号：teacher A / A' / A''；rewriter B；student S（默认 Qwen3-4B-Base）；S_{T,V} = 用 teacher T 的 V 版本训练的学生；一个 run = 一次从 base 出发的 SFT。指标定义见 04。
 
-## ACL short 补实验（2026-12-13）
+## ACL 补实验（2026-12-17 更新）
 
 沿用课程项目的 Phase 1–3 和历史判定。下列四个阶段单独编号，研究数据筛选如何影响学生跟随自己教师的程度，以及这种特异性与整体模仿忠实度能否同时保留。
 
@@ -14,11 +14,11 @@
 | [ACL-P2　同题换教师与双人盲审](../tasks/2026-12-13-acl-p2-matched.md) | 固定输入后还有多少教师特异性？压力集问法是否等价？ | 三教师 × 两池 × 三种子，另抽 60 组由两人独立审查 | 18 |
 | [ACL-P3　跨任务验证](../tasks/2026-12-13-acl-p3-independent.md) | 在判断拒绝理由的新题上，教师特异性和总体一致率能否再次呈相反方向？ | 500 个固定请求，每题四问双序，复用 P2 的 18 个 checkpoint | 0 |
 
-**执行状态**　[P0 正式复算](../results/acl/p0/summary.md)已完成。P1 与 P2 的 28 次正式训练、train / dev 门、test 读数与分析已于 2026-12-13 在 HAIC 完成，见 [P1 摘要](../results/acl/p1/summary.md)、[P2 摘要](../results/acl/p2/summary.md)、[结果与执行顺序](../results/acl/README.md)和 [HPC 日志](../tasks/hpc_log.md)。两阶段均在 dev 验收并推送冻结提交后才读 test，各读一次。P2 的双人盲审尚未开始。原 test 已用于探索，627 组仅作定向压力测试。
+**执行状态**　[P0 正式复算](../results/acl/p0/summary.md)已完成。P1 与 P2 的 28 次正式训练、train / dev 门、test 读数与分析已于 2026-12-13 在 HAIC 完成，见 [P1 摘要](../results/acl/p1/summary.md)、[P2 摘要](../results/acl/p2/summary.md)、[结果与执行顺序](../results/acl/README.md)和 [HPC 日志](../tasks/hpc_log.md)。两阶段均在 dev 验收并推送冻结提交后才读 test，各读一次。P2 双人独立评分已完成，见[裁决前结果](../results/acl/p2/audit_summary.md)和[敏感性分析](../results/acl/p2/audit_checks/README.md)。原 test 已用于探索，627 组仅作定向压力测试。
 
-**原 P0–P2 预算**　合计 28 次正式训练，0 次新增教师 API 调用。小规模调试、评测和 P2 训练不足时的额外诊断另计。28 次正式训练已完成，另有 1 次 30 步 GPU 短跑；真人评分尚未启动。
+**原 P0–P2 预算**　合计 28 次正式训练，0 次新增教师 API 调用。小规模调试、评测和 P2 训练不足时的额外诊断另计。28 次正式训练已完成，另有 1 次 30 步 GPU 短跑。双人独立评分已归档，7 项分歧仍待裁决。
 
-**P3 新增预算**　[锁定方案](../results/acl/p3/design.json)使用三位教师的 88,000 次 profile 请求，最高 60 美元。任务由一般两行动选择改为判断对方的理由是否足以拒绝请求。该验证只涉及跨任务迁移。原 test 的回放用于检验统计代码，不能作为前瞻性结果。
+**P3 新增预算**　[锁定方案](../results/acl/p3/design.json)使用三位教师的 88,000 次 profile 请求，最高 60 美元。任务由一般两行动选择改为判断对方的理由是否足以拒绝请求。该验证只涉及跨任务迁移。原 test 的回放用于检验统计代码，不能作为前瞻性结果。[P3 结果](../results/acl/p3/summary.md)已归档。见[复算说明](../results/acl/p3/diagnostics/README.md)和[写作计划](acl_paper_plan.md)。
 
 ## 0. 总表
 

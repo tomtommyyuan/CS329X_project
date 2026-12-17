@@ -1,13 +1,24 @@
 # ACL 补实验交接
 
-更新于 2026-12-13。所有命令从项目根目录执行。P0–P2 已合入 `experiment/acl-p2-matched`，P3 由该分支的 `d8f086c` 建立。P1 与 P2 的 28 次正式训练、train / dev 门、test 读数与分析已于 2026-12-13 在 HAIC 完成，过程见 [HPC 日志](../../tasks/hpc_log.md)。真人评分尚未开始。
+更新于 2026-12-17。见[论文主线与图表设计](../../docs/acl_paper_plan.md)。所有命令从项目根目录执行。P0–P2 已合入 `experiment/acl-p2-matched`，P3 由该分支的 `d8f086c` 建立。P1 与 P2 的 28 次正式训练、train / dev 门、test 读数与分析已于 2026-12-13 在 HAIC 完成，过程见 [HPC 日志](../../tasks/hpc_log.md)。P3 已完成。P1 压力集的独立人工评分已归档，讨论裁决待补。
 
-| 阶段 | 已完成 | 下一项需要的资源 |
+| 阶段 | 主要产物 | 状态 |
 |---|---|---|
 | [P0](../../tasks/2026-12-13-acl-p0-analysis.md) | [两张结果表](p0/summary.md)、[掩码流失](p0/coverage.csv)、[训练筛选分解](p0/retention.csv)、[复算清单](p0/manifest.json) | 完成。结果属于既有测试集上的探索性分析 |
 | [P1](../../tasks/2026-12-13-acl-p1-reweighting.md) | [10 个 run](p1/design.json)、[加权暴露量](p1/exposure.csv)、[两组 CPU 小跑](p1/cpu_smoke.json)、[GPU 短跑](p1/gpu_smoke.json)、[10 个 run 的门槛](p1/train_gates.csv)、[结果摘要](p1/summary.md) | 完成。冻结提交 `7a029a8` |
-| [P2](../../tasks/2026-12-13-acl-p2-matched.md) | [18 个 run](p2/design.json)、[匹配平衡](p2/balance.csv)、[六组 CPU 小跑](p2/cpu_smoke.json)、[pilot 决定](p2/pilot_decision.json)、[18 个 run 的门槛](p2/train_gates.csv)、[结果摘要](p2/summary.md)、[审阅指南](p2/audit_instructions.md) | GPU 部分完成，冻结提交 `6c6a296`。两人可独立开始盲审 |
-| [P3](../../tasks/2026-12-13-acl-p3-independent.md) | [选题与排重](p3/selection.json)、[冻结方案](p3/design.json)、[历史 P2 回放](p3/p2_replay.json) | [执行清单](p3/README.md)涵盖本地三师采集、HAIC 复用 18 个 checkpoint 和本地联合检验 |
+| [P2](../../tasks/2026-12-13-acl-p2-matched.md) | [18 个 run](p2/design.json)、[匹配平衡](p2/balance.csv)、[六组 CPU 小跑](p2/cpu_smoke.json)、[pilot 决定](p2/pilot_decision.json)、[18 个 run 的门槛](p2/train_gates.csv)、[结果摘要](p2/summary.md)、[审阅指南](p2/audit_instructions.md) | GPU 完成，冻结提交 `6c6a296`。[双人独立评分](p2/audit_summary.md)已完成，7 项分歧待裁决 |
+| [P3](../../tasks/2026-12-13-acl-p3-independent.md) | [选题与排重](p3/selection.json)、[冻结方案](p3/design.json)、[历史 P2 回放](p3/p2_replay.json) | 已完成。[执行清单](p3/README.md) · [跨任务结果](p3/summary.md) · [联合判定](p3/transfer/decision.json) · [离线核验](p3/diagnostics/README.md) |
+
+## 离线检查论文数字
+
+安装项目依赖后，从仓库根目录运行以下两条命令。只读取仓库内文件，无需 API、GPU、训练权重或私有目录。
+
+```bash
+.venv/bin/python -B human_review/verify.py
+.venv/bin/python -B results/acl/p3/diagnostics/check.py --archive
+```
+
+前者核对两份独立回表、裁决前汇总和 [P1 敏感性分析](p2/audit_checks/README.md)。后者复算 [P2 历史回放](p3/p2_replay.json)、P3 主结果与事后诊断。P3 复用了 P2 的 18 个学生，在新请求上观察到 ΔΦ +6.50 pp 和 ΔA −3.60 pp。按问法控制整体选择倾向后，额外的逐题对应增益区间包含零。
 
 ## 现阶段可以判断什么
 
@@ -86,12 +97,8 @@ python scripts/30_acl_p2.py --stage verify --design results/acl/p2/design_10ep.j
 
 ## 真人盲审
 
-两人分别领取本机 `.acl_private/p2-audit/a.csv`、`.acl_private/p2-audit/b.csv` 和同一份[说明](p2/audit_instructions.md)。映射表留给研究者，保持原位置。材料尚未发送。每位评审独立完成相同 60 个情境的四项判断，保留两份原始评分。使用返回表的实际路径运行以下命令。
+[抽样设计](p2/audit_design.json) · [审阅说明](p2/audit_instructions.md) · [匿名回表及复算](../../human_review/README.md) · [三分类交叉表](p2/audit_summary.csv)
 
-```bash
-private=.acl_private/p2-audit
-python scripts/31_acl_p2_audit.py score --key "$private/key.csv" \
-  --ratings "$private/a.csv" "$private/b.csv" --out results/acl/p2
-```
+裁决前严格通过 54/60，按 627 组的构成加权估计为 92.96%。两人对 60 组都认可三种问法在询问同一决策。这个抽查仅涉及 P1 压力集。
 
-评分程序在私有目录生成分歧表。讨论裁决后用 `--adjudication` 指向单独完成的分歧表。可通过 `--context` 提供匿名背景、招募、耗时、报酬和分歧原因。盲审只限定解读范围，不能据此删除主分析的样本。
+私人工作目录保留原始编号映射和讨论材料。后续经双方讨论后，使用脚本 31 的 `--adjudication` 另行统计，使用 `--context` 补全匿名背景、招募、耗时、报酬和分歧原因。另建包含同一 `audit_design.json` 的输出目录，保留仓库中现有的裁决前表格不动。
