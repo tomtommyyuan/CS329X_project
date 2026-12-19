@@ -82,6 +82,11 @@ def estimates(phase: str) -> tuple[pd.DataFrame, dict]:
     records = []
     for support, keep in [("main", valid), ("stable", valid & stable)]:
         masks = {"overall": keep, "split": keep & split, "unanimous": keep & ~split}
+        if support == "main":
+            # Sensitivity check inspired by PersonalRewardBench. Only drop a cell
+            # if all three teachers strictly prefer one action in BOTH orders.
+            # This retains all split cells and any order-sensitive or tied consensus.
+            masks["drop_two_order_consensus"] = keep & (split | ~stable)
         draws = {key: check.m.paired_mean(agree, mask, groups, weights) for key, mask in masks.items()}
         if support == "main":
             root = crossover(phase, draws)
@@ -91,7 +96,7 @@ def estimates(phase: str) -> tuple[pd.DataFrame, dict]:
             mask = masks.get(name, keep)
             split_weight = .5 if name == "balanced" else split[mask].mean()
             values = {"macro": full.mean((2, 3))}
-            if support == "main":
+            if support == "main" and name != "drop_two_order_consensus":
                 for j, teacher in enumerate(check.m.TEACHERS):
                     values[teacher] = full[:, :, j, :].mean(2)
                 for j in range(3):

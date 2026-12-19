@@ -16,15 +16,17 @@
 
 ## 选型、配对问法和频率基准
 
-以下两组事后分析读取相同的归档数据，不修改主检验。默认运行会重新计算并核对随附的表。
+以下三组事后分析读取相同的归档数据，不修改主检验。默认运行会重新计算并核对随附的表。
 
 ```bash
 .venv/bin/python -B results/acl/p3/diagnostics/weighting.py
 .venv/bin/python -B results/acl/p3/diagnostics/paired.py
+.venv/bin/python -B results/acl/p3/diagnostics/teacher_gap.py
 ```
 
 - [评测权重与排名反转](weighting.md)给出两种训练池在不同评测构成下的一致率、交点与配对区间。这些权重用于评测，不能用来估计最优训练配比。
 - [问法和响应频率](paired.md)核对共识题的配对损失、示例、同一批题上的师生一致率差异，以及打乱回答与题目对应关系后的期望值。
+- [不同教师的学生会不会做出相同选择](teacher_gap.md)比较不同训练种子下的同师和异师学生，检查额外的学生分歧有多少出现在三位教师都同意的题上。与 Φ 一起看，可以区分学生行为差异和复现教师少数意见的能力。
 
 ## 早期探索检查
 
